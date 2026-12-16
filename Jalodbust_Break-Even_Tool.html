@@ -694,7 +694,7 @@ function render(){
   const tgt=b[41];
   // overview
   const works=R.map((x,i)=>i).filter(i=>i<4&&isN(R[i][43])&&R[i][43]<=R[i][14]);
-  $('headline').textContent=works.length===1?`Only Option ${works[0]+1} can pay a family ${inr(R[works[0]][41])} a month, and only at ${R[works[0]][43]} tanks`:'Can one Jalodbust pay a family '+inr(tgt)+' a month?';
+  $('headline').textContent=works.length===1?`Only Option ${works[0]+1} can pay a family ${inr(R[works[0]][41])} a month, and only at ${R[works[0]][43]} tanks`:works.length?`Options ${works.map(i=>i+1).join(', ').replace(/, (\d)$/,' and $1')} can pay a family ${inr(tgt)} a month with one vehicle`:`No Jalodbust option can pay a family ${inr(tgt)} a month with one vehicle`;
   $('subhead').textContent=`In the selected option (${short(sel)}) one vehicle would need to empty ${r[43]} septic tanks a month (vehicle limit ${nf1(r[14])}), with every cost, the loan and battery upkeep included. Today the market gives ${S.demand[sel]}.`;
   const sc=sensC(R).find(x=>x.t===Math.round(b[14]))||sensC(R)[2];
   const vc=R[2][7],nam=Math.min(S.namShare*vc,S.namCap),namP=nam/vc;
@@ -1068,6 +1068,10 @@ nav .thb.vw{margin-left:auto}nav .vw+.thb{margin-left:0}
 #pg-overview .lede{color:#e3edf9;font-size:max(16px,calc(28px*var(--u)));line-height:1.45}
 #pg-overview .btn{font-size:max(15px,calc(22px*var(--u)));padding:calc(14px*var(--u)) calc(22px*var(--u))}
 #pg-overview .sceneSvg{max-height:none}
+#pg-boundary .box{padding:22px 26px}#pg-boundary .box li{font-size:19px;margin-bottom:12px}#pg-boundary h3{font-size:22px;color:var(--blue)}
+#pg-model .box{padding:24px 30px}#pg-model ol{columns:2;column-gap:56px}#pg-model li{font-size:18px;break-inside:avoid;margin-bottom:16px}
+#pvMain .hd h1{font:800 calc(46px*var(--u))/1.1 Archivo,sans-serif;color:#052a5c;max-width:none;margin:0}:root[data-theme=dark] #pvMain .hd h1{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #pvMain .hd h1{color:#fff}}
 #pg-chart .eq{margin:0 0 10px}#pg-chart .eql b{font-size:26px}#pg-chart .readout{color:var(--ink)}
 #pg-calc .cgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:22px;margin-top:14px}
 #pg-calc #inpPanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 26px;grid-template-rows:auto auto 1fr}
@@ -1130,8 +1134,9 @@ let mode=null;try{mode=localStorage.getItem('jal-view')}catch(e){}
 const paged=mode?mode==='pages'&&innerWidth>=700:innerWidth>=1000;
 const vw=mk('button','thb vw',paged?'Scroll view':'Page view');vw.type='button';$('themeBtn').before(vw);
 vw.onclick=()=>{try{localStorage.setItem('jal-view',paged?'scroll':'pages')}catch(e){}location.reload()};
+$('summary').before($('calc'));q('body>nav a[href="#summary"]').before(q('body>nav a[href="#calc"]'));
 if(paged){
-const pages=[],main=mk('main');main.id='pvMain';
+const pages=[],main=mk('main');main.id='pvMain';q('body>nav').after(main);
 const add=(ch,id,title,body,o={})=>{
   const el=mk('div','pg'),hd=mk('div','hd'),bd=mk('div','bd'),fx=mk('div','fx');el.id='pg-'+id;
   if(o.k)hd.append(mk('p','kick',o.k));
@@ -1156,19 +1161,31 @@ const split=(ch,id,tbl,n,title,o={})=>{
     add(ch,j?id+'-'+(j+1):id,title+(parts.length>1?` (${j+1} of ${parts.length})`:''),[...(j===0&&o.first||[]),box,...(o.after||[])],{k:o.k,s:o.s,tbl:'#'+tbl.id,rows:keep,name:p.name})});
 };
 
-/* ANSWER */
-add('Answer','overview',$('headline'),q('.heroG'),{bare:1});
-{const p=pages[0];p.bd.remove();p.el.append(q('.heroG',p.fx)||p.body[0]);p.hero=1;p.body=[]}
-add('Answer','summary',q('#summary h2'),$('quick'),{s:$('benchNote')});
-add('Answer','chart',$('chartTitle'),[$('eqBox'),q('.chsel'),$('lineFig'),$('readout'),q('#summary .top>div:last-child>.note:last-child')]);
-/* CALCULATOR */
-{const reset=$('resetOpt');
-add('Calculator','calc',q('#calc h2'),[$('pick'),wrap('cgrid',wrap('',$('inpPanel'),reset),wrap('',$('verdict'),$('cards'),$('facts')))]);}
-add('Calculator','money','Where the money goes (₹ a month)',[$('moneyBars'),$('moneyNote')],{mini:1});
+/* 1. QUESTION AND BOUNDARY CONDITIONS */
+const B='Boundary conditions',cover=mk('h1','','Can one Jalodbust pay a family <span id="covT"></span> a month?');
+add(B,'overview',cover,q('.heroG'),{bare:1});
+{const p=pages[0];p.bd.remove();p.el.append(p.body[0]);p.hero=1;p.body=[];
+const ans=[$('headline'),$('subhead')],ht=q('.heroT',p.el);
+ans.forEach(n=>n.remove());
+ht.prepend(cover,mk('p','lede','First the boundary conditions, then the inputs and the calculation. After that, the answer and how all six options compare.'));
+q('.ctas',ht).innerHTML='<a class="btn light" href="#method">Start with the boundary conditions</a><a class="btn outline" href="#calc">Open the calculator</a><a class="btn outline" href="#summary">Go to the answer</a>';
+const [a,bb]=document.querySelectorAll('#method .grid3'),n=q('#method .ddb>.note'),hs=document.querySelectorAll('#method .ddb>h3'),bx=[...bb.children];
+add(B,'method','The question and why it matters',a,{s:q('#method .sub')});
+add(B,'boundary','Boundary conditions',wrap('two',bx[1],bx[2]),{s:'What stays fixed in every option, and the ceilings no option can pass.'});
+add(B,'vehicles',hs[1],[par('vehTable'),n]);
+add(B,'model','How the model works',bx[0]);
+q('h3',bx[0]).remove();
+/* 2. INPUTS AND CALCULATION */
+add('Calculator','calc',q('#calc h2'),[$('pick'),wrap('cgrid',wrap('',$('inpPanel'),$('resetOpt')),wrap('',$('verdict'),$('cards'),$('facts')))]);
+add('Calculator','assumptions','All other inputs for this option',[$('allAssBody'),q('.glob')],{mini:1});
 add('Calculator','steps','How it is worked out, step by step',$('steps'),{mini:1});
-add('Calculator','learn','Learn by trying','',{mini:1,s:'Each one changes a setting and shows what moved.'});
-pages.at(-1).fx.replaceChildren($('lchips'),$('lres'));pages.at(-1).body=[];
-add('Calculator','assumptions','All assumptions for this option',[$('allAssBody'),q('.glob')],{mini:1});
+add('Calculator','money','Where the money goes (₹ a month)',[$('moneyBars'),$('moneyNote')],{mini:1});
+add('Calculator','learn','Learn by trying',[$('lchips'),$('lres')],{mini:1,s:'Each one changes a setting and shows what moved.'});
+/* 3. ANSWER */
+q('#summary h2').remove();
+add('Answer','summary',ans[0],[$('quick'),$('benchNote')],{k:'The answer',s:ans[1]});
+add('Answer','chart',$('chartTitle'),[$('eqBox'),q('.chsel'),$('lineFig'),$('readout'),q('#summary .top>div:last-child>.note:last-child')]);
+pages.effects=()=>add('Deep dive','assumption-effects',hs[0],par('assumpTable'),{k:K.sens});}
 /* COMPARE */
 add('Compare','compare',$('cmpHead'),$('glance'),{s:$('cmpLede')});
 add('Compare','capacity','Can one vehicle do it, and what does each tank leave?',q('#compare .two'));
@@ -1180,7 +1197,7 @@ add('What to do','conditions','Conditions, numbers and data still needed',q('#ac
 {const n=$('slides').children.length;q('#files h2').remove();q('#files .lede').remove();
 add('Deck','files','Viability deck',$('files'),{bare:1,steps:n,deck:1});}
 /* DEEP DIVE */
-add('Deep dive','deep',q('#deep h2'),mk('div','toc',[['findings','Findings','Unit economics, grant gap, public money, best cases, risks'],['sensitivity','Sensitivity','One change at a time, price and volume, grant size, service area'],['method','Method','Question, how the model works, limits and assumptions'],['inputs','Inputs','Change any value for any option'],['calculations','Workings','Every number and every formula'],['annex','Annex','Monthly P&amp;L, full plan period, notes and sources']].map(x=>`<a href="#${x[0]}"><b>${x[1]}</b>${x[2]}</a>`).join('')),{s:'The evidence behind the answer. Everything recalculates with your settings.'});
+add('Deep dive','deep',q('#deep h2'),mk('div','toc',[['findings','Findings','Unit economics, grant gap, public money, best cases, risks'],['sensitivity','Sensitivity','One change at a time, price and volume, grant size, service area'],['inputs','Inputs','Change any value for any option'],['calculations','Workings','Every number and every formula'],['annex','Annex','Monthly P&amp;L, full plan period, notes and sources']].map(x=>`<a href="#${x[0]}"><b>${x[1]}</b>${x[2]}</a>`).join('')),{s:'The evidence behind the answer. Everything recalculates with your settings.'});
 {const k=K.findings,[a,b,c]=document.querySelectorAll('#findings .two'),u=par('unitBar'),g=par('grantBars');
 add('Deep dive','findings',h('unitHead'),[u,$('noWork')],{k,s:'Built on Option 2 (Jalodbust, grant, no NGO fee) unless stated.'});
 add('Deep dive','grant',h('grantHead'),g,{k});
@@ -1193,11 +1210,7 @@ const D=par('sensC').parentElement,E=par('sensD').parentElement;
 add('Deep dive','price-volume','Price, tanks and take-home',[hs[1],par('sensB'),$('sensBnote'),hs[2],par('sensE')],{k});
 add('Deep dive','smallest-grant',hs[3],D,{k});
 add('Deep dive','service-area',hs[4],E,{k});}
-{const k=K.method,[a,b]=document.querySelectorAll('#method .grid3'),n=q('#method .ddb>.note'),hs=document.querySelectorAll('#method .ddb>h3');
-add('Deep dive','method','The question and why it matters',a,{k,s:q('#method .sub')});
-add('Deep dive','model','How the model works, and its limits',b,{k});
-add('Deep dive','assumption-effects',hs[0],par('assumpTable'),{k});
-add('Deep dive','vehicles',hs[1],[par('vehTable'),n],{k});}
+pages.effects();
 {const ceil=$('gCeil').closest('.scroll'),btn=q('#inputs .btns');
 split('Deep dive','inputs',$('inTable'),8,'Inputs',{s:'Change any value and every number updates. Changed cells turn green.',first:[btn,ceil]});}
 split('Deep dive','calculations',$('calcTable'),9,'Workings: every number, every formula',{s:'Row numbers match the workbook’s “Calculations & sources” sheet.'});
@@ -1210,8 +1223,9 @@ split('Deep dive','file-map',map,7,'A4. Where each part of your files is on this
 const bar=mk('div');bar.id='pvBar';
 bar.innerHTML='<div id="pvProg"></div><button type="button" id="pvPrev">‹ Previous</button><button type="button" id="pvAll">Contents</button><button type="button" id="pvChg"></button><div id="pvWhere" role="status"></div><button type="button" id="pvFull">Full screen</button><button type="button" id="pvNext">Next ›</button>';
 const toc=mk('dialog');toc.id='pvToc';toc.setAttribute('aria-label','Contents');
-q('body>nav').after(main);main.after(bar);document.body.append(toc);document.body.classList.add('pv');
-const NAV={'#summary':'Answer','#calc':'Calculator','#compare':'Compare','#actions':'What to do','#files':'Deck','#deep':'Deep dive'};
+main.after(bar);document.body.append(toc);document.body.classList.add('pv');
+{const a=mk('a','',B);a.href='#method';q('body>nav a').before(a)}
+const NAV={'#method':B,'#summary':'Answer','#calc':'Calculator','#compare':'Compare','#actions':'What to do','#files':'Deck','#deep':'Deep dive'};
 let at=-1,step=0;
 const label=p=>p.name?p.t.textContent.replace(/:.*/,'').replace(/ \(.*/,'')+': '+p.name.replace(/^\d\. |; \d\./g,m=>m[0]===';'?';':''):p.t.textContent;
 const diff=mk('dialog');diff.id='pvDiff';diff.setAttribute('aria-label','Changed inputs');document.body.append(diff);
@@ -1220,7 +1234,7 @@ const badge=()=>{const n=changed().length,b=$('pvChg');b.classList.toggle('on',n
 $('pvChg').onclick=()=>{diff.innerHTML='<h2>Inputs that differ from the workbook</h2><p>Every page uses these values. They are saved in this browser only.</p><table><thead><tr><th>Option</th><th>Input</th><th class="n">Now</th><th class="n">Workbook</th></tr></thead><tbody></tbody></table><div class="btns"><button type="button" class="btn" data-x="keep">Keep these values</button><button type="button" class="btn ghost" data-x="reset">Reset to workbook values</button></div>';
   changed().forEach(r=>{const tr=mk('tr');r.forEach((c,j)=>{const d=mk('td',j>1?'n':'');d.textContent=c;tr.append(d)});q('tbody',diff).append(tr)});
   diff.onclick=e=>{const x=e.target.dataset.x;if(!x)return;if(x==='reset')$('resetBtn').click();diff.close();fit()};diff.showModal()};
-function fit(){badge();
+function fit(){badge();$('covT').textContent=$('ctxT').textContent;
   const p=pages[at],u=Math.max(.6,Math.min(innerHeight/1080,innerWidth/1920));document.body.style.setProperty('--u',u);
   if(p.hero)return;
   const H=p.bd.clientHeight;
@@ -1253,7 +1267,7 @@ $('pvAll').onclick=()=>{toc.innerHTML='<button type="button" class="x">Close</bu
   [...new Set(pages.map(p=>p.ch))].forEach(c=>{const d=mk('div','ch');d.append(mk('h3','',c));pages.forEach((p,i)=>{if(p.ch!==c)return;const b=mk('button');b.type='button';b.textContent=`${i+1}. ${label(p)}`;if(i===at)b.setAttribute('aria-current','page');b.onclick=()=>{toc.close();go(i)};d.append(b)});q('.cols',toc).append(d)});
   q('.x',toc).onclick=()=>toc.close();toc.showModal()};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');
-  if(a){const f=a.getAttribute('href')==='#summary'&&a.closest('nav')?[0,0]:find(a.getAttribute('href'));if(f){e.preventDefault();go(...f)}return}
+  if(a){const f=find(a.getAttribute('href'));if(f){e.preventDefault();go(...f)}return}
   if(e.target.closest('[data-go]')){go(...find('calc'));return}
   if(e.target.closest('.pg button'))setTimeout(fit,60)});
 document.addEventListener('change',()=>setTimeout(fit));
