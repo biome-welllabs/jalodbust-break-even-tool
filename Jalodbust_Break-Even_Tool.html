@@ -351,7 +351,7 @@ details.mini[open]>summary{margin-bottom:12px}
     <div class="chsel"><label for="chartSel">Option shown</label><select id="chartSel"></select><span class="note">Other options in grey. Dashed line: family target.</span></div>
     <div class="fig" id="lineFig"><svg id="lineSvg" role="img" aria-label="Line chart of family take-home by tanks a month"></svg></div>
     <div class="readout" id="readout">Tap or point at the chart to read values.</div>
-    <p class="note">Take-home = tanks × money left per tank − monthly costs − battery reserve − EMI.</p>
+    <p class="note">Take-home = tanks × money left per tank − monthly costs − battery saving − EMI.</p>
   </div>
 </div></section>
 
@@ -359,7 +359,7 @@ details.mini[open]>summary{margin-bottom:12px}
   <h2>Work out an option</h2>
   <p class="lede">Three steps: choose an option, set its inputs, read the result. The charts and tables further down follow your settings.</p>
   <div class="learn"><b>Learn by trying</b><span class="note">Each one changes a setting and shows what moved.</span><div class="lchips" id="lchips"></div><div class="lres" id="lres" role="status"></div></div>
-  <details class="mini" id="optD"><summary>What are the six options?</summary><div class="scroll"><table id="optTable"></table></div><p class="note" id="optNote">Highlighted: Option 2. The findings use it as the reference because it gives the operator the best terms, a full grant and no fee.</p></details>
+  <details class="mini" id="optD"><summary>What are the six options?</summary><div class="scroll"><table id="optTable"></table></div><p class="note" id="optNote"><b>Highlighted:</b> Option 2 has the best terms, a full grant and no fee. The findings start from it.</p></details>
   <div class="flowh"><span class="sn">1</span><h3>Choose an option</h3></div>
   <div class="tabs" id="pick" role="group" aria-label="Choose an option"></div>
   <div class="ws">
@@ -393,8 +393,8 @@ details.mini[open]>summary{margin-bottom:12px}
   <p class="lede" id="cmpLede"></p>
   <div class="glance" id="glance"></div>
   <div class="two">
-    <div><h3 id="gapHead">Tanks needed against what one vehicle can do</h3><div id="capBars"></div><p class="note">Dot: tanks a month needed to pay the family. Red tick: vehicle limit. Grey tick: jobs today.</p></div>
-    <div><h3>Money left from each tank, after its trips, repairs and fee</h3><div class="hb" id="marginBars"></div><p class="note" id="feeNote"></p></div>
+    <div><h3 id="gapHead">Tanks needed against what one vehicle can do</h3><div id="capBars"></div><p class="note"><span class="pt"><b>Dot:</b> tanks a month needed</span><span class="pt"><b>Red tick:</b> vehicle limit</span><span class="pt"><b>Grey tick:</b> jobs today</span></p></div>
+    <div><h3>Money left from each tank</h3><div class="hb" id="marginBars"></div><p class="note" id="feeNote"></p></div>
   </div>
   <details class="mini"><summary>Show the full comparison table</summary><div class="scroll"><table id="cmpTable"></table></div></details>
 </div></section>
@@ -404,10 +404,10 @@ details.mini[open]>summary{margin-bottom:12px}
   <p class="lede">What has to change for Option 2 (Jalodbust, grant, no NGO fee) to reach the target.</p>
   <div class="act" style="font-weight:700;color:var(--mute);font-size:14px"><b></b><div>Action</div><div>Who acts</div><div>Effect on the operator</div></div>
   <div id="acts"></div>
-  <p class="note">Before scaling: pilot in one ward to confirm demand, tank sizes and disposal distance. MoSJE: Ministry of Social Justice and Empowerment.</p>
+  <p class="note"><b>First step:</b> a pilot in one ward, to confirm demand, tank sizes and disposal distance.</p>
   <div class="grid3" style="margin-top:22px">
     <div class="box"><h3>Viable only when all four hold</h3><ul id="conds"></ul><p class="note">If any one fails, the operator earns less than the target.</p></div>
-    <div class="box"><h3>Option 2 (grant, no NGO fee) in numbers</h3><ul id="opt2"></ul></div>
+    <div class="box"><h3>Option 2 in numbers</h3><ul id="opt2"></ul></div>
     <div class="box"><h3>Data needed before expansion</h3><ul id="dataNeed"></ul></div>
   </div>
 </div></section>
@@ -458,14 +458,14 @@ details.mini[open]>summary{margin-bottom:12px}
   <h3 style="margin-top:28px">C. Option 2: take-home and price needed by jobs a month</h3>
   <div class="scroll"><table id="sensE"></table></div>
   <div class="two">
-    <div><h3>D. Smallest grant that lets a loan-funded Jalodbust pay the family</h3><div class="scroll"><table id="sensC"></table></div><p class="note">Loan terms from Option 3 (rate, years, vehicle cost); price and costs from Option 2. 100% means even a free vehicle does not pay the family at that workload.</p></div>
+    <div><h3>D. Smallest grant that lets a loan-funded Jalodbust pay the family</h3><div class="scroll"><table id="sensC"></table></div><p class="note"><span class="pt"><b>Loan terms:</b> from Option 3</span><span class="pt"><b>Price and costs:</b> from Option 2</span><span class="pt"><b>100% means:</b> even a free vehicle does not pay the family at that workload</span></p></div>
     <div><h3>E. How many septic tanks the service area must hold</h3>
       <div class="scroll"><table><tbody>
         <tr><td><label for="sdYears">Years between emptying a tank</label></td><td class="n"><input id="sdYears" type="number" step="0.5" min="0.25" value="2"></td></tr>
         <tr><td><label for="sdShare">Jalodbust's share of emptying jobs in the area (%)</label></td><td class="n"><input id="sdShare" type="number" step="1" min="1" max="100" value="25"></td></tr>
       </tbody></table></div>
       <div class="scroll"><table id="sensD"></table></div>
-      <p class="note">Compare "tanks the area must hold" with the ward count from the Field Data Toolkit (sheet 3, W1 × W2 + W3).</p></div>
+      <p class="note"><b>How to use it:</b> compare the last column with the ward count in the Field Data Toolkit, sheet 3.</p></div>
   </div>
 </div></details>
 </div></section>
@@ -473,20 +473,12 @@ details.mini[open]>summary{margin-bottom:12px}
 <section class="band dz" id="method"><div class="wrap">
 <details class="dd"><summary><span class="st"><h2>Method: boundaries, limits and assumptions</h2><p class="sub">The test: after every cost and any loan EMI, does one vehicle and one operator leave the family the target income? Also checked: tanks needed fit one vehicle, and the price needed stays under the market ceiling.</p></span><span class="more" aria-hidden="true"></span></summary><div class="ddb">
   <div class="grid3" style="margin-bottom:24px">
-    <div class="box"><h3>The question</h3><p>Can one Jalodbust earn a family <b id="ctxT">₹30,000</b> a month, after every cost and any loan EMI, with one operator working alone?</p></div>
-    <div class="box"><h3>The decisions it informs</h3><p>How to fund, price and fill the work: grant or loan for the <span id="ctxV">₹19 lakh</span> vehicle; the price, the NGO fee and the jobs to assure.</p></div>
-    <div class="box"><h3>Why it matters</h3><p>The Jalodbust reaches narrow lanes a truck cannot enter. In Sira today: ₹1,500 a tank and a ₹450 NGO fee.</p></div>
+    <div class="box"><h3>The question</h3><ul><li>One Jalodbust, one operator</li><li>Can it earn a family <b id="ctxT">₹30,000</b> a month?</li><li>After every cost and any loan EMI</li></ul></div>
+    <div class="box"><h3>The decisions it informs</h3><ul><li><b>Funding:</b> grant or loan for the <span id="ctxV">₹19 lakh</span> vehicle</li><li><b>Price:</b> what to charge per tank</li><li><b>NGO fee:</b> whether to charge one</li><li><b>Jobs:</b> how many to assure</li></ul></div>
+    <div class="box"><h3>Why it matters</h3><ul><li><b>Access:</b> it reaches narrow lanes a truck cannot enter</li><li><b>Price in Sira today:</b> ₹1,500 a tank</li><li><b>NGO fee in Sira today:</b> ₹450 a tank</li></ul></div>
   </div>
   <div class="grid3">
-    <div class="box"><h3>How the model works</h3><ol class="steps">
-      <li>Cost of one trip: fuel (distance ÷ mileage + pumping fuel, × fuel price) plus battery charging.</li>
-      <li>Cost of one tank: trips per tank × trip cost, plus helper, repairs (share of price) and NGO fee.</li>
-      <li>Money left per tank: price − cost of that tank.</li>
-      <li>Money needed a month: monthly costs + battery reserve + EMI + family target.</li>
-      <li>Tanks needed: money needed ÷ money left per tank, rounded up; compared with the vehicle limit.</li>
-      <li>At today's jobs (the lower of demand and vehicle limit): revenue − running costs − EMI = take-home.</li>
-      <li>Price needed at today's jobs: (money needed ÷ jobs + trip costs + fee) ÷ (1 − repairs share).</li>
-    </ol></div>
+    <div class="box"><h3>How the model works</h3><ol class="steps"><li><b>Cost of one trip</b><span class="eq">fuel (distance ÷ mileage + pumping fuel, × fuel price) + battery charging</span></li><li><b>Cost of one tank</b><span class="eq">trips per tank × cost of one trip + helper + repairs + NGO fee</span></li><li><b>Money left per tank</b><span class="eq">price − cost of one tank</span></li><li><b>Money needed a month</b><span class="eq">monthly costs + battery saving + EMI + family target</span></li><li><b>Tanks needed</b><span class="eq">money needed ÷ money left per tank, rounded up</span></li><li><b>Take-home today</b><span class="eq">money in − running costs − EMI, at today’s jobs</span></li><li><b>Price needed</b><span class="eq">(money needed ÷ jobs + trip costs + fee) ÷ (1 − repairs share)</span></li></ol></div>
     <div class="box"><h3>Held fixed in every option</h3><ul id="bounds"></ul></div>
     <div class="box"><h3>Ceilings no option can pass</h3><ul id="limits"></ul></div>
   </div>
@@ -538,7 +530,7 @@ details.mini[open]>summary{margin-bottom:12px}
   <tr><td>Deck: all 21 slides</td><td>Slide viewer</td><td><a href="#files">Deck</a></td></tr>
   <tr><td>Deck: slides 19–21</td><td>Monthly P&amp;L, price and volume grid, assumptions</td><td><a href="#annex">Annex</a>, <a href="#sensitivity">Sensitivity B</a>, <a href="#method">Method</a></td></tr>
   </tbody></table></div>
-  <p class="note">Battery packs are paid once when due, from savings, not from monthly income. Truck figures are service surplus before municipal payroll; the crew line shows the effect of counting it.</p>
+  <p class="note"><span class="pt"><b>Battery packs:</b> paid from savings when due, not from monthly income</span><span class="pt"><b>Trucks:</b> the last line counts the crew the municipality pays</span></p>
 </div></details>
 </div></section>
 
@@ -558,7 +550,7 @@ const DEF={name:NAMES,capex:[19e5,19e5,19e5,19e5,28e5,28e5],grant:[1,1,0,0,1,1],
  demand:R6(30),ceil:2500,namCap:750000,namShare:.5};
 const FIELDS=[
  {s:'1. Vehicle, loan and price'},
- {k:'name',l:'Scenario',u:'',t:'text'},
+ {k:'name',l:'Option name',u:'',t:'text'},
  {k:'capex',l:'Vehicle cost (capex)',u:'₹',n:'Jalodbust ₹19 lakh. Truck ₹28 lakh, paid by a State or central fund.'},
  {k:'grant',l:'Grant / subsidy share of vehicle cost',u:'%',p:1,n:'0% means a full bank loan. 100% means a grant and no EMI.'},
  {k:'rate',l:'Bank interest rate',u:'% a year',p:1,n:'6%, as in an NSKFDC-type loan.'},
@@ -608,6 +600,7 @@ const nf1=v=>isFinite(v)?nf(v,Number.isInteger(+(+v).toFixed(6))?0:1):v;
 const pc=v=>Math.round(v*100)+'%';
 const lakh=v=>'₹'+nf(v/1e5,1)+' lakh';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ld=x=>String(x).replace(/^([^:<]{2,34}):/,'<b>$1:</b>'),pts=a=>a.filter(Boolean).map(x=>`<span class="pt">${ld(x)}</span>`).join('');
 const isN=v=>typeof v==='number'&&isFinite(v);
 
 const LIM={capex:[10000],grant:[0,1],rate:[0,1],years:[1,30],price:[10],km:[0],helper:[0],fee:[0],salary:[0],target:[0],trips:[1,20],tday:[0.5,24],days:[1,31],mins:[1],carry:[0,1],mileage:[0.5],pump:[0],fuel:[0],charge:[0],rep:[0,0.9],ppe:[0],disp:[0],lime:[0],lic:[0],ins:[0],pack:[0],life:[1,20],crew:[0],demand:[0,1000]};
@@ -626,17 +619,17 @@ function calc(i){
   r[42]=r[28]<=0?'Never':ru(r[66]/r[28]);r[43]=r[28]<=0?'Never':ru(r[67]/r[28]);
   r[44]=isN(r[42])?r[42]*r[13]/r[15]:'–';r[45]=isN(r[43])?r[43]*r[13]/r[15]:'–';
   r[46]=isN(r[42])?r[42]*r[13]:'–';r[47]=isN(r[43])?r[43]*r[13]:'–';
-  r[48]=r[28]<=0?'Loses money':(r[42]<=r[14]?'Serviceable':'Over capacity');
-  r[49]=r[28]<=0?'Loses money':(r[43]<=r[14]?'Serviceable':'Over capacity');
+  r[48]=r[28]<=0?'Loses money':(r[42]<=r[14]?'Within limit':'Over the limit');
+  r[49]=r[28]<=0?'Loses money':(r[43]<=r[14]?'Within limit':'Over the limit');
   r[52]=Math.min(g('demand'),r[14]);r[65]=r[13]*(r[22]+r[23])+r[24];r[77]=1-r[25];r[78]=r[65]+r[26];
   r[50]=r[52]<=0?'N/A':ru((r[67]/r[52]+r[78])/r[77]);
   r[53]=r[12]*r[52];r[54]=r[22]*r[13]*r[52];r[55]=(r[13]*r[23]+r[24])*r[52];r[56]=r[25]*r[12]*r[52];r[57]=r[26]*r[52];r[58]=r[38];
   r[59]=r[54]+r[55]+r[56]+r[57]+r[58]+r[39];r[60]=r[53]-r[59];r[61]=r[11];r[62]=r[60]-r[61];
   r[63]=S.demand[i]<=r[14]?`OK: ${S.demand[i]} jobs ≤ ${nf1(r[14])} limit`:`Above capacity: ${S.demand[i]} jobs > ${nf1(r[14])} limit`;
   r[71]=r[8]>=1?'Grant, no EMI':'Bank loan, EMI '+inr(r[11]);
-  r[72]=r[62]-r[41];r[73]=r[72]>=0?'YES':'NO';r[74]=r[72]>=0?'YES, it works':'NO, short by '+inr(-r[72]);
-  r[75]=r[28]<=0?'Each additional job increases the loss':r[43]+(r[43]<=r[14]?', within vehicle capacity':(r[43]<=S.demand[i]?', above expected demand':', above vehicle capacity'));
-  r[76]=!isN(r[50])?'–':(r[50]>r[12]?`Current ${inr(r[12])} | Required ${inr(r[50])} | Increase ${inr(r[50]-r[12])}`:`Current ${inr(r[12])} | Required ${inr(r[50])} | No increase; buffer ${inr(r[12]-r[50])}`);
+  r[72]=r[62]-r[41];r[73]=r[72]>=0?'Yes':'No';r[74]=r[72]>=0?'Yes, it works':'No, short by '+inr(-r[72]);
+  r[75]=r[28]<=0?'Each additional job increases the loss':r[43]+(r[43]<=r[14]?', within vehicle limit':(r[43]<=S.demand[i]?', above expected demand':', above vehicle limit'));
+  r[76]=!isN(r[50])?'–':(r[50]>r[12]?`Now ${inr(r[12])} | Needed ${inr(r[50])} | Up ${inr(r[50]-r[12])}`:`Now ${inr(r[12])} | Needed ${inr(r[50])} | Spare ${inr(r[12]-r[50])}`);
   r[79]=r[38]+r[11];r[80]=g('mins');r[81]=r[52]*r[13]*r[80]/60;r[82]=r[22]*r[13];
   r[85]=r[52]*12*r[10];r[98]=Math.floor((r[10]-1)/r[84])*r[83];r[86]=(r[59]-r[39])*12*r[10]+r[98];
   r[87]=r[85]>0?(r[7]+r[86])/r[85]:'–';r[88]=r[85]>0?r[7]*r[8]/r[85]:'–';r[89]=r[14]*r[28]-r[79]-r[39];r[90]=r[52]*r[13];r[91]=r[7]*r[8];
@@ -663,7 +656,7 @@ function hbars(el,rows,fmt=inr){
 }
 
 function ticks(a,b,n){const sp=(b-a)||1;let st=10**Math.floor(Math.log10(sp/n));const e=sp/n/st;st*=e>=7.5?10:e>=3.5?5:e>=1.5?2:1;const o=[];for(let v=Math.floor(a/st)*st;v<=b+st*1e-9;v+=st)o.push(v);return o}
-const kfmt=v=>(v<0?'−':'')+'₹'+nf(Math.abs(v)/1000)+'k';
+const kfmt=v=>v===0?'₹0':(v<0?'−':'')+'₹'+nf(Math.abs(v)/1000)+'k';
 
 let lineData=null;
 function drawLine(){
@@ -697,7 +690,7 @@ function render(){
   const R=[0,1,2,3,4,5].map(calc),b=R[1],r=R[sel];
   const what=i=>{const x=R[i];if(S.name[i]!==DEF.name[i])return S.name[i];return i>3?`truck, ${inr(x[12])} a tank`:(x[8]>=1?'grant':x[8]<=0?'loan':pc(x[8])+' grant')+', '+(x[26]>0?inr(x[26])+' NGO fee':x[8]>=1?'no NGO fee':inr(x[12])+' a tank')};
   const short=i=>`Option ${i+1}: ${what(i)}`,O2=`Option 2 (Jalodbust, ${what(1)})`;
-  $('optTable').innerHTML='<thead><tr><th>Option</th><th>Vehicle</th><th>Who pays for the vehicle</th><th class="n">Price a tank</th><th class="n">NGO fee a tank</th><th>What it tests</th></tr></thead><tbody>'+R.map((x,i)=>`<tr${i===1?' class="sel"':''}><td><b>Option ${i+1}</b></td><td>${i>3?'Truck':'Jalodbust'}</td><td>${x[8]>=1?'Grant, nothing to repay':x[8]<=0?'Bank loan':pc(x[8])+' grant, rest bank loan'}</td><td class="n">${inr(x[12])}</td><td class="n">${x[26]>0?inr(x[26]):'None'}</td><td>${['The arrangement in Sira: the operator pays the NGO on every tank','The same, but the operator pays no NGO fee','The operator borrows to buy the vehicle','A loan, at the low price trucks charge in Rajankunte','A truck at the Rajankunte price','A truck at the Devanahalli price'][i]}</td></tr>`).join('')+'</tbody>';
+  $('optTable').innerHTML='<thead><tr><th>Option</th><th>Vehicle</th><th>Who pays for the vehicle</th><th class="n">Price per tank</th><th class="n">NGO fee per tank</th><th>What it tests</th></tr></thead><tbody>'+R.map((x,i)=>`<tr${i===1?' class="sel"':''}><td><b>Option ${i+1}</b></td><td>${i>3?'Truck':'Jalodbust'}</td><td>${x[8]>=1?'Grant, nothing to repay':x[8]<=0?'Bank loan':pc(x[8])+' grant, rest bank loan'}</td><td class="n">${inr(x[12])}</td><td class="n">${x[26]>0?inr(x[26]):'None'}</td><td>${['The arrangement in Sira: the operator pays the NGO on every tank','The same, but the operator pays no NGO fee','The operator borrows to buy the vehicle','A loan, at the low price trucks charge in Rajankunte','A truck at the Rajankunte price','A truck at the Devanahalli price'][i]}</td></tr>`).join('')+'</tbody>';
   $('benchNote').textContent=`All four numbers are for ${O2}.`;
   const tgt=b[41];
   // overview
@@ -708,11 +701,11 @@ function render(){
   const vc=R[2][7],nam=Math.min(S.namShare*vc,S.namCap),namP=nam/vc;
   $('quick').innerHTML=[
     [b[43],'Tanks a month needed to earn '+inr(tgt),`Today ${S.demand[1]}; one vehicle can do ${nf1(b[14])}`],
-    [inr(b[50]),`Price a tank needed if jobs stay at ${b[52]} a month`,`Today ${inr(b[12])}; market accepts up to ${inr(S.ceil)}`],
-    [pc(sc.f)+'+','Share of the vehicle a grant must pay if the rest is a loan',`At full capacity. NAMASTE gives at most ${lakh(nam)} (${pc(namP)} of ${lakh(vc)})`],
+    [inr(b[50]),`Price per tank needed if jobs stay at ${b[52]} a month`,`Today ${inr(b[12])}; market accepts up to ${inr(S.ceil)}`],
+    [pc(sc.f)+'+','Share of the vehicle a grant must pay if the rest is a loan',`At the vehicle limit. NAMASTE gives at most ${lakh(nam)} (${pc(namP)} of ${lakh(vc)})`],
     [inr(b[62]),'Family take-home today',`At ${b[52]} tanks a month; ${b[72]>=0?inr(b[72])+' above target':inr(-b[72])+' short of target'}`]
   ].map((q,k)=>`<div class="fg"><svg class="ic"><use href="#${['i-tank','i-rupee','i-bank','i-home'][k]}"/></svg><b>${q[0]}</b><span>${q[1]}</span><small>${q[2]}</small></div>`).join('');
-  $('noWork').innerHTML=`<b>Does not work:</b> a flat ${inr(R[0][26])} NGO fee (${R[0][43]} tanks needed), a bank loan (${R[2][43]}), or a ${inr(R[3][12])} price (${R[3][43]}). <b>Biggest risks:</b> tanks larger than 3,000 L and disposal points beyond 20 km round trip. <b>Where it fits:</b> narrow lanes and small tanks that 709/407 trucks cannot reach.`;
+  $('noWork').innerHTML=pts([`Does not work: a flat ${inr(R[0][26])} NGO fee (${R[0][43]} tanks needed), a bank loan (${R[2][43]}) or a ${inr(R[3][12])} price (${R[3][43]})`,'Biggest risks: tanks larger than 3,000 L, and disposal more than 20 km away and back','Where it fits: narrow lanes and small tanks that 709 and 407 trucks cannot reach']);
   const mxT=Math.max(50,Math.min(200,Math.ceil(Math.max(r[14],isN(r[43])?r[43]:0,r[52])*1.1/10)*10)),stp=mxT<=50?5:mxT<=100?10:20;
   const xs=[];for(let t=stp;t<=mxT;t+=stp)xs.push(t);
   lineData={xs,ser:R.map((x,i)=>({id:i,n:short(i),sel:i===sel,v:xs.map(t=>x.th(t))})).concat([{id:6,dash:1,v:xs.map(()=>r[41])}]),ann:{be:r[43],today:r[52],lim:r[14]}};
@@ -723,26 +716,26 @@ function render(){
   // scenario
   $('pick').innerHTML=R.map((x,i)=>`<button type="button" data-p="${i}" aria-pressed="${i===sel}"><span class="tt"><svg class="ic"><use href="#${i>3?'i-truck':'i-auto'}"/></svg>${i>3?'Truck':'Jalodbust'}<i class="dt" style="background:${x[72]>=0?'var(--ok)':'var(--bad)'}"></i></span>${esc(short(i))}</button>`).join('');
   const ok=r[72]>=0;
-  const fix=ok?`Buffer of ${inr(r[72])} a month above the target.`:(r[28]<=0?`Each tank loses money at ${inr(r[12])}. Raise the price to at least ${inr(r[50])}.`:`To close the gap: charge ${inr(r[50])} a tank at ${r[52]} tanks, or reach ${r[43]} tanks a month at ${inr(r[12])}${r[43]>r[14]?' (more than one vehicle can do)':''}.`)+(isN(r[50])&&r[50]>S.ceil?` The price needed is above the ${inr(S.ceil)} the market accepts.`:'');
+  const fix=ok?pts([`Buffer: ${inr(r[72])} a month above the target`]):(r[28]<=0?pts([`Problem: each tank loses money at ${inr(r[12])}`,`To fix it: charge at least ${inr(r[50])} a tank`]):pts([`Raise the price: ${inr(r[50])} a tank`,`Or do more jobs: ${r[43]} tanks a month${r[43]>r[14]?', more than one vehicle can do':''}`]))+(isN(r[50])&&r[50]>S.ceil?pts([`Warning: that price is above the ${inr(S.ceil)} the market accepts`]):'');
   $('verdict').className='verdict '+(ok?'ok':'no');
-  $('verdict').innerHTML=`<svg class="ic"><use href="#${ok?'i-check':'i-x'}"/></svg><div><b>${ok?'Meets the target':'Falls short by '+inr(-r[72])}</b><span>Family takes home <strong>${inr(r[62])}</strong> a month against a ${inr(r[41])} target, at ${r[52]} tanks and ${inr(r[12])} a tank.</span><small>${fix}</small></div>`;
+  $('verdict').innerHTML=`<svg class="ic"><use href="#${ok?'i-check':'i-x'}"/></svg><div><b>${ok?'Meets the target':'Falls short by '+inr(-r[72])}</b><span>At ${r[52]} tanks a month and ${inr(r[12])} a tank, family take-home is <strong>${inr(r[62])}</strong>.</span><small>${fix}</small></div>`;
   $('cards').innerHTML=[
-    ['i-home','Family takes home'+tipBtn('home'),inr(r[62]),`Target ${inr(r[41])}`,ok?'good':'badc'],
+    ['i-home','Family take-home'+tipBtn('home'),inr(r[62]),`Target ${inr(r[41])}`,ok?'good':'badc'],
     ['i-target','Gap to target'+tipBtn('gap'),inr(r[72]),ok?'Above target':'Below target',ok?'good':'badc'],
     ['i-tank','Tanks needed'+tipBtn('need'),`${r[43]}`,`Vehicle limit ${nf1(r[14])}; today ${r[52]}`,isN(r[43])&&r[43]<=r[14]?'':'badc'],
     ['i-rupee','Price needed'+tipBtn('price'),inr(r[50]),`Now ${inr(r[12])}; market max ${inr(S.ceil)}`,isN(r[50])&&r[50]<=S.ceil?'':'badc']
   ].map(c=>`<div class="card ${c[4]}"><div class="k"><svg class="ic"><use href="#${c[0]}"/></svg>${c[1]}</div><div class="v">${esc(c[2])}</div><div class="s">${esc(c[3])}</div></div>`).join('');
   $('facts').innerHTML=`<span>Money in <b>${inr(r[53])}</b></span><span>Running costs <b>${inr(r[59])}</b></span><span>EMI${tipBtn('emi')} <b>${inr(r[61])}</b></span><span>Left per tank${tipBtn('left')} <b>${inr(r[28])}</b></span><span>Vehicle limit${tipBtn('limit')} <b>${nf1(r[14])}</b></span><span>${esc(r[71])}</span>`;
   $('miniRes').innerHTML=`<span>${esc(short(sel))}</span><span><b>${inr(r[62])}</b> ${ok?'meets target':'short '+inr(-r[72])}</span>`;
-  hbars($('moneyBars'),[['Fuel',r[54],,'i-fuel'],['Charging + helper',r[55],,'i-battery'],['Repairs',r[56],,'i-wrench'],['NGO fee',r[57],,'i-users'],['Overheads',r[58],,'i-shield'],['Battery saving',r[39],,'i-battery'],['Bank EMI',r[61],,'i-bank'],['Family takes home',r[62],r[62]<0?'var(--bad)':'var(--ok)','i-home']].map(x=>({l:x[0],v:x[1],c:x[2],i:x[3]})));
-  $('moneyNote').textContent=`Money in: ${inr(r[53])} from ${r[52]} tanks at ${inr(r[12])}. Hours of work: ${nf(r[81])} a month over ${r[90]} trips.`;
+  hbars($('moneyBars'),[['Fuel',r[54],,'i-fuel'],['Charging + helper',r[55],,'i-battery'],['Repairs',r[56],,'i-wrench'],['NGO fee',r[57],,'i-users'],['Overheads',r[58],,'i-shield'],['Battery saving',r[39],,'i-battery'],['Loan EMI',r[61],,'i-bank'],['Family take-home',r[62],r[62]<0?'var(--bad)':'var(--ok)','i-home']].map(x=>({l:x[0],v:x[1],c:x[2],i:x[3]})));
+  $('moneyNote').innerHTML=pts([`Money in: ${inr(r[53])}, from ${r[52]} tanks at ${inr(r[12])} each`,`Work: ${nf(r[81])} hours a month, over ${r[90]} trips`]);
   const loan=r[68]>0;
   $('steps').innerHTML=[
     ['Fuel per trip',`(${r[18]} km ÷ ${r[19]} km/L + ${r[20]} L pumping) × ₹${r[21]} = <b>${inr(r[22])}</b>`],
     ['Cost per trip',`fuel ${inr(r[22])} + charging ${inr(r[23])} = <b>${inr(r[29])}</b>`],
     ['Cost of one tank',`${r[13]} trips × ${inr(r[29])} + helper ${inr(r[24])} + repairs ${pc(r[25])} × ${inr(r[12])} + NGO fee ${inr(r[26])} = <b>${inr(r[27])}</b>`],
     ['Money left per tank',`${inr(r[12])} − ${inr(r[27])} = <b>${inr(r[28])}</b>`],
-    ['Monthly costs',`salary + PPE + disposables + lime + (licences + insurance) ÷ 12 = <b>${inr(r[38])}</b>; battery reserve ${inr(r[37])} ÷ ${r[84]*12} months = <b>${inr(r[39])}</b>`],
+    ['Monthly costs',`salary + PPE + disposables + lime + (licences + insurance) ÷ 12 = <b>${inr(r[38])}</b>; battery saving ${inr(r[37])} ÷ ${r[84]*12} months = <b>${inr(r[39])}</b>`],
     ['Loan EMI',loan?`PMT(${pc(r[9])} ÷ 12, ${r[10]*12} months, ${lakh(r[68])} borrowed) = <b>${inr(r[11])}</b>`:`Grant covers the vehicle, nothing borrowed: <b>₹0</b>`],
     ['Tanks needed',`(${inr(r[41])} target + ${inr(r[38])} + ${inr(r[39])} + ${inr(r[11])} EMI) ÷ ${inr(r[28])} = <b>${r[43]}</b> a month, rounded up; vehicle limit ${nf1(r[14])}: <b>${r[49]}</b>`],
     ['Jobs served',`lower of demand ${S.demand[sel]} and limit ${nf1(r[14])} = <b>${r[52]}</b>`],
@@ -753,12 +746,12 @@ function render(){
   const nOk=R.filter(x=>x[72]>=0).length;
   $('cmpHead').textContent=`At today's jobs, ${nOk===0?'no option':nOk===1?'one option':nOk+' options'} reaches ${inr(tgt)}`;
   $('cmpLede').textContent='What the family takes home each month. Truck options assume the municipality pays the crew.';
-  const rows=[['Funding',71],['Price per tank',12,inr],['Money left per tank',28,inr],['Loan EMI',11,inr],['Family takes home',62,inr],['Gap to target',72,inr],['Tanks needed / vehicle limit',x=>`${x[43]} / ${nf1(x[14])}`],['Can one vehicle earn it?',49],['Fee now vs needed',76],['Price within market ceiling?',139],['Surplus after counting truck crew',138,inr],['Verdict',74]];
-  $('cmpTable').innerHTML=`<thead><tr><th></th>${R.map((x,i)=>`<th class="n" style="white-space:normal">${esc(short(i))}</th>`).join('')}</tr></thead><tbody>`+rows.map(rw=>`<tr><td>${rw[0]}</td>${R.map((x,i)=>{const v=typeof rw[1]==='function'?rw[1](x):x[rw[1]];const t=rw[2]?rw[2](v):v;let cl='n';if(rw[1]===72||rw[1]===74)cl+=x[72]>=0?' ok':' no';if(rw[1]===49)cl+=v==='Serviceable'?' ok':' no';return `<td class="${cl}" style="${typeof v==='string'&&v.length>18?'white-space:normal;text-align:left':''}">${esc(t)}</td>`}).join('')}</tr>`).join('')+'</tbody>';
+  const rows=[['Funding',71],['Price per tank',12,inr],['Money left per tank',28,inr],['Loan EMI',11,inr],['Family take-home',62,inr],['Gap to target',72,inr],['Tanks needed / vehicle limit',x=>`${x[43]} / ${nf1(x[14])}`],['Can one vehicle earn it?',49],['Price now and needed',76],['Price under the market ceiling?',139],['Surplus after counting truck crew',138,inr],['Verdict',74]];
+  $('cmpTable').innerHTML=`<thead><tr><th></th>${R.map((x,i)=>`<th class="n" style="white-space:normal">${esc(short(i))}</th>`).join('')}</tr></thead><tbody>`+rows.map(rw=>`<tr><td>${rw[0]}</td>${R.map((x,i)=>{const v=typeof rw[1]==='function'?rw[1](x):x[rw[1]];const t=rw[2]?rw[2](v):v;let cl='n';if(rw[1]===72||rw[1]===74)cl+=x[72]>=0?' ok':' no';if(rw[1]===49)cl+=v==='Within limit'?' ok':' no';return `<td class="${cl}" style="${typeof v==='string'&&v.length>18?'white-space:normal':''}">${esc(t).replace(/ \| /g,'<br>').replace(/^(Yes|No|Bank loan), /,'$1<br>')}</td>`}).join('')}</tr>`).join('')+'</tbody>';
   $('glance').innerHTML=R.map((x,i)=>`<button type="button" data-p="${i}" data-go="1"><svg class="ic"><use href="#${i>3?'i-truck':'i-auto'}"/></svg><span>${esc(short(i))}</span><span class="v">${inr(x[62])}</span><span class="st ${x[72]>=0?'ok':'no'}">${x[72]>=0?'Meets target':'Short '+inr(-x[72])}</span></button>`).join('');
   {const CM=150,P=v=>Math.min(v,CM)/CM*100;
   $('capBars').innerHTML=`<div class="cap"><div></div><div class="ax"><span style="left:0">0</span><span style="left:${P(50)}%">50</span><span style="left:${P(100)}%">100</span><span style="left:100%">150+</span></div><div></div>`+R.map((x,i)=>{const nd=x[43],okc=isN(nd)&&nd<=x[14];return `<div class="lb"><svg class="ic"><use href="#${i>3?'i-truck':'i-auto'}"/></svg>${esc(short(i))}</div><div class="t"><i class="rail"></i><i class="lim" style="left:${P(x[14])}%"></i><i class="tod" style="left:${P(x[52])}%"></i>${isN(nd)?`<i class="nd ${okc?'ok':'no'}" style="left:${P(nd)}%"></i>`:''}</div><div class="val ${okc?'okt':'not'}">${isN(nd)?nd+(nd>CM?' →':''):'Never'}</div>`}).join('')+'</div>';}
-  $('gapHead').textContent=`Tanks needed against what one vehicle can do: ${R.filter(x=>isN(x[43])&&x[43]<=x[14]).length} of 6 fit`;
+  $('gapHead').textContent=`Tanks needed and the vehicle limit: ${R.filter(x=>isN(x[43])&&x[43]<=x[14]).length} of 6 fit`;
   hbars($('marginBars'),R.map((x,i)=>({l:short(i),v:x[28],c:COLORS[i],i:i>3?'i-truck':'i-auto'})));
   $('feeNote').textContent=b[28]>0?`A ${inr(R[0][26])} NGO fee cuts the margin by ${pc(1-R[0][28]/b[28])} (${inr(b[28])} to ${inr(R[0][28])}).`:`At Option 2's current settings each tank loses ${inr(-b[28])}, so the fee comparison does not apply.`;
   // findings
@@ -766,30 +759,30 @@ function render(){
   $('unitHead').textContent=`Each ${inr(b[12])} tank leaves the operator ${inr(b[28])}`;
   const parts=[['Fuel, '+b[13]+' round trips',tf,'#6f7f86'],['Battery charging',tc,'#a9b6bb'],['Repairs ('+pc(b[25])+')',trp,'#d07030'],['NGO fee',b[26],'#c0321d'],['Helper',b[24],'#7b4fb5'],['Left for the operator',b[28],'var(--blue)']].filter(p=>p[1]>0);
   $('unitBar').innerHTML=`<div style="display:flex;height:46px;border-radius:4px;overflow:hidden">${parts.map(p=>`<div title="${esc(p[0])}" style="width:${p[1]/parts.reduce((s,q)=>s+q[1],0)*100}%;background:${p[2]}"></div>`).join('')}</div><div class="legend">${parts.map(p=>`<span style="display:flex;gap:6px;align-items:center;font-size:14px"><i style="width:12px;height:12px;background:${p[2]};display:block;border-radius:2px"></i>${esc(p[0])} ${inr(p[1])}</span>`).join('')}</div>`;
-  $('unitNote').textContent=`Fuel: ${b[18]} km ÷ ${b[19]} km/L × ₹${b[21]}, ${b[13]} trips — the largest cost.`;
+  $('unitNote').innerHTML=pts([`Fuel: the largest cost. ${b[18]} km ÷ ${b[19]} km/L × ₹${b[21]} × ${b[13]} trips`]);
   $('unitFigs').innerHTML=[[inr(b[38]+b[39]),'fixed costs a month: PPE, lime, licences, battery saving'],[nf(b[13]*b[80]/60,1)+' hours',`to empty one tank: ${b[13]} trips of ${b[80]} minutes`],[nf1(b[14]),`tanks a month at most: ${S.tday[1]} trips a day for ${b[15]} days`],[inr(b.th(Math.round(b[14]))),`take-home at the ${nf1(b[14])}-tank limit`]].map(q=>`<div class="fg"><b>${q[0]}</b><span>${q[1]}</span></div>`).join('');
   const scs=sensC(R),scFull=scs.find(x=>x.t===Math.round(b[14]))||scs[2],scBE=scs.find(x=>x.be);const nsF=S.namShare>0?S.namCap/S.namShare:0;
   const cap=R[2][7];
   $('grantHead').textContent=`A loan needs a ${pc(scFull.f)} grant; NAMASTE gives at most ${pc(namP)}`;
-  hbars($('grantBars'),[{l:`NAMASTE subsidy: ${pc(S.namShare)} of cost, capped at ${lakh(S.namCap)}`,v:nam,c:'#6f7f86'},{l:`Needed at full capacity (${scFull.t} tanks)`,v:scFull.e}].concat(scBE?[{l:`Needed at break-even (${scBE.t} tanks)`,v:scBE.e}]:[]),lakh);
-  $('grantNote').textContent=`NAMASTE pays ${pc(S.namShare)} of project cost only up to a ${lakh(nsF)} project, so on a ${lakh(cap)} Jalodbust it gives ${lakh(nam)}, ${pc(namP)} of the cost. At full capacity the grant still needs a top-up of ${lakh(Math.max(0,scFull.e-nam))}. Any part not covered by a grant is a loan at ${pc(R[2][9])} over ${R[2][10]} years. Source for NAMASTE terms: NSKFDC brochure, Aug 2025.`;
+  hbars($('grantBars'),[{l:`NAMASTE subsidy: ${pc(S.namShare)} of cost, capped at ${lakh(S.namCap)}`,v:nam,c:'#6f7f86'},{l:`Needed at the vehicle limit (${scFull.t} tanks)`,v:scFull.e}].concat(scBE?[{l:`Needed at break-even (${scBE.t} tanks)`,v:scBE.e}]:[]),lakh);
+  $('grantNote').innerHTML=pts([`NAMASTE rule: pays ${pc(S.namShare)} of the cost, on projects up to ${lakh(nsF)}`,`For this vehicle: ${lakh(nam)}, which is ${pc(namP)} of ${lakh(cap)}`,`Still to find: ${lakh(Math.max(0,scFull.e-nam))}, if the vehicle works at its limit`,`The rest: a bank loan at ${pc(R[2][9])} over ${R[2][10]} years`,'Source: NSKFDC brochure, August 2025']);
   if(!$('namasteIn').dataset.built){
   $('namasteIn').innerHTML=`<tbody><tr><td><label for="nCap">NAMASTE maximum individual subsidy (₹)</label></td><td class="n"><input id="nCap" type="number" step="10000" value="${S.namCap}"></td></tr><tr><td><label for="nSh">NAMASTE share of cost (%)</label></td><td class="n"><input id="nSh" type="number" step="5" value="${S.namShare*100}"></td></tr></tbody>`;
   $('namasteIn').dataset.built='1'}else{if(document.activeElement!==$('nCap'))$('nCap').value=S.namCap;if(document.activeElement!==$('nSh'))$('nSh').value=S.namShare*100}
   const pj=(x,t)=>t>0?x[91]/(t*12*x[10]):NaN,pt=(x,t)=>t>0?(x[91]+x[137]*12*x[10])/(t*12*x[10]):NaN,T=R[5];
   $('pubHead').textContent=isFinite(pj(b,b[52]))&&isFinite(pt(T,T[52]))&&pj(b,b[52])<pt(T,T[52])?'Jalodbust costs less public money per tank than a truck':'Public money per tank: Jalodbust vs truck';
   hbars($('pubBars'),[{l:`Jalodbust, at ${b[52]} tanks`,v:pj(b,b[52])},{l:`Truck + crew, at ${T[52]} tanks`,v:pt(T,T[52]),c:'#6f7f86'},{l:`Jalodbust, at its limit (${nf(b[14])})`,v:pj(b,b[14])},{l:`Truck + crew, at its limit (${nf(T[14])})`,v:pt(T,T[14]),c:'#6f7f86'}].filter(x=>isFinite(x.v)));
-  $('pubNote').textContent=`Over ${b[10]} years: vehicle grant (plus ${inr(T[137])} a month truck crew), divided by tanks served. Capacity: Jalodbust ${nf(b[14])}, truck ${nf(T[14])} a month. Truck takes ${T[80]} min a tank vs ${nf(b[13]*b[80]/60,1)} hours, but only the Jalodbust reaches narrow lanes.`;
+  $('pubNote').innerHTML=pts([`Counted: the vehicle grant over ${b[10]} years, plus ${inr(T[137])} a month for the truck crew`,`Speed: a truck takes ${T[80]} minutes a tank, a Jalodbust ${nf(b[13]*b[80]/60,1)} hours`,'Access: only the Jalodbust reaches narrow lanes']);
   const best=[['Base case (Option 2)',{}],[`₹1,800 price`,{price:1800}],['10 km disposal',{km:10}],['Small commercial pit (1 trip)',{trips:1}],['₹2,000 price',{price:2000}],['₹1,800 price + 10 km disposal',{price:1800,km:10}]].map(x=>({l:x[0],s:sens(R,x[1])}));
   const top=best.reduce((a,c)=>c.s.N>a.s.N?c:a);
   $('bestHead').textContent=`${top.l} pays the most`;
   hbars($('bestBars'),best.map(x=>({l:x.l,v:x.s.N,c:x.s.N>=tgt?'var(--ok)':'var(--blue)'})));
   const tripC=(b[18]/b[19]+b[20])*b[21]+b[23];
-  $('bestNote').textContent=`Family take-home at ${b[52]} tanks a month. Each +₹100 on price adds ${inr(100*(1-b[25])*b[52])} a month; each trip costs ${inr(tripC)} at ${b[18]} km.`;
+  $('bestNote').innerHTML=pts([`Shown: family take-home at ${b[52]} tanks a month`,`Price: each extra ₹100 a tank adds ${inr(100*(1-b[25])*b[52])} a month`,`Distance: each trip costs ${inr(tripC)} at ${b[18]} km`]);
   const risk=[['Base case',{}],[`Disposal 10 km round trip`,{km:10}],['Disposal 30 km round trip',{km:30}],['4,000 L tank: 4 trips',{trips:4}],['5,000 L tank: 5 trips',{trips:5}],['Income target ₹40,000',{target:40000}]];
   $('riskTable').innerHTML='<thead><tr><th>If this changes</th><th class="n">Tanks needed</th><th class="n">Vehicle limit</th><th class="n">Viable?</th></tr></thead><tbody>'+risk.map(x=>{const s=sens(R,x[1]);return `<tr><td>${x[0]}</td><td class="n">${s.K}</td><td class="n">${nf(s.L)}</td><td class="n ${s.M?'ok':'no'}">${s.M?'Yes':'No'}</td></tr>`}).join('')+'</tbody>';
   $('outTable').innerHTML='<thead><tr><th>Option</th><th class="n">₹ per tank</th><th class="n">EMI</th><th class="n">Tanks / limit</th><th>Outcome</th></tr></thead><tbody>'+R.map((x,i)=>{const o=x[28]<=0?'Loses money on every tank':x[72]>=0?(i>3?'Passes on public pay':'Pays the target today'):(x[43]<=x[14]?(S.demand[i]>0&&x[43]>S.demand[i]*2?`Needs ${nf(x[43]/S.demand[i],1)}× today's jobs`:`Succeeds at ${x[43]} tanks`):(x[11]>x[60]?'EMI exceeds cash left':'Over the vehicle limit'));return `<tr${i===1?' class="sel"':''}><td>${esc(short(i))}</td><td class="n">${inr(x[28])}</td><td class="n">${inr(x[11])}</td><td class="n">${x[43]} / ${nf(x[14])}</td><td class="${x[72]>=0||x[43]<=x[14]?'ok':'no'}">${o}</td></tr>`}).join('')+'</tbody>';
-  $('outNote').textContent=`At today's jobs (Option 2: ${b[52]} tanks a month). Counting the ${inr(T[137])} truck crew, Option 6 (truck) falls to ${inr(T[138])}.`;
+  $('outNote').innerHTML=pts([`Jobs: today's level (Option 2: ${b[52]} tanks a month)`,`Trucks: if the ${inr(T[137])} crew is counted, Option 6 falls to ${inr(T[138])}`]);
   // actions
   const s10=sens(R,{km:10});
   $('actHead').textContent=`Four actions by the ministry get the family to ${inr(tgt)}`;
@@ -800,20 +793,20 @@ function render(){
     ['Disposal point within 10 km round trip','FSTP or co-treatment site near the ward','ULB, State urban department',`Break-even falls from ${b[43]} to ${s10.K} tanks`]
   ].map((a,i)=>`<div class="act"><b>${i+1}</b><div><b>${a[0]}</b><small>${a[1]}</small></div><div>${a[2]}</div><div>${a[3]}</div></div>`).join('');
   $('conds').innerHTML=[`<b>Grant, not loan:</b> NAMASTE subsidy plus a State, ULB or CSR top-up covers the full ${lakh(b[7])}`,`<b>${b[43]}+ tanks a month:</b> assured work in narrow-lane wards, or a tariff near ${inr(b[50])} a tank`,`<b>No fee on the operator:</b> a flat ${inr(R[0][26])} fee raises break-even to ${R[0][43]} tanks`,`<b>Close and small:</b> disposal within ${b[18]} km round trip; tanks of about 3,000 L`].map(x=>`<li>${x}</li>`).join('');
-  $('opt2').innerHTML=[isN(b[50])?`Fee: ${inr(b[12])} currently; ${inr(b[50])} required (${b[50]>b[12]?'+'+inr(b[50]-b[12]):'buffer '+inr(b[12]-b[50])}).`:`Fee: ${inr(b[12])} currently; no price can be worked out with zero jobs.`,isN(b[43])?`Demand: ${S.demand[1]} jobs currently; ${b[43]} needed (+${Math.max(0,b[43]-S.demand[1])}).`:`Demand: ${S.demand[1]} jobs currently; at this price each tank loses money, so no volume pays the family.`,isN(b[47])?`Operations: ${b[47]} trips a month, about ${nf(b[45],1)} trips a day.`:'Operations: not applicable while each tank loses money.',`Capacity: one vehicle handles up to ${nf1(b[14])} tanks a month; add a second only above this level.`,'Bottom line: it works only with a grant, no NGO fee, higher pricing and stronger demand.'].map(x=>`<li>${x}</li>`).join('');
-  $('dataNeed').innerHTML=['Market size: population, households and households using septic tanks or pits.','Demand: emptying frequency, bookings, current price and willingness to pay.','Distance: base → customer → disposal site → return; group markets by distance band.',`Service area: nearby wards or villages that can support at least ${isN(b[43])?b[43]:nf(b[14])} jobs a month.`,'Access: lane width, roads, disposal site, travel time, seasonality and competitors.',`Expansion: verify demand above ${nf(b[14])} jobs a month before adding a second vehicle.`].map(x=>`<li>${x}</li>`).join('');
+  $('opt2').innerHTML=[isN(b[50])?`Price: ${inr(b[12])} now, ${inr(b[50])} needed`:`Price: ${inr(b[12])} now; no price can be worked out with zero jobs.`,isN(b[43])?`Jobs: ${S.demand[1]} a month now, ${b[43]} needed`:`Demand: ${S.demand[1]} jobs currently; at this price each tank loses money, so no volume pays the family.`,isN(b[47])?`Trips: ${b[47]} a month, about ${nf(b[45],1)} a day`:'Operations: not applicable while each tank loses money.',`Vehicle limit: ${nf1(b[14])} tanks a month; add a second vehicle only above this`,'Works only with: a grant, no NGO fee, and either a higher price or more jobs'].map(x=>`<li>${ld(x)}</li>`).join('');
+  $('dataNeed').innerHTML=['Market size: households that use septic tanks or pits','Demand: how often tanks are emptied, and what people will pay','Distance: base to customer, to disposal, and back',`Service area: wards or villages with at least ${isN(b[43])?b[43]:nf(b[14])} jobs a month`,'Access: lane width, roads, season and competitors',`Second vehicle: only if demand is above ${nf(b[14])} jobs a month`].map(x=>`<li>${ld(x)}</li>`).join('');
   // sensitivity
   const A=[['Base: Option 2 as on Inputs',{}],['Disposal point 10 km round trip',{km:10}],['Disposal point 30 km round trip',{km:30}],['4,000 L household tank (4 trips)',{trips:4}],['5,000 L household tank (5 trips)',{trips:5}],['Small commercial pit (1 trip)',{trips:1}],['Repairs at 2% of price (earlier tool value)',{rep:.02}],['26 working days a month',{days:26}],['One repair a month: 3 days lost (27 working days)',{days:27}],['Family target ₹40,000',{target:40000}],['Price ₹1,800 a tank',{price:1800}],['Price ₹2,000 a tank',{price:2000}],['Flat ₹450 NGO fee (as Option 1)',{fee:450}],['NGO takes 20% of the price',{feeP:.2}],['NGO takes 10% of the price',{feeP:.1}],['Full bank loan (Option 3 EMI)',{emi:R[2][11]}],['Price ₹1,800 with a 10% NGO share',{price:1800,feeP:.1}],['Bank loan for half the vehicle (50% grant)',{emi:pmt(R[2][9]/12,R[2][10]*12,R[2][7]*.5)}]];
   $('sensA').innerHTML=`<thead><tr><th>What changes</th><th class="n">Price</th><th class="n">Trips / tank</th><th class="n">Round trip km</th><th class="n">Repairs</th><th class="n">NGO fee</th><th class="n">Days</th><th class="n">Target</th><th class="n">EMI</th><th class="n">Left / tank</th><th class="n">Tanks needed</th><th class="n">Limit</th><th class="n">Works?</th><th class="n">Take-home at ${b[52]}</th><th class="n">Price needed</th></tr></thead><tbody>`+A.map((x,i)=>{const s=sens(R,x[1]);return `<tr${i===0?' class="sel"':''}><td>${x[0]}</td><td class="n">${inr(s.B)}</td><td class="n">${s.C}</td><td class="n">${s.D}</td><td class="n">${pc(s.E)}</td><td class="n">${inr(s.F)}</td><td class="n">${s.G}</td><td class="n">${inr(s.H)}</td><td class="n">${inr(s.I)}</td><td class="n">${inr(s.J)}</td><td class="n">${s.K}</td><td class="n">${nf1(s.L)}</td><td class="n ${s.M?'ok':'no'}">${s.M?'Yes':'No'}</td><td class="n">${inr(s.N)}</td><td class="n">${inr(s.O)}</td></tr>`}).join('')+'</tbody>';
   const P=[1200,1500,1800,2000,2250,2500],Tk=[20,25,30,35,40,45,50],lim=b[14];
   $('sensB').innerHTML=`<thead><tr><th>Price ↓ / tanks →</th>${Tk.map(t=>`<th class="n">${t}${t>lim?' *':''}</th>`).join('')}</tr></thead><tbody>`+P.map(p=>`<tr><td><b>${inr(p)}</b></td>${Tk.map(t=>{const v=t*(p*(1-b[25])-b[13]*tripC-b[24])-(b[38]+b[39]);return `<td class="n ${v>=tgt?'okF':''} ${t>lim?'dim':''}">${inr(v)}</td>`}).join('')}</tr>`).join('')+'</tbody>';
-  $('sensBnote').textContent=`Shaded: ${inr(tgt)} or more. * Beyond the ${nf1(lim)}-tank vehicle limit: one vehicle cannot reach it. ${b[18]} km round trip.`;
+  $('sensBnote').innerHTML=pts([`Shaded: ${inr(tgt)} or more`,`Star (*): more than the ${nf1(lim)} tanks one vehicle can do`]);
   $('sensC').innerHTML='<thead><tr><th class="n">Tanks a month</th><th class="n">Left / tank</th><th class="n">EMI it can afford</th><th class="n">Largest loan it repays</th><th class="n">Grant needed</th><th class="n">Grant share</th></tr></thead><tbody>'+scs.map(x=>`<tr${x.be?' class="sel"':''}><td class="n">${x.t}${x.be?' (break-even)':''}</td><td class="n">${inr(x.b)}</td><td class="n">${inr(x.c)}</td><td class="n">${inr(x.d)}</td><td class="n">${inr(x.e)}</td><td class="n">${pc(x.f)}</td></tr>`).join('')+'</tbody>';
   const yrs=Math.max(0.25,Number($('sdYears').value)||2),sh=Math.min(1,Math.max(0.01,(Number($('sdShare').value)||25)/100));
   $('sensD').innerHTML='<thead><tr><th>Workload</th><th class="n">Tanks a month</th><th class="n">Jobs a year</th><th class="n">Regular customers</th><th class="n">Tanks the area must hold</th></tr></thead><tbody>'+[['Break-even (Option 2)',b[43]],['Vehicle limit',b[14]]].map(x=>isN(x[1])?`<tr><td>${x[0]}</td><td class="n">${nf(x[1],1)}</td><td class="n">${nf(x[1]*12)}</td><td class="n">${nf(x[1]*12*yrs)}</td><td class="n">${nf(x[1]*12*yrs/sh)}</td></tr>`:`<tr><td>${x[0]}</td><td class="n">Never</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>`).join('')+'</tbody>';
   // method
-  $('bounds').innerHTML=[`One vehicle, one operator: no helper or driver`,`${S.demand[1]} tanks a month of demand today`,`${b[18]} km round trip to disposal`,`${b[15]} working days a month`,`Loan at ${pc(R[2][9])} over ${R[2][10]} years`,'Left out: insurance, disposal fees, idle days'].map(x=>`<li>${x}</li>`).join('');
-  $('limits').innerHTML=[`${nf1(b[14])} tanks a month, Jalodbust: ${S.tday[1]} trips a day, ${b[13]} a tank`,`${nf1(T[14])} tanks a month, truck: ${S.tday[5]} trips a day, ${T[13]} a tank`,`${inr(S.ceil)} a tank: highest price the market accepts`,`4–5 loads a battery charge; ${b[80]} minutes a trip`,`₹30,000–40,000 a month livelihood range; we test ${inr(tgt)}`].map(x=>`<li>${x}</li>`).join('');
+  $('bounds').innerHTML=['Vehicle: one','Operator: one, with no helper or driver',`Demand: ${S.demand[1]} tanks a month`,`Disposal: ${b[18]} km round trip`,`Working days: ${b[15]} a month`,`Loan: ${pc(R[2][9])} over ${R[2][10]} years`,'Left out: insurance, disposal fees, idle days'].map(x=>`<li>${ld(x)}</li>`).join('');
+  $('limits').innerHTML=[`Jalodbust: ${nf1(b[14])} tanks a month (${S.tday[1]} trips a day, ${b[13]} a tank)`,`Truck: ${nf1(T[14])} tanks a month (${S.tday[5]} trips a day, ${T[13]} a tank)`,`Price: ${inr(S.ceil)} a tank at most`,'Battery: 4–5 loads a charge',`Time: ${b[80]} minutes a trip`,`Family income: ₹30,000–40,000 a month; we test ${inr(tgt)}`].map(x=>`<li>${ld(x)}</li>`).join('');
   const s4=sens(R,{trips:4}),s30=sens(R,{km:30}),s2=sens(R,{rep:.02}),s26=sens(R,{days:26});
   $('assumpTable').innerHTML='<thead><tr><th>Assumption</th><th>Value used</th><th>Basis</th><th>If it changes</th></tr></thead><tbody>'+[
     ['Trips per tank',`${b[13]} (1,000 L a load)`,'Field observation',`4 trips: ${s4.K} tanks, limit ${nf1(s4.L)}`],
@@ -832,33 +825,33 @@ function render(){
   $('gCeil').classList.toggle('chg',S.ceil!=DEF.ceil);
   // workings
   const CR=[
-   ['1. Vehicle, loan and price'],[6,'Scenario','',,'Typed on Inputs'],[7,'Vehicle cost (capex)','₹','i','Typed on Inputs'],[8,'Grant share of vehicle cost','%','p','Typed on Inputs'],[9,'Bank interest rate','% a year','p','Typed on Inputs'],[10,'Loan period','years','n','Typed on Inputs'],
+   ['1. Vehicle, loan and price'],[6,'Option name','',,'Typed on Inputs'],[7,'Vehicle cost (capex)','₹','i','Typed on Inputs'],[8,'Grant share of vehicle cost','%','p','Typed on Inputs'],[9,'Bank interest rate','% a year','p','Typed on Inputs'],[10,'Loan period','years','n','Typed on Inputs'],
    [68,'Amount borrowed from the bank','₹','i','Vehicle cost × (1 − grant share)'],[11,'Monthly EMI','₹/month','i','PMT(rate ÷ 12, years × 12, amount borrowed); zero if fully granted'],[12,'Price per septic tank','₹/tank','i','Typed on Inputs'],[13,'Trips to empty one tank','trips','n','Field assumption'],
    [14,'Vehicle limit: most tanks a month','tanks/month','n1','Trips a day × working days ÷ trips per tank; if tanks cannot carry over, only whole tanks a day count'],[15,'Working days a month','days','n','Field assumption'],
    ['2. Cost of each trip, then of each septic tank'],[18,'Round-trip distance','km','n','Typed on Inputs'],[19,'Mileage','km/litre','n','Field assumption'],[20,'Extra fuel while pumping','litres/trip','n1','Field assumption'],[21,'Fuel price','₹/litre','n2','Field assumption'],
    [22,'Fuel cost per trip','₹/trip','i','(Distance ÷ mileage + pumping fuel) × fuel price'],[23,'Battery charging','₹/trip','i','Field assumption'],[29,'Direct expense per trip (fuel + charging)','₹/trip','i','Fuel + charging'],[24,'Helper / labour per tank','₹/tank','i','Typed on Inputs'],[25,'Repairs and maintenance','% of price','p','Field assumption'],[26,'NGO fee per tank','₹/tank','i','Typed on Inputs'],
    [27,'Total cost of one septic tank','₹/tank','i','Trips × expense per trip + helper + repairs × price + NGO fee'],[28,'Money left from each septic tank','₹/tank','i','Price − cost of that tank (the key number)'],
    ['3. Monthly costs (paid however many tanks are done)'],[31,'Staff salary','₹/month','i','Typed on Inputs'],[32,'Safety gear (PPE)','₹/month','i','Field assumption'],[33,'Disposables','₹/month','i','Field assumption'],[34,'Disinfectant and lime','₹/month','i','Field assumption'],[35,'Licences, road tax, PUC','₹/year','i','Field assumption'],[36,'Insurance','₹/year','i','Field assumption'],[37,'Battery pack (one-off when worn out)','₹ per pack','i','Field assumption'],
-   [38,'Monthly overhead (excl. battery reserve)','₹/month','i','Salary + PPE + disposables + disinfectant + (licences + insurance) ÷ 12'],[39,'Battery replacement reserve','₹/month','i','Pack cost ÷ months it lasts'],
-   ['4. Answer: septic tanks (and trips) needed each month'],[41,'Family take-home target','₹/month','i','Typed on Inputs'],[66,'Target + overhead + battery reserve','₹/month','i','Working row'],[67,'… + EMI','₹/month','i','Working row'],
+   [38,'Monthly overhead (excl. battery saving)','₹/month','i','Salary + PPE + disposables + disinfectant + (licences + insurance) ÷ 12'],[39,'Battery saving','₹/month','i','Pack cost ÷ months it lasts'],
+   ['4. Answer: septic tanks (and trips) needed each month'],[41,'Family take-home target','₹/month','i','Typed on Inputs'],[66,'Target + overhead + battery saving','₹/month','i','Working row'],[67,'… + EMI','₹/month','i','Working row'],
    [42,'Tanks needed a month (no EMI)','tanks/month','n','(Target + monthly costs + battery) ÷ money left per tank, rounded up; "Never" if a tank leaves no money'],[43,'Tanks needed a month (with EMI)','tanks/month','n','Same, plus the EMI'],
    [44,'Trips a day (no EMI)','trips/day','n1','Tanks needed × trips per tank ÷ working days'],[45,'Trips a day (with EMI)','trips/day','n1','Same, with EMI'],[46,'Trips a month (no EMI)','trips/month','n','Tanks needed × trips per tank'],[47,'Trips a month (with EMI)','trips/month','n','Same, with EMI'],
-   [48,'Can one vehicle earn the target? (no EMI)','',,'Serviceable if tanks needed ≤ vehicle limit'],[49,'Can one vehicle earn the target? (with EMI)','',,'Same check, with EMI'],
+   [48,'Can one vehicle earn the target? (no EMI)','',,'Within limit if tanks needed ≤ vehicle limit'],[49,'Can one vehicle earn the target? (with EMI)','',,'Same check, with EMI'],
    [77,'Share of price kept after repairs','%','p','1 − repairs share'],[65,'Trip costs per tank','₹/tank','i','(Fuel + charging) × trips + helper'],[78,'Cost per tank not linked to price','₹/tank','i','Trip costs per tank + NGO fee'],
    [50,'Price per tank needed at the tanks served','₹/tank','i','(Money needed a month ÷ tanks served + non-price tank cost) ÷ share kept after repairs, rounded up'],
    ['5. What if: revenue − expenses = livelihood'],[52,'Jobs served','tanks/month','n1','Lower of expected demand and vehicle limit'],[53,'Revenue','₹/month','i','Price × tanks served'],[54,'Fuel','₹/month','i','Fuel per trip × trips × tanks'],[55,'Charging, helper','₹/month','i','(Charging × trips + helper) × tanks'],[56,'Repairs and maintenance','₹/month','i','Repairs share × price × tanks'],[57,'NGO fee','₹/month','i','Fee × tanks'],[58,'Monthly costs','₹/month','i','Same as row 38'],
-   [59,'Total operating costs incl. battery reserve','₹/month','i','Sum of rows 54–58 + battery reserve'],[60,'Cash available before EMI','₹/month','i','Revenue − running costs'],[61,'EMI','₹/month','i','Row 11'],[62,'Cash available after EMI and reserve (take-home)','₹/month','i','Cash before EMI − EMI'],[63,'Does expected demand fit one vehicle?','',,'Expected jobs ≤ vehicle limit'],
-   ['6. Results'],[71,'Funding','',,'Grant if fully granted, otherwise the EMI'],[72,'Surplus (+) / shortfall (−) vs target','₹/month','i','Take-home − target'],[73,'Pays the family target?','',,'YES if surplus ≥ 0'],[74,'Verdict in words','',,''],[75,'Jobs needed at current tariff','',,'Tanks needed, and whether one vehicle can do it'],[76,'Required fee vs current charge','',,'Required fee − current fee'],
+   [59,'Total operating costs incl. battery saving','₹/month','i','Sum of rows 54–58 + battery saving'],[60,'Cash available before EMI','₹/month','i','Revenue − running costs'],[61,'EMI','₹/month','i','Row 11'],[62,'Cash available after EMI and battery saving (take-home)','₹/month','i','Cash before EMI − EMI'],[63,'Does expected demand fit one vehicle?','',,'Expected jobs ≤ vehicle limit'],
+   ['6. Results'],[71,'Funding','',,'Grant if fully granted, otherwise the EMI'],[72,'Surplus (+) / shortfall (−) vs target','₹/month','i','Take-home − target'],[73,'Pays the family target?','',,'Yes if surplus ≥ 0'],[74,'Verdict in words','',,''],[75,'Jobs needed at current tariff','',,'Tanks needed, and whether one vehicle can do it'],[76,'Price now and price needed','',,'Price needed − price now'],
    [79,'Monthly fixed costs + EMI','₹/month','i',''],[80,'Minutes per trip','minutes','n','Field assumption'],[81,'Hours of work a month','hours','n1','Tanks × trips × minutes ÷ 60'],[82,'Fuel cost per septic tank','₹/tank','i','Fuel per trip × trips'],[89,'Take-home if the vehicle runs at its limit','₹/month','i','Limit × money left per tank − fixed costs − EMI − battery'],[90,'Trips driven a month','trips','n','Tanks × trips per tank'],
    ['Plan period and donor view'],[85,'Tanks served over the plan','tanks','n','Tanks a month × 12 × years'],[86,'Running costs over the plan (incl. battery packs)','₹','i','Yearly running costs × years + packs actually bought'],[87,'Full cost per tank served','₹/tank','i','(Vehicle + running costs over the plan) ÷ tanks served'],[88,'Grant per tank served','₹/tank','i','Grant ÷ tanks served over the plan'],[91,'Grant per vehicle','₹','i','Vehicle cost × grant share'],
-   [93,'Annual revenue','₹/year','i','Monthly revenue × 12'],[94,'Running costs a year','₹/year','i','Running costs a month × 12, without battery saving'],[95,'Bank EMI a year','₹/year','i','EMI × 12'],[96,'Family income a year','₹/year','i','Revenue − running costs − EMI'],[98,'Battery replacements over the plan','₹','i','Packs needed in the plan × pack price'],[97,'Family income over the plan','₹','i','Income a year × years − battery packs'],
-   ['7. Added checks'],[137,'Municipal crew salary (trucks only)','₹/month','i','Shown separately'],[138,'Surplus after counting the crew salary','₹/month','i','Take-home − crew salary'],[139,'Price needed within the market ceiling?','',,'Price needed ≤ highest price the market accepts']];
+   [93,'Annual revenue','₹/year','i','Monthly revenue × 12'],[94,'Running costs a year','₹/year','i','Running costs a month × 12, without battery saving'],[95,'Loan EMI a year','₹/year','i','EMI × 12'],[96,'Family income a year','₹/year','i','Revenue − running costs − EMI'],[98,'Battery replacements over the plan','₹','i','Packs needed in the plan × pack price'],[97,'Family income over the plan','₹','i','Income a year × years − battery packs'],
+   ['7. Added checks'],[137,'Municipal crew salary (trucks only)','₹/month','i','Shown separately'],[138,'Surplus after counting the crew salary','₹/month','i','Take-home − crew salary'],[139,'Price needed under the market ceiling?','',,'Price needed ≤ highest price the market accepts']];
   const F={i:inr,p:pc,n:v=>isN(v)?nf(v):v,n1:v=>isN(v)?nf(v,1):v,n2:v=>isN(v)?nf(v,2):v};
-  $('calcTable').innerHTML=`<thead><tr><th class="n">Row</th><th>What</th><th>Unit</th>${R.map((x,i)=>`<th class="n">Option ${i+1}</th>`).join('')}<th>How it is worked out</th></tr></thead><tbody>`+CR.map(c=>c.length===1?`<tr class="sec"><td colspan="10">${c[0]}</td></tr>`:`<tr><td class="n dim">${c[0]}</td><td>${c[1]}</td><td class="dim">${c[2]}</td>${R.map(x=>{const v=x[c[0]],t=c[3]?F[c[3]](v):v;const txt=typeof t==='string'&&t.length>14;return `<td class="n" ${txt?'style="white-space:normal;text-align:left;min-width:9em"':''}>${esc(t)}</td>`}).join('')}<td class="how">${c[4]}</td></tr>`).join('')+'</tbody>';
+  $('calcTable').innerHTML=`<thead><tr><th class="n">Row</th><th>What</th><th>Unit</th>${R.map((x,i)=>`<th class="n">Option ${i+1}</th>`).join('')}<th>How it is worked out</th></tr></thead><tbody>`+CR.map(c=>c.length===1?`<tr class="sec"><td colspan="10">${c[0]}</td></tr>`:`<tr><td class="n dim">${c[0]}</td><td>${c[1]}</td><td class="dim">${c[2]}</td>${R.map(x=>{const v=x[c[0]],t=c[3]?F[c[3]](v):v;const txt=typeof t==='string'&&t.length>14;return `<td class="n" ${txt?'style="white-space:normal;min-width:9em"':''}>${esc(t).replace(/ \| /g,'<br>')}</td>`}).join('')}<td class="how">${c[4]}</td></tr>`).join('')+'</tbody>';
   // annex
   const PL=[['Money in',x=>x[53]],['Fuel',x=>-x[54]],['Charging, helper',x=>-x[55]],['Repairs',x=>-x[56]],['NGO fee',x=>-x[57]],['PPE, lime, licences',x=>-x[58]],['Battery saving',x=>-x[39]],['Loan EMI',x=>-x[61]],['Family take-home',x=>x[62]]];
   $('plTable').innerHTML=`<thead><tr><th>₹ a month</th>${R.map((x,i)=>`<th class="n" style="white-space:normal">${esc(short(i))}</th>`).join('')}</tr></thead><tbody>`+PL.map((p,j)=>`<tr${j===PL.length-1?' style="font-weight:700"':''}><td>${p[0]}</td>${R.map(x=>{const v=p[1](x);return `<td class="n ${j===PL.length-1?(x[72]>=0?'ok':'no'):''}">${v===0?'–':inr(v)}</td>`}).join('')}</tr>`).join('')+'</tbody>';
-  const YR=[['Annual revenue',93],['Running costs a year',94],['Bank EMI a year',95],['Family income a year',96],['Battery packs over the plan',98],['Family income over the plan',97],['Tanks served over the plan',85,v=>nf(v)],['Full cost per tank served',87],['Grant per tank served',88],['Surplus after municipal crew (monthly)',138]];
+  const YR=[['Annual revenue',93],['Running costs a year',94],['Loan EMI a year',95],['Family income a year',96],['Battery packs over the plan',98],['Family income over the plan',97],['Tanks served over the plan',85,v=>nf(v)],['Full cost per tank served',87],['Grant per tank served',88],['Surplus after municipal crew (monthly)',138]];
   $('yrTable').innerHTML=`<thead><tr><th>₹</th>${R.map((x,i)=>`<th class="n">Option ${i+1}</th>`).join('')}</tr></thead><tbody>`+YR.map(y=>`<tr><td>${y[0]}</td>${R.map(x=>`<td class="n">${(y[2]||inr)(x[y[1]])}</td>`).join('')}</tr>`).join('')+'</tbody>';
 
   $('ctxT').textContent=inr(tgt);$('ctxV').textContent=lakh(b[7]);
@@ -873,13 +866,13 @@ function render(){
   ].map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')+'</tbody>';
   $('sensE').innerHTML='<thead><tr><th class="n">Jobs a month</th>'+[15,20,25,30,35,40,45,50].map(t=>`<th class="n">${t}</th>`).join('')+'</tr></thead><tbody><tr><td>Take-home at current price</td>'+[15,20,25,30,35,40,45,50].map(t=>{const v=t*b[28]-b[38]-b[39]-b[61];return `<td class="n ${v>=tgt?'okF':''}">${inr(v)}</td>`}).join('')+'</tr><tr><td>Price needed for '+inr(tgt)+'</td>'+[15,20,25,30,35,40,45,50].map(t=>{const v=ru(((b[38]+b[39]+b[61]+b[41])/t+b[78])/b[77]);return `<td class="n ${v<=b[12]?'okF':''}">${inr(v)}</td>`}).join('')+'</tr></tbody>';
   $('srcNotes').innerHTML=[
-    `Options 1–4 show net family take-home after fuel, charging, repairs, overheads, a ${inr(b[39])} a month battery reserve and EMI.`,
-    'Truck options 5–6 assume the municipality pays the crew (₹0 salary on Inputs) and ₹0 commercial insurance, so their take-home is a service surplus before payroll.',
-    `Market demand: ${S.demand.join(', ')} jobs a month (options 1–6). Livelihood target: ${inr(tgt)} a month.`,
-    'NGO fee convention: a fee per tank only.',
-    'Fuel prices: Bengaluru retail, November 2026. Field data: November 2026. Battery pack price is an estimate to confirm with the supplier.',
-    'NAMASTE terms: NSKFDC brochure, August 2025. Loan terms: NSKFDC-type loan at 6% over 7 years.'
-  ].map(x=>`<li>${x}</li>`).join('');
+    `Jalodbust options (1–4): take-home after every cost, a ${inr(b[39])} a month battery saving and EMI`,
+    'Truck options (5–6): the municipality pays the crew, and insurance is not counted',
+    `Jobs a month, options 1–6: ${S.demand.join(', ')}`,`Family target: ${inr(tgt)} a month`,
+    'NGO fee: charged per tank only',
+    'Fuel prices: Bengaluru retail, November 2026','Field data: November 2026','Battery pack price: an estimate, to confirm with the supplier',
+    'NAMASTE terms: NSKFDC brochure, August 2025','Loan terms: NSKFDC-type loan, 6% over 7 years'
+  ].map(x=>`<li>${ld(x)}</li>`).join('');
   syncPanel(R);
   try{localStorage.setItem('jalodbust-inputs',JSON.stringify(S))}catch(e){}
 }
@@ -976,9 +969,9 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 addEventListener('hashchange',()=>openFold(location.hash));openFold(location.hash);
 
 const GLOSS={
- home:['Family takes home','Money left in the month after every running cost, the battery reserve and any loan EMI. This is what the family lives on.'],
+ home:['Family take-home','Money left in the month after every running cost, the battery saving and any loan EMI. This is what the family lives on.'],
  gap:['Gap to target','Take-home minus the family income target. Negative means the option falls short.'],
- need:['Tanks needed (break-even)','How many tanks a month cover monthly costs, battery reserve, EMI and the family target: money needed ÷ money left per tank, rounded up.'],
+ need:['Tanks needed (break-even)','How many tanks a month cover monthly costs, battery saving, EMI and the family target: money needed ÷ money left per tank, rounded up.'],
  price:['Price needed','The price per tank that pays the family target at today\'s jobs: (money needed ÷ tanks) + trip costs and fee, divided by the share kept after repairs.'],
  left:['Money left per tank','Price minus the cost of that tank: fuel and charging for all its trips, helper, repairs (a share of price) and the NGO fee.'],
  limit:['Vehicle limit','The most tanks one vehicle can empty in a month: trips a day × working days ÷ trips per tank. Jalodbust: 5 × 30 ÷ 3 = 50.'],
@@ -1055,8 +1048,8 @@ nav .thb.vw{margin-left:auto}nav .vw+.thb{margin-left:0}
 .pg .hd{flex:none}
 .pg .kick{font-weight:700;color:var(--blue);font-size:max(14px,calc(20px*var(--u)));margin:0 0 calc(4px*var(--u));max-width:none}
 .pg .hd h2,.pg .hd h3{font:800 calc(46px*var(--u))/1.1 Archivo,sans-serif;margin:0;max-width:none;text-wrap:balance}
-.pg .hd .chip{display:none}
-#pvMain .hd :is(.sub,.lede,.note){font-size:max(15px,calc(24px*var(--u)))!important;line-height:1.4;color:var(--mute);margin:calc(8px*var(--u)) 0 0;max-width:none}
+.pg .hd .chip{display:none}.pg .hd h1{text-wrap:balance}
+#pvMain .hd :is(.sub,.lede,.note){font-size:max(15px,calc(26px*var(--u)))!important;line-height:1.4;color:var(--mute);margin:calc(8px*var(--u)) 0 0;max-width:none}
 .pg .bd{flex:1;min-height:0;overflow:hidden auto;display:flex;flex-direction:column}
 .pg .fx{flex:none;width:100%;margin-block:0 auto}
 .pg .fx>*{max-width:none}
@@ -1116,6 +1109,39 @@ nav .thb.vw{margin-left:auto}nav .vw+.thb{margin-left:0}
 .pg .hb+.note,.pg #capBars+.note,.pg table+.note,.pg .scroll+.note,.pg .figs+.note{margin-top:14px}
 .pg #inTable td:first-child:not([colspan]){min-width:15em}.pg #calcTable td:nth-child(2){min-width:15em}.pg #cmpTable td:first-child{min-width:10em}
 .pg #inTable input[type=text]{min-width:8em}
+.verdict .pt b{display:inline!important;font:inherit!important;font-weight:700!important;color:inherit!important}.verdict small{color:var(--ink);font-size:15px}.steps .eq{border:0;padding:0;margin:2px 0 0;background:none}.fg{align-content:start}.hb+.note{margin-top:10px}
+.pt{display:list-item;margin-left:1.15em;padding-left:.15em}.pt+.pt{margin-top:4px}
+.verdict small .pt::marker,.pt::marker{color:var(--blue)}
+/* one type scale inside every page: 16 text, 20 block heading, 40 number; the page scale then takes one of a few fixed steps */
+#pvMain .fx :is(p,li,td,th,dt,dd,small,span,label,button,input,select,h4,.btn,.lb,.val,.act,.hb,.cap,.box,.lres,.note,.eq,.tt,.k,.s,.u,a):not(.ic):not(.tip){font-size:16px!important;line-height:1.4}
+#pvMain .fx :is(h3,.minires b,.act>b,.toc a b,.eql b){font:700 20px/1.25 Archivo,sans-serif!important}
+#pvMain .fx :is(.fg b,.card .v){font:800 40px/1.05 Archivo,sans-serif!important}
+#pvMain .fx .card .v{font-size:32px!important}
+#pvMain .fx .verdict b{font:800 26px/1.15 Archivo,sans-serif!important}#pvMain .fx .verdict .pt b{font:700 16px/1.4 "Source Sans 3",sans-serif!important}
+#pvMain .fx .fg span{font-weight:600}
+#pvMain .fx .fg{align-content:start}
+#pvMain .fx table td,#pvMain .fx table th{vertical-align:middle;padding:8px 10px}#pvMain .fx table :is(td,th):first-child{padding-left:12px}#pvMain .fx table :is(td,th):last-child{padding-right:12px}
+#pvMain .fx table :is(td,th).n{text-align:right}
+#pvMain .fx thead th{vertical-align:bottom;border-bottom:2px solid var(--blue);color:var(--ink)}
+#pvMain .fx :is(.box ul,.box ol){padding-left:1.15em}#pvMain .fx .box li{margin-bottom:8px}#pvMain .fx li::marker{color:var(--blue);font-weight:700}
+#pvMain .fx .box{padding:20px 22px}#pvMain .fx .box h3{margin-bottom:12px;color:var(--blue)}
+#pvMain .fx .chip{display:none}#pvMain .fx h3{margin:0 0 10px!important}#pvMain .fx *+h3{margin-top:20px!important}
+#pvMain .fx .two{grid-template-rows:auto auto 1fr;gap:0 40px}#pvMain .fx .two>div:not(.box){display:grid;grid-template-rows:subgrid;grid-row:span 3;align-items:start}
+#pvMain .fx .two>.box{grid-row:1/-1}
+#pvMain .fx .note{margin-bottom:0;color:var(--ink)}
+#pvMain .hd :is(h1,h2,h3){margin:0!important}
+#pvMain .fx .steps .eq{margin:2px 0 0;border:0;padding:0;background:none!important}#pvMain .fx .steps .eq b{white-space:nowrap}
+#pvMain .fx .verdict .pt b{display:inline;color:inherit}#pvMain .fx .verdict small{color:var(--ink)}
+#pvMain #pg-assumptions #allAssBody tr{min-height:48px}
+#pvMain #pg-capacity :is(.cap,.hb){grid-template-columns:15.2em minmax(0,1fr) 3.6em;grid-auto-rows:26px;gap:12px 10px}#pvMain #pg-capacity .lb{white-space:nowrap}#pvMain #pg-capacity .hb{margin-top:38px}
+#pvMain #pg-risks .two>div:first-child .note{display:none}
+#pvMain #noWork{margin-top:18px}
+#pvMain #srcNotes{margin:0;padding-left:1.15em}
+#pvMain #pg-actions .fx>.note{margin-top:16px}
+#pvMain #pg-actions .fx>.act{color:var(--ink)!important;border-bottom:2px solid var(--blue);padding-top:4px}
+#pvMain :is(#plTable,#yrTable) td:first-child{white-space:nowrap}
+#pvMain #pg-assumptions br{display:none}#pvMain #pg-assumptions td .note{color:var(--mute);font-weight:400;margin-left:.35em}#pvMain #pg-assumptions td{padding:4px 0}#pvMain #pg-assumptions .minires{margin-bottom:10px;padding-block:6px}#pvMain #pg-assumptions .glob{padding-top:6px;margin-top:8px}#pvMain #pg-assumptions input{min-height:34px;padding-block:3px}
+#pvMain #pg-calc .fx .tabs button{min-height:72px}
 .pg .src{margin-top:16px;color:var(--mute)}
 #pvBar{display:none}
 .pv #pvBar{flex:none;display:flex;align-items:center;gap:calc(14px*var(--u));padding:calc(10px*var(--u)) calc(60px*var(--u));border-top:1px solid var(--rule);background:var(--panel);position:relative}
@@ -1186,7 +1212,7 @@ const [a,bb]=document.querySelectorAll('#method .grid3'),n=q('#method .ddb>.note
 add(B,'method','The question and why it matters',a,{s:'The test: after every cost, does one vehicle with one operator leave the family the target income?'});
 add(B,'options','The six options we compare',[$('optTable').parentElement,$('optNote')],{s:'They differ in four ways: the vehicle, who pays for it, the price, and the NGO fee.'});
 add(B,'boundary','Boundary conditions',wrap('two',bx[1],bx[2]),{s:'What stays fixed in every option, and the ceilings no option can pass.'});
-n.textContent='Truck figures assume the municipality pays the crew.';add(B,'vehicles',hs[1],[par('vehTable'),n],{s:'The numbers put into the model, and where each one comes from.'});
+n.textContent='Truck figures: the municipality pays the crew.';add(B,'vehicles',hs[1],[par('vehTable'),n],{s:'The numbers put into the model, and where each one comes from.'});
 add(B,'model','How the model works',bx[0],{s:'Seven steps, from the cost of one trip to the price needed.'});
 q('h3',bx[0]).remove();
 /* 2. INPUTS AND CALCULATION */
@@ -1219,7 +1245,7 @@ add('Deep dive','public','Public money and best cases',b,{k,s:o2});
 add('Deep dive','risks','Risks and outcome by option',c,{k,s:'Left: one change at a time from Option 2. Right: how each option ends up.'});}
 {const k=K.sens,s=q('#sensitivity .sub').textContent;
 const hs=[...document.querySelectorAll('#sensitivity h3')];
-split('Deep dive','sensitivity',$('sensA'),9,'A. One change at a time',{k,s,keep:1});
+split('Deep dive','sensitivity',$('sensA'),9,'One change at a time',{k,s,keep:1});
 const D=par('sensC').parentElement,E=par('sensD').parentElement;
 add('Deep dive','price-volume','Price, tanks and take-home',[hs[1],par('sensB'),$('sensBnote'),hs[2],par('sensE')],{k});
 add('Deep dive','smallest-grant',hs[3],D,{k});
@@ -1231,9 +1257,12 @@ split('Deep dive','calculations',$('calcTable'),9,'Workings: every number, every
 {const k='Annex',hs=document.querySelectorAll('#annex h3'),bn=q('#annex .ddb>.note');
 add('Deep dive','annex',hs[0],par('plTable'),{k});
 add('Deep dive','plan',hs[1],[par('yrTable'),bn],{k});
-add('Deep dive','sources',hs[2],[$('srcNotes'),mk('p','src',q('footer .wrap').textContent)],{k});
+add('Deep dive','sources',hs[2],[$('srcNotes'),mk('p','src','Prepared by Anantha Moorthy, WELL Labs, December 2026.')],{k});
 document.querySelectorAll('#glossary .gls').forEach((g,i)=>{const t=q('h3',g).textContent;q('h3',g).remove();add('Glossary',i?'glossary-'+(i+1):'glossary',t,g,{k:'Glossary'})});}
 
+const SUB={'price-volume':'Read across for more jobs and down for a higher price.','smallest-grant':'The more tanks a month, the smaller the grant needed.','service-area':'Set the two inputs, then read the last column.','assumption-effects':'How the answer moves when one assumption changes.',annex:'Money in, each cost, and what is left for the family.',plan:'The same results over one year and over the whole plan.',sources:'What is counted, and where the numbers come from.',glossary:'Words about income, costs and funding.','glossary-2':'Words about the vehicles and the daily work.','glossary-3':'Short forms and place names.'};
+pages.forEach(p=>{const t=p.t;if(p.hero||p.deck)return;const w=document.createTreeWalker(p.el,4);let n;while(n=w.nextNode())if(n.parentElement.closest('h2,h3'))n.textContent=n.textContent.replace(/^[A-E]\d?\. /,'');
+  if(SUB[p.id]&&!q('.hd .sub,.hd .lede,.hd .note',p.el))q('.hd',p.el).append(mk('p','sub',SUB[p.id]))});
 const bar=mk('div');bar.id='pvBar';
 bar.innerHTML='<div id="pvProg"></div><button type="button" id="pvPrev">‹ Previous</button><button type="button" id="pvAll">Contents</button><button type="button" id="pvGls">Glossary</button><button type="button" id="pvChg"></button><div id="pvWhere" role="status"></div><button type="button" id="pvFull">Full screen</button><button type="button" id="pvNext">Next ›</button>';
 const toc=mk('dialog');toc.id='pvToc';toc.setAttribute('aria-label','Contents');
@@ -1251,20 +1280,25 @@ const badge=()=>{const n=changed().length,b=$('pvChg');b.classList.toggle('on',n
 $('pvChg').onclick=()=>{diff.innerHTML='<h2>Inputs that differ from the workbook</h2><p>Every page uses these values. They are saved in this browser only.</p><table><thead><tr><th>Option</th><th>Input</th><th class="n">Now</th><th class="n">Workbook</th></tr></thead><tbody></tbody></table><div class="btns"><button type="button" class="btn" data-x="keep">Keep these values</button><button type="button" class="btn ghost" data-x="reset">Reset to workbook values</button></div>';
   changed().forEach(r=>{const tr=mk('tr');r.forEach((c,j)=>{const d=mk('td',j>1?'n':'');d.textContent=c;tr.append(d)});q('tbody',diff).append(tr)});
   diff.onclick=e=>{const x=e.target.dataset.x;if(!x)return;if(x==='reset')$('resetBtn').click();diff.close();fit()};diff.showModal()};
+const showRows=p=>{rowStyle.textContent=p.rows?`${p.tbl}>tbody>tr{display:none}${p.rows.map(r=>`${p.tbl}>tbody>tr:nth-child(${r})`).join()}{display:table-row}`:''};
 function fit(){badge();$('covT').textContent=$('ctxT').textContent;
   const p=pages[at],u=Math.max(.6,Math.min(innerHeight/1080,innerWidth/1920));document.body.style.setProperty('--u',u);
   if(p.hero)return;
   const H=p.bd.clientHeight;
   if(p.deck){document.body.style.setProperty('--bh',H+'px');$('slides').scrollTo({left:step*$('slides').clientWidth,behavior:'instant'});return}
-  let z=Math.round(2.1*u*20)/20;
-  for(;z>.6;z-=.05){p.fx.style.zoom=z;if(p.fx.offsetHeight*z<=H&&p.fx.scrollWidth<=p.fx.clientWidth+1)break}
+  /* text takes one of a few fixed sizes (28, 24, 22, 20, 18 px at full HD), and pages sharing a table share one size */
+  const ok=z=>{p.fx.style.zoom=z;return p.fx.offsetHeight*z<=H&&p.fx.scrollWidth<=p.fx.clientWidth+1};
+  const Z=[1.75,1.5,1.375,1.25,1.125,1,.9,.8].map(t=>t*u);let k=0;
+  const kin=p.tbl?pages.filter(x=>x.tbl===p.tbl):[p];
+  kin.forEach(x=>{if(p.tbl)showRows(x);while(k<Z.length-1&&!ok(Z[k]))k++});
+  if(p.tbl)showRows(p);p.fx.style.zoom=Z[k];
 }
 function go(i,s=0,dir=1){
   i=Math.max(0,Math.min(pages.length-1,i));const p=pages[i],same=i===at;
   if(!same){if(at>=0)pages[at].el.classList.remove('show','f','b');at=i;
     p.body.forEach(n=>{if(n.parentElement!==p.fx)p.body.forEach(m=>p.fx.append(m))});
     if(p.mini)p.fx.prepend($('miniRes'));
-    rowStyle.textContent=p.rows?`${p.tbl}>tbody>tr{display:none}${p.rows.map(r=>`${p.tbl}>tbody>tr:nth-child(${r})`).join()}{display:table-row}`:'';
+    showRows(p);
     p.el.classList.add('show',dir<0?'b':'f');$('tipPop').hidden=true}
   step=p.steps?Math.max(0,Math.min(p.steps-1,s)):0;
   fit();p.bd.scrollTop=0;
