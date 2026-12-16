@@ -1140,6 +1140,21 @@ nav .thb.vw{margin-left:auto}nav .vw+.thb{margin-left:0}
 #pvMain #pg-actions .fx>.note{margin-top:16px}
 #pvMain #pg-actions .fx>.act{color:var(--ink)!important;border-bottom:2px solid var(--blue);padding-top:4px}
 #pvMain :is(#plTable,#yrTable) td:first-child{white-space:nowrap}
+/* Deep dive: columns keep the same place from page to page */
+#pvMain :is(#inTable,#calcTable,#sensA,#plTable,#yrTable,#sensB,#sensC,#sensD,#sensE,#assumpTable){table-layout:fixed}
+#pvMain :is(#inTable,#calcTable,#sensA) :is(td,th){overflow-wrap:break-word}
+#pvMain #inTable th:nth-child(1){width:20%}#pvMain #inTable th:nth-child(2){width:9%}#pvMain #inTable th:nth-child(n+3):nth-child(-n+8){width:8.8%}
+#pvMain #inTable :is(td,input){min-width:0!important}#pvMain #inTable input{padding-inline:6px}
+#pvMain #calcTable th:nth-child(1){width:5%}#pvMain #calcTable th:nth-child(2){width:18.5%}#pvMain #calcTable th:nth-child(3){width:8.5%}#pvMain #calcTable th:nth-child(n+4):nth-child(-n+9){width:8.2%}
+#pvMain #calcTable td{min-width:0!important}#pvMain #calcTable :is(td,th){padding-inline:6px}#pvMain :is(#calcTable,#inTable) :is(td,th):last-child{padding-left:20px}#pvMain #pg-risks .two{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}#pvMain #outTable td{white-space:nowrap}
+#pvMain #sensA :is(td,th):nth-child(n+2):nth-child(-n+9){display:none}#pvMain #sensA th:nth-child(1){width:34%}
+.inhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-bottom:10px}.inhead .btns{margin:0}.inhead>.scroll{flex:1}.inhead table{table-layout:auto}.inhead td{border:0}.inhead .how{display:none}
+#pvMain #pg-inputs .inhead input{width:7em}
+#pvMain :is(#plTable,#yrTable) th:first-child{width:25%}
+#pvMain :is(#sensB,#sensE) th:first-child{width:20%;text-align:left}
+#pvMain #sensC :is(td,th):first-child{text-align:left}#pvMain #sensD th:first-child{width:25%}
+#pvMain #pg-grant .hb{grid-template-columns:20em minmax(0,1fr) auto}
+#pvMain .how{min-width:0}
 #pvMain #pg-assumptions br{display:none}#pvMain #pg-assumptions td .note{color:var(--mute);font-weight:400;margin-left:.35em}#pvMain #pg-assumptions td{padding:4px 0}#pvMain #pg-assumptions .minires{margin-bottom:10px;padding-block:6px}#pvMain #pg-assumptions .glob{padding-top:6px;margin-top:8px}#pvMain #pg-assumptions input{min-height:34px;padding-block:3px}
 #pvMain #pg-calc .fx .tabs button{min-height:72px}
 .pg .src{margin-top:16px;color:var(--mute)}
@@ -1194,10 +1209,13 @@ const split=(ch,id,tbl,n,title,o={})=>{
   const trs=[...tbl.tBodies[0].rows],groups=[];let g=null;
   trs.forEach((r,i)=>{if(r.classList.contains('sec')){g={h:i+1,name:r.textContent,r:[]};groups.push(g)}else{if(!g){g={r:[]};groups.push(g)}g.r.push(i+1)}});
   const parts=[];groups.forEach(g=>{const c=Math.ceil(g.r.length/n),sz=Math.ceil(g.r.length/c);for(let j=0;j<c;j++)parts.push({rows:[...(g.h?[g.h]:[]),...g.r.slice(j*sz,(j+1)*sz)],name:g.name})});
-  for(let j=1;j<parts.length;)if(parts[j].name&&parts[j-1].rows.length+parts[j].rows.length<=n+2&&parts[j].name!==parts[j-1].name){const x=parts.splice(j,1)[0];parts[j-1].rows.push(...x.rows);parts[j-1].name+='; '+x.name}else j++;
+  for(let j=1;j<parts.length;)if(parts[j].name&&parts[j-1].rows.length+parts[j].rows.length<=n+(o.m||0)&&parts[j].name!==parts[j-1].name){const x=parts.splice(j,1)[0];parts[j-1].rows.push(...x.rows);parts[j-1].name+='; '+x.name}else j++;
   const box=tbl.closest('.scroll')||tbl;
+  const nm=p=>(p.name||'').replace(/^(Field assumptions: )?([A-C]|\d)\. /,'').replace(/; (([A-C]|\d)\. )?(.)/g,(m,a,c,d)=>' and '+d.toLowerCase()).replace(/^./,c=>c.toUpperCase());
+  const tt=(p,j)=>{if(!o.byName)return title+(parts.length>1?` (${j+1} of ${parts.length})`:'');const s=parts.filter(x=>x.name===p.name);return nm(p)+(s.length>1?` (${s.indexOf(p)+1} of ${s.length})`:'')};
   parts.forEach((p,j)=>{const keep=o.keep&&!p.rows.includes(o.keep)?[o.keep,...p.rows]:p.rows;
-    add(ch,j?id+'-'+(j+1):id,title+(parts.length>1?` (${j+1} of ${parts.length})`:''),[...(j===0&&o.first||[]),box,...(o.after||[])],{k:o.k,s:o.s,tbl:'#'+tbl.id,rows:keep,name:p.name})});
+    add(ch,j?id+'-'+(j+1):id,tt(p,j),[...(j===0&&o.first||[]),box,...(o.after||[])],{k:o.byName?title:o.k,s:o.s,tbl:'#'+tbl.id,rows:o.byName&&!p.name.includes('; ')?keep.filter(n=>!trs[n-1].classList.contains('sec')):keep});
+  });
 };
 
 /* 1. QUESTION AND BOUNDARY CONDITIONS */
@@ -1237,7 +1255,8 @@ add('What to do','conditions','Conditions, numbers and data still needed',q('#ac
 {const n=$('slides').children.length;q('#files h2').remove();q('#files .lede').remove();
 add('Deck','files','Viability deck',$('files'),{bare:1,steps:n,deck:1});}
 /* DEEP DIVE */
-add('Deep dive','deep',q('#deep h2'),mk('div','toc',[['findings','Findings','Unit economics, grant gap, public money, best cases, risks'],['sensitivity','Sensitivity','One change at a time, price and volume, grant size, service area'],['inputs','Inputs','Change any value for any option'],['calculations','Workings','Every number and every formula'],['annex','Annex','Monthly P&amp;L, full plan period, notes and sources'],['glossary','Glossary','What each term means']].map(x=>`<a href="#${x[0]}"><b>${x[1]}</b>${x[2]}</a>`).join('')),{s:'The evidence behind the answer. Everything recalculates with your settings.'});
+q('#deep h2').textContent='What is in this section';
+add('Deep dive','deep',q('#deep h2'),mk('div','toc',[['findings','Findings','Unit economics, grant gap, public money, best cases, risks'],['sensitivity','Sensitivity','One change at a time, price and volume, grant size, service area'],['inputs','Inputs','Change any value for any option'],['calculations','Workings','Every number and every formula'],['annex','Annex','Monthly P&amp;L, full plan period, notes and sources'],['glossary','Glossary','What each term means']].map(x=>`<a href="#${x[0]}"><b>${x[1]}</b>${x[2]}</a>`).join('')),{k:'Deep dive',s:'The evidence behind the answer. Everything recalculates with your settings.'});
 {const o2='Based on Option 2 (Jalodbust, grant, no NGO fee).',k=K.findings,[a,b,c]=document.querySelectorAll('#findings .two'),u=par('unitBar'),g=par('grantBars');
 add('Deep dive','findings',h('unitHead'),[u,$('noWork')],{k,s:o2});
 add('Deep dive','grant',h('grantHead'),g,{k,s:'How much of the vehicle a grant must pay before the operator can carry a loan for the rest.'});
@@ -1247,20 +1266,21 @@ add('Deep dive','risks','Risks and outcome by option',c,{k,s:'Left: one change a
 const hs=[...document.querySelectorAll('#sensitivity h3')];
 split('Deep dive','sensitivity',$('sensA'),9,'One change at a time',{k,s,keep:1});
 const D=par('sensC').parentElement,E=par('sensD').parentElement;
-add('Deep dive','price-volume','Price, tanks and take-home',[hs[1],par('sensB'),$('sensBnote'),hs[2],par('sensE')],{k});
+add('Deep dive','price-volume','Family take-home by price and tanks a month',[par('sensB'),$('sensBnote')],{k});
+add('Deep dive','jobs','Take-home and price needed, by jobs a month',par('sensE'),{k});
 add('Deep dive','smallest-grant',hs[3],D,{k});
 add('Deep dive','service-area',hs[4],E,{k});}
 pages.effects();
 {const ceil=$('gCeil').closest('.scroll'),btn=q('#inputs .btns');
-split('Deep dive','inputs',$('inTable'),8,'Inputs',{s:'Change any value and every number updates. Changed cells turn green.',first:[btn,ceil]});}
-split('Deep dive','calculations',$('calcTable'),9,'Workings: every number, every formula',{s:'For checking the numbers against the workbook. Row numbers are the same.'});
+split('Deep dive','inputs',$('inTable'),7,'Inputs for all six options',{byName:1,m:2,s:'Change any value and every number updates. Changed cells turn green.',first:[wrap('inhead',btn,ceil)]});}
+split('Deep dive','calculations',$('calcTable'),9,'Workings: every number, every formula',{byName:1,s:'For checking the numbers against the workbook. Row numbers are the same.'});
 {const k='Annex',hs=document.querySelectorAll('#annex h3'),bn=q('#annex .ddb>.note');
 add('Deep dive','annex',hs[0],par('plTable'),{k});
 add('Deep dive','plan',hs[1],[par('yrTable'),bn],{k});
 add('Deep dive','sources',hs[2],[$('srcNotes'),mk('p','src','Prepared by Anantha Moorthy, WELL Labs, December 2026.')],{k});
 document.querySelectorAll('#glossary .gls').forEach((g,i)=>{const t=q('h3',g).textContent;q('h3',g).remove();add('Glossary',i?'glossary-'+(i+1):'glossary',t,g,{k:'Glossary'})});}
 
-const SUB={'price-volume':'Read across for more jobs and down for a higher price.','smallest-grant':'The more tanks a month, the smaller the grant needed.','service-area':'Set the two inputs, then read the last column.','assumption-effects':'How the answer moves when one assumption changes.',annex:'Money in, each cost, and what is left for the family.',plan:'The same results over one year and over the whole plan.',sources:'What is counted, and where the numbers come from.',glossary:'Words about income, costs and funding.','glossary-2':'Words about the vehicles and the daily work.','glossary-3':'Short forms and place names.'};
+const SUB={'price-volume':'Option 2 costs, no loan. Read across for more jobs and down for a higher price.',jobs:'For Option 2. Green cells reach the target, or need no price rise.','smallest-grant':'The more tanks a month, the smaller the grant needed.','service-area':'Set the two inputs, then read the last column.','assumption-effects':'How the answer moves when one assumption changes.',annex:'Money in, each cost, and what is left for the family.',plan:'The same results over one year and over the whole plan.',sources:'What is counted, and where the numbers come from.',glossary:'Words about income, costs and funding.','glossary-2':'Words about the vehicles and the daily work.','glossary-3':'Short forms and place names.'};
 pages.forEach(p=>{const t=p.t;if(p.hero||p.deck)return;const w=document.createTreeWalker(p.el,4);let n;while(n=w.nextNode())if(n.parentElement.closest('h2,h3'))n.textContent=n.textContent.replace(/^[A-E]\d?\. /,'');
   if(SUB[p.id]&&!q('.hd .sub,.hd .lede,.hd .note',p.el))q('.hd',p.el).append(mk('p','sub',SUB[p.id]))});
 const bar=mk('div');bar.id='pvBar';
@@ -1270,7 +1290,7 @@ main.after(bar);document.body.append(toc);document.body.classList.add('pv');
 {const a=mk('a','',B);a.href='#method';q('body>nav a').before(a);const g=mk('a','','Glossary');g.href='#glossary';q('body>nav a[href="#deep"]').after(g)}
 const NAV={'#method':B,'#summary':'Answer','#calc':'Calculator','#compare':'Compare','#actions':'What to do','#files':'Deck','#deep':'Deep dive','#glossary':'Glossary'};
 let at=-1,step=0;
-const label=p=>p.name?p.t.textContent.replace(/:.*/,'').replace(/ \(.*/,'')+': '+p.name.replace(/^\d\. |; \d\./g,m=>m[0]===';'?';':''):p.t.textContent;
+const label=p=>(/^(inputs|calculations)/.test(p.id)?(p.id[0]==='i'?'Inputs: ':'Workings: '):'')+p.t.textContent;
 const gls=mk('dialog');gls.id='pvGl';gls.setAttribute('aria-label','Glossary');document.body.append(gls);
 const glsHTML='<button type="button" class="btn ghost x">Close</button><h2>Glossary</h2>'+pages.filter(p=>p.ch==='Glossary').map(p=>`<div class="gls"><h3>${p.t.textContent}</h3>${q('dl',p.fx).outerHTML}</div>`).join('');
 $('pvGls').onclick=()=>{gls.innerHTML=glsHTML;q('.x',gls).onclick=()=>gls.close();gls.showModal();gls.scrollTop=0};
@@ -1288,10 +1308,11 @@ function fit(){badge();$('covT').textContent=$('ctxT').textContent;
   if(p.deck){document.body.style.setProperty('--bh',H+'px');$('slides').scrollTo({left:step*$('slides').clientWidth,behavior:'instant'});return}
   /* text takes one of a few fixed sizes (28, 24, 22, 20, 18 px at full HD), and pages sharing a table share one size */
   const ok=z=>{p.fx.style.zoom=z;return p.fx.offsetHeight*z<=H&&p.fx.scrollWidth<=p.fx.clientWidth+1};
-  const Z=[1.75,1.5,1.375,1.25,1.125,1,.9,.8].map(t=>t*u);let k=0;
+  const Z=(p.ch==='Deep dive'?[1.375,1.25,1.125,1,.9,.8]:[1.75,1.5,1.375,1.25,1.125,1,.9,.8]).map(t=>t*u);let k=0;
   const kin=p.tbl?pages.filter(x=>x.tbl===p.tbl):[p];
-  kin.forEach(x=>{if(p.tbl)showRows(x);while(k<Z.length-1&&!ok(Z[k]))k++});
-  if(p.tbl)showRows(p);p.fx.style.zoom=Z[k];
+  const head=q('.inhead',p.fx);
+  kin.forEach(x=>{if(p.tbl)showRows(x);if(head)head.style.display=x===kin[0]?'':'none';while(k<Z.length-1&&!ok(Z[k]))k++});
+  if(p.tbl)showRows(p);if(head)head.style.display='';p.fx.style.zoom=Z[k];
 }
 function go(i,s=0,dir=1){
   i=Math.max(0,Math.min(pages.length-1,i));const p=pages[i],same=i===at;
