@@ -146,7 +146,7 @@ details[open]>summary{margin-bottom:12px}
 #mkIn .sl{margin:0 0 10px}#mkIn .row{align-items:center}#mkIn .row label{font-weight:500;font-size:14px}#mkIn .row span{flex:0 0 190px;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink2)}#mkIn input{width:96px}
 #heroAns{border-radius:14px;max-width:100%}#heroAns .dot{flex:0 0 10px}
 .chip span{white-space:nowrap}
-#cmp td:first-child{min-width:190px}#sens td:first-child{min-width:200px}
+#cmp{min-width:1000px}#cmp td{white-space:nowrap}#cmp td,#cmp th{padding:10px 7px}#cmp td:first-child{min-width:180px}#sens td:first-child{min-width:200px}
 @media(max-width:600px){.bar .top{gap:8px;padding:8px 0}.bar .ctl{flex:1 1 auto}.seg{width:100%}.seg button{flex:1}.chip{width:100%;gap:8px;font-size:13px}.chip b{font-size:16px}.mini{flex:1}html{scroll-padding-top:190px}header{padding:24px 0 22px}}
 .duo{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 18px;margin:10px 0 4px}
 .duo .dl{font-size:12.5px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
@@ -173,7 +173,7 @@ footer{color:var(--ink2);font-size:13px;border-top:1px solid var(--line);padding
       <div class="seg" id="tgFee" role="group" aria-label="NGO fee"><button type="button" data-v="0">No fee</button><button type="button" data-v="1">₹ per tank</button></div></div>
     <div class="chip" id="chip"></div>
   </div>
-  <nav aria-label="Sections"><a href="#calc">1 · Calculator</a><a href="#compare">2 · Compare</a><a href="#market">3 · Market</a><a href="#findings">4 · Findings</a><a href="#emi">5 · Loan and EMI</a><a href="#labour">6 · Who gets paid</a><a href="#inputs">7 · Assumptions</a></nav>
+  <nav aria-label="Sections"><a href="#calc">1 · Calculator</a><a href="#compare">2 · Jalodbust vs trucks</a><a href="#market">3 · Market</a><a href="#findings">4 · Findings</a><a href="#emi">5 · Loan and EMI</a><a href="#labour">6 · Who gets paid</a><a href="#inputs">7 · Assumptions</a></nav>
 </div></div>
 <main><div class="w">
 
@@ -208,18 +208,13 @@ footer{color:var(--ink2);font-size:13px;border-top:1px solid var(--line);padding
 
 <!-- ============ COMPARE ============ -->
 <section id="compare">
-  <div class="sh"><div class="num">2</div><div><h2>All four situations, side by side</h2><p class="lead">Same price, jobs, distance and target for each; only the two switches change. The highlighted row is the one selected above. Below the four Jalodbust situations are the two truck benchmarks.</p></div></div>
-  <div class="card tw"><table id="cmp"></table></div>
-  <div class="card tw" style="margin-top:16px">
-    <h3>Truck benchmarks: Rajankunte and Devanahalli</h3>
-    <table id="trk"></table>
-    <p class="hint" id="trkNote"></p>
-  </div>
+  <div class="sh"><div class="num">2</div><div><h2>Jalodbust vs trucks: all six situations</h2><p class="lead">The four Jalodbust situations (set by the two switches) next to the two truck benchmarks, Rajankunte and Devanahalli. Same tanks a month, distance and target for all six. The highlighted row is the one selected above.</p></div></div>
+  <div class="card tw"><table id="cmp"></table><p class="hint" id="trkNote" style="margin-top:12px"></p></div>
   <div class="card" style="margin-top:16px">
     <h3>Family take-home by tanks a month</h3>
     <div class="leg" id="lineLeg" style="margin-bottom:6px"></div>
     <div class="chart" id="lineChart"></div>
-    <p class="hint">Dashed line: family target. Grey band: beyond what one vehicle can do. Hover for values.</p>
+    <p class="hint">Solid lines: Jalodbust. Dashed lines: trucks, before the municipal crew. Black dashed line: family target. Grey band: beyond one Jalodbust's limit. Hover for values.</p>
   </div>
 </section>
 
@@ -377,7 +372,7 @@ const FIELDS=[
  {k:'tFuel',l:'Diesel price',u:'₹/litre',n:'Bengaluru, Nov 2026.'},
  {k:'crew',l:'Truck crew salary (municipal payroll)',u:'₹/month',n:'Driver ₹20,000 + helper ₹12,000–15,000. Shown separately.'}];
 const SITS=[{f:'grant',e:0,n:'Full grant, no fee'},{f:'grant',e:1,n:'Full grant, with fee'},{f:'loan',e:0,n:'Subsidy + loan, no fee'},{f:'loan',e:1,n:'Subsidy + loan, with fee'}];
-const COL=['var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
+const COL=['var(--s1)','var(--s2)','var(--s3)','var(--s4)'],TCOL=['#5b6b7a','#14212e'];
 
 const MK=[['area','Service area','km²',0.1],['hh','Houses or buildings per km²','',50],['cycle','Emptying cycle','years',0.5],['uptake','Share that call a vehicle','%',5],['narrow','Share in lanes a truck cannot enter','%',5],['nJ','Jalodbust vehicles','',1],['nT','Truck vehicles','',1],['respJ','Jalodbust response time','days',0.5],['respT','Truck response time','days',0.5],['priceT','Truck price per tank','₹',50]];
 let S=Object.assign({},DEF),fund='grant',fee=0;
@@ -492,19 +487,21 @@ function render(){
 
   /* compare table */
   const yes=(b,t,f)=>`<span class="pill ${b?'ok':'no'}">${b?t:f}</span>`;
-  $('cmp').innerHTML=`<thead><tr><th>Situation</th><th class="n">NAMASTE subsidy</th><th class="n">Top-up grant</th><th class="n">Loan</th><th class="n">EMI / month</th><th class="n">Left per tank</th><th class="n">Take-home at ${nf(r.tanks)} tanks</th><th class="n">Gap to target</th><th class="n">Tanks needed</th><th class="n">Price needed</th><th>One vehicle?</th></tr></thead><tbody>`+
-    R.map((x,i)=>`<tr class="${i===si?'sel':''}"><td><span class="sw" style="background:${COL[i]}"></span>${SITS[i].n}</td><td class="n">${lakh(x.subsidy)}</td><td class="n">${x.topup?lakh(x.topup):'—'}</td><td class="n">${x.loan?lakh(x.loan):'—'}</td><td class="n">${inr(x.emi)}</td><td class="n">${inr(x.left)}</td><td class="n">${inr(x.home)}</td><td class="n ${x.gap>=0?'ok':'no'}">${inr(x.gap)}</td><td class="n">${isFinite(x.need)?x.need:'Never'}</td><td class="n">${isFinite(x.pNeed)?inr(x.pNeed):'—'}${x.pNeed>S.ceil?' <span class="no">(above ceiling)</span>':''}</td><td>${x.gap>=0?yes(1,'Works today'):x.fits?yes(1,`Yes, at ${x.need} tanks`):yes(0,'','Over the limit')}</td></tr>`).join('')+'</tbody>';
-
-  const T=[['Rajankunte (municipal tariff)',truck(S.priceR)],['Devanahalli (private market)',truck(S.priceD)]];
-  $('trk').innerHTML=`<thead><tr><th>Truck, ${lakh(S.tCapex)} paid by State or central fund</th><th class="n">Price</th><th class="n">EMI</th><th class="n">Left per tank</th><th class="n">Surplus at ${nf(T[0][1].tanks)} tanks</th><th class="n">Gap to target</th><th class="n">Crew paid by ULB</th><th class="n">Surplus after crew</th><th class="n">Tanks needed</th><th class="n">Price needed</th><th>One truck?</th></tr></thead><tbody>`+
-    T.map(([n,x])=>`<tr><td>${n}</td><td class="n">${inr(x.price)}</td><td class="n">₹0</td><td class="n">${inr(x.left)}</td><td class="n">${inr(x.home)}</td><td class="n ${x.gap>=0?'ok':'no'}">${inr(x.gap)}</td><td class="n">${inr(S.crew)}</td><td class="n ${x.after>=0?'ok':'no'}">${inr(x.after)}</td><td class="n">${isFinite(x.need)?x.need:'Never'}</td><td class="n">${isFinite(x.pNeed)?inr(x.pNeed):'—'}</td><td>${x.gap>=0?yes(1,'Works today'):x.need<=x.limit?yes(1,`Yes, at ${x.need} tanks`):yes(0,'','Over the limit')}</td></tr>`).join('')+'</tbody>';
-  $('trkNote').textContent=`Same tanks a month, distance, repairs share and monthly overheads as the Jalodbust. A truck empties a tank in ${S.tTrips} trip and can do ${nf(T[0][1].limit)} tanks a month. Its ${inr(S.crew)} crew is on the municipal payroll, so the surplus is shown before and after paying it. Tanks needed with the crew paid from the surplus: Rajankunte ${isFinite(T[0][1].needCrew)?T[0][1].needCrew:'never'}, Devanahalli ${isFinite(T[1][1].needCrew)?T[1][1].needCrew:'never'}.`;
+  const T=[['Rajankunte',truck(S.priceR)],['Devanahalli',truck(S.priceD)]];
+  const ve=x=>x.gap>=0?yes(1,'Works today'):x.need<=x.limit?yes(1,`Yes, at ${x.need} tanks`):yes(0,'','Over the limit');
+  $('cmp').innerHTML=`<thead><tr><th>Situation</th><th>Paid for by</th><th class="n">Price</th><th class="n">EMI / month</th><th class="n">Left per tank</th><th class="n">Take-home<br>at ${nf(r.tanks)} tanks</th><th class="n">Gap to target</th><th class="n">Tanks needed</th><th class="n">Price needed</th><th>One vehicle?</th><th class="n">After<br>municipal crew</th></tr></thead><tbody>
+   <tr><th colspan="11">Jalodbust · ${lakh(S.capex)} · 1,000 L, enters narrow lanes</th></tr>`+
+    R.map((x,i)=>`<tr class="${i===si?'sel':''}"><td><span class="sw" style="background:${COL[i]}"></span>${SITS[i].n}</td><td>${x.loan?'Subsidy + loan':'Grant'}<div class="hint" style="margin:0">₹${nf(x.subsidy/1e5,1)} + ₹${nf(x.balance/1e5,1)} lakh</div></td><td class="n">${inr(S.price)}</td><td class="n">${inr(x.emi)}</td><td class="n">${inr(x.left)}</td><td class="n"><b>${inr(x.home)}</b></td><td class="n ${x.gap>=0?'ok':'no'}">${inr(x.gap)}</td><td class="n">${isFinite(x.need)?x.need:'Never'}</td><td class="n">${isFinite(x.pNeed)?inr(x.pNeed):'—'}${x.pNeed>S.ceil?' <span class="no">(above ceiling)</span>':''}</td><td>${ve(x)}</td><td class="n">—</td></tr>`).join('')+
+   `<tr><th colspan="11">Truck · ${lakh(S.tCapex)} · one load a tank, cannot enter narrow lanes</th></tr>`+
+    T.map(([n,x],j)=>`<tr><td><span class="sw" style="background:${TCOL[j]}"></span>${n}</td><td>Public fund<div class="hint" style="margin:0">${lakh(S.tCapex)}, no EMI</div></td><td class="n">${inr(x.price)}</td><td class="n">₹0</td><td class="n">${inr(x.left)}</td><td class="n"><b>${inr(x.home)}</b></td><td class="n ${x.gap>=0?'ok':'no'}">${inr(x.gap)}</td><td class="n">${isFinite(x.need)?x.need:'Never'}</td><td class="n">${isFinite(x.pNeed)?inr(x.pNeed):'—'}</td><td>${ve(x)}</td><td class="n ${x.after>=0?'ok':'no'}">${inr(x.after)}</td></tr>`).join('')+'</tbody>';
+  $('trkNote').textContent=`Trucks: same tanks a month, distance, repairs share and overheads as the Jalodbust. A truck empties a tank in ${S.tTrips} trip and can do ${nf(T[0][1].limit)} tanks a month. Its ${inr(S.crew)} crew is on the municipal payroll, so the surplus is shown before and after paying it. Tanks needed with the crew paid from the surplus: Rajankunte ${isFinite(T[0][1].needCrew)?T[0][1].needCrew:'never'}, Devanahalli ${isFinite(T[1][1].needCrew)?T[1][1].needCrew:'never'}.`;
   lineChart(R,si);emiSection(r);labour(r);marketRender(r);findings(R,si);
 }
 
-function lineChart(R,si){
-  const W=760,H=320,m={l:64,r:150,t:14,b:36},lim=R[0].limit,tmax=Math.max(60,Math.ceil(lim*1.15));
-  const vals=R.flatMap(x=>[x.th(0),x.th(tmax)]).concat([S.target,0]);
+function lineChart(R0,si){
+  const TR=[truck(S.priceR),truck(S.priceD)].map(x=>({th:t=>t*x.left-x.fixed,limit:x.limit}));const R=R0.concat(TR),NM=SITS.map(x=>x.n).concat(['Truck, Rajankunte','Truck, Devanahalli']),CC=COL.concat(TCOL);
+  const W=760,H=360,m={l:64,r:160,t:14,b:36},lim=R[0].limit,tmax=Math.max(60,Math.ceil(lim*1.15));
+  const vals=R0.flatMap(x=>[x.th(0),x.th(tmax)]).concat([S.target,0,TR[0].th(tmax)]);
   let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*.06;lo-=pad;hi+=pad;
   const X=t=>m.l+(W-m.l-m.r)*t/tmax,Y=v=>m.t+(H-m.t-m.b)*(hi-v)/(hi-lo);
   const st=(()=>{const sp=(hi-lo)/5,p=10**Math.floor(Math.log10(sp)),e=sp/p;return (e>=5?10:e>=2?5:e>=1?2:1)*p})();
@@ -515,16 +512,17 @@ function lineChart(R,si){
   g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(S.target)}" y2="${Y(S.target)}" stroke="#191919" stroke-dasharray="5 4" stroke-width="1.2"/><text x="${m.l+4}" y="${Y(S.target)-5}" font-size="11" fill="#191919">Target ${inr(S.target)}</text>`;
   g+=`<line x1="${X(S.demand)}" x2="${X(S.demand)}" y1="${m.t}" y2="${H-m.b}" stroke="#9aa4ae" stroke-dasharray="2 3"/><text x="${X(S.demand)+4}" y="${H-m.b-6}" font-size="11" fill="#5c6670">Today ${nf(S.demand)}</text>`;
   // end labels, de-collided
-  const ends=R.map((x,i)=>({i,y:Y(x.th(tmax))})).sort((a,b)=>a.y-b.y);for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<14)ends[k].y=ends[k-1].y+14;
-  R.forEach((x,i)=>{g+=`<line x1="${X(0)}" y1="${Y(x.th(0))}" x2="${X(tmax)}" y2="${Y(x.th(tmax))}" stroke="${COL[i]}" stroke-width="${i===si?3:2}" stroke-linecap="round"/>`});
-  ends.forEach(e=>g+=`<text x="${W-m.r+6}" y="${e.y+4}" font-size="11.5" fill="#191919" font-weight="${e.i===si?700:400}">${SITS[e.i].n}</text>`);
+  const ends=R.map((x,i)=>({i,y:Math.max(m.t+4,Math.min(H-m.b,Y(x.th(tmax))))})).sort((a,b)=>a.y-b.y);for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<14)ends[k].y=ends[k-1].y+14;const ov=ends.at(-1).y-(H-m.b);if(ov>0)ends.forEach(e=>e.y-=ov);
+  g+=`<defs><clipPath id="pc"><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}"/></clipPath></defs><g clip-path="url(#pc)">`;
+  R.forEach((x,i)=>{g+=`<line x1="${X(0)}" y1="${Y(x.th(0))}" x2="${X(tmax)}" y2="${Y(x.th(tmax))}" stroke="${CC[i]}" stroke-width="${i===si?3:2}" stroke-linecap="round" ${i>3?'stroke-dasharray="7 5"':''}/>`});g+='</g>';
+  ends.forEach(e=>g+=`<text x="${W-m.r+6}" y="${e.y+4}" font-size="11.5" fill="#191919" font-weight="${e.i===si?700:400}">${NM[e.i]}</text>`);
   g+=`<line id="cross" x1="0" x2="0" y1="${m.t}" y2="${H-m.b}" stroke="#191919" stroke-width="1" visibility="hidden"/><rect id="hit" x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent"/>`;
-  $('lineChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Family take-home against tanks a month for four situations">${g}</svg><div class="tip" id="tip"></div>`;
-  $('lineLeg').innerHTML=SITS.map((s,i)=>`<span><i style="background:${COL[i]}"></i>${s.n}</span>`).join('');
+  $('lineChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Family take-home against tanks a month for six situations">${g}</svg><div class="tip" id="tip"></div>`;
+  $('lineLeg').innerHTML=NM.map((n,i)=>`<span><i style="background:${CC[i]}"></i>${n}${i>3?' (dashed)':''}</span>`).join('');
   const svg=$('lineChart').querySelector('svg'),tip=$('tip'),cr=$('cross');
   $('hit').addEventListener('mousemove',ev=>{const b=svg.getBoundingClientRect(),sx=(ev.clientX-b.left)*W/b.width;const t=Math.max(0,Math.min(tmax,Math.round((sx-m.l)/(W-m.l-m.r)*tmax)));
     cr.setAttribute('x1',X(t));cr.setAttribute('x2',X(t));cr.setAttribute('visibility','visible');
-    tip.innerHTML=`<b>${t} tanks a month</b>${t>lim?' <span class="no">(over limit)</span>':''}`+R.map((x,i)=>`<div><span><span class="sw" style="background:${COL[i]}"></span>${SITS[i].n}</span><b>${inr(x.th(t))}</b></div>`).join('');
+    tip.innerHTML=`<b>${t} tanks a month</b>${t>lim?' <span class="no">(over Jalodbust limit)</span>':''}`+R.map((x,i)=>`<div><span><span class="sw" style="background:${CC[i]}"></span>${NM[i]}</span><b>${inr(x.th(t))}</b></div>`).join('');
     tip.style.display='block';const px=X(t)*b.width/W;tip.style.left=(px>b.width/2?px-tip.offsetWidth-12:px+12)+'px';tip.style.top='10px'});
   $('hit').addEventListener('mouseleave',()=>{tip.style.display='none';cr.setAttribute('visibility','hidden')});
 }
