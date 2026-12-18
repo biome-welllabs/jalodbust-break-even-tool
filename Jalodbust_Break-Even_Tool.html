@@ -208,8 +208,13 @@ footer{color:var(--ink2);font-size:13px;border-top:1px solid var(--line);padding
 
 <!-- ============ COMPARE ============ -->
 <section id="compare">
-  <div class="sh"><div class="num">2</div><div><h2>All four situations, side by side</h2><p class="lead">Same price, jobs, distance and target for each; only the two switches change. The highlighted row is the one selected above.</p></div></div>
+  <div class="sh"><div class="num">2</div><div><h2>All four situations, side by side</h2><p class="lead">Same price, jobs, distance and target for each; only the two switches change. The highlighted row is the one selected above. Below the four Jalodbust situations are the two truck benchmarks.</p></div></div>
   <div class="card tw"><table id="cmp"></table></div>
+  <div class="card tw" style="margin-top:16px">
+    <h3>Truck benchmarks: Rajankunte and Devanahalli</h3>
+    <table id="trk"></table>
+    <p class="hint" id="trkNote"></p>
+  </div>
   <div class="card" style="margin-top:16px">
     <h3>Family take-home by tanks a month</h3>
     <div class="leg" id="lineLeg" style="margin-bottom:6px"></div>
@@ -325,7 +330,8 @@ footer{color:var(--ink2);font-size:13px;border-top:1px solid var(--line);padding
 const DEF={capex:1900000,subsidy:750000,rate:0.06,years:7,feeAmt:450,price:1500,demand:30,km:20,target:30000,ceil:2500,
   trips:3,tday:5,days:30,mins:90,mileage:11,fuel:110.93,charge:11,rep:0.05,ppe:1000,disp:0,lime:600,lic:2000,ins:0,pack:50000,life:4,
   salary:0,helper:0,
-  area:1,hh:1000,cycle:3,uptake:100,narrow:30,nJ:1,nT:1,respJ:1,respT:3,priceT:2500,capT:120};
+  area:1,hh:1000,cycle:3,uptake:100,narrow:30,nJ:1,nT:1,respJ:1,respT:3,priceT:2500,
+  tCapex:2800000,priceR:750,priceD:2500,tTrips:1,tTday:4,tMins:45,tMileage:6,tPump:0.6,tFuel:98.8,crew:33500};
 const FIELDS=[
  {s:'Vehicle and funding'},
  {k:'capex',l:'Vehicle cost (total capital cost)',u:'₹',n:'Jalodbust, as quoted.'},
@@ -358,11 +364,22 @@ const FIELDS=[
  {k:'life',l:'Battery life',u:'years',n:'Field: 3–5.'},
  {s:'Hired labour (outside the family)'},
  {k:'salary',l:'Hired driver or helper salary',u:'₹/month',n:'₹0 when the operator drives.'},
- {k:'helper',l:'Casual labour per tank',u:'₹/tank',n:'₹0 when the operator works alone.'}];
+ {k:'helper',l:'Casual labour per tank',u:'₹/tank',n:'₹0 when the operator works alone.'},
+ {s:'Truck benchmarks (Rajankunte and Devanahalli)'},
+ {k:'tCapex',l:'Truck cost',u:'₹',n:'Paid by a State or central fund, so no EMI.'},
+ {k:'priceR',l:'Rajankunte price per tank',u:'₹/tank',n:'Municipal tariff.'},
+ {k:'priceD',l:'Devanahalli price per tank',u:'₹/tank',n:'Private market price.'},
+ {k:'tTrips',l:'Truck trips to empty one tank',u:'trips',n:'One load.'},
+ {k:'tTday',l:'Truck trips a day',u:'trips/day',n:'About 4; verify with FSTP gate log.'},
+ {k:'tMins',l:'Truck minutes per trip',u:'minutes',n:'About 45.'},
+ {k:'tMileage',l:'Truck mileage',u:'km/litre',n:'4–6.'},
+ {k:'tPump',l:'Truck fuel while pumping',u:'litres/trip',n:'Engine runs the pump.'},
+ {k:'tFuel',l:'Diesel price',u:'₹/litre',n:'Bengaluru, Nov 2026.'},
+ {k:'crew',l:'Truck crew salary (municipal payroll)',u:'₹/month',n:'Driver ₹20,000 + helper ₹12,000–15,000. Shown separately.'}];
 const SITS=[{f:'grant',e:0,n:'Full grant, no fee'},{f:'grant',e:1,n:'Full grant, with fee'},{f:'loan',e:0,n:'Subsidy + loan, no fee'},{f:'loan',e:1,n:'Subsidy + loan, with fee'}];
 const COL=['var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
 
-const MK=[['area','Service area','km²',0.1],['hh','Houses or buildings per km²','',50],['cycle','Emptying cycle','years',0.5],['uptake','Share that call a vehicle','%',5],['narrow','Share in lanes a truck cannot enter','%',5],['nJ','Jalodbust vehicles','',1],['nT','Truck vehicles','',1],['respJ','Jalodbust response time','days',0.5],['respT','Truck response time','days',0.5],['priceT','Truck price per tank','₹',50],['capT','Truck limit','tanks/month',10]];
+const MK=[['area','Service area','km²',0.1],['hh','Houses or buildings per km²','',50],['cycle','Emptying cycle','years',0.5],['uptake','Share that call a vehicle','%',5],['narrow','Share in lanes a truck cannot enter','%',5],['nJ','Jalodbust vehicles','',1],['nT','Truck vehicles','',1],['respJ','Jalodbust response time','days',0.5],['respT','Truck response time','days',0.5],['priceT','Truck price per tank','₹',50]];
 let S=Object.assign({},DEF),fund='grant',fee=0;
 try{const v=JSON.parse(localStorage.getItem('jalodbust-v2')||'null');if(v){Object.assign(S,v.S||{});fund=v.fund||fund;fee=v.fee??fee}}catch(e){}
 const save=()=>{try{localStorage.setItem('jalodbust-v2',JSON.stringify({S,fund,fee}))}catch(e){}};
@@ -397,6 +414,15 @@ function calc(fd,fe){
   return r;
 }
 
+function truck(price){
+  const r={};r.price=price;r.trip=(S.km/S.tMileage+S.tPump)*S.tFuel;r.fuelT=S.tTrips*r.trip;r.repT=S.rep*price;
+  r.left=price-r.fuelT-r.repT;r.fixed=S.ppe+S.disp+S.lime+(S.lic+S.ins)/12;r.limit=S.tTday*S.days/S.tTrips;r.tanks=Math.min(S.demand,r.limit);
+  r.home=r.tanks*r.left-r.fixed;r.gap=r.home-S.target;r.after=r.home-S.crew;
+  r.need=r.left<=0?Infinity:Math.ceil((S.target+r.fixed)/r.left-1e-9);
+  r.pNeed=r.tanks>0?Math.ceil(((S.target+r.fixed)/r.tanks+r.fuelT)/(1-S.rep)):Infinity;
+  r.needCrew=r.left<=0?Infinity:Math.ceil((S.target+r.fixed+S.crew)/r.left-1e-9);
+  r.hours=r.tanks*S.tTrips*S.tMins/60;return r;
+}
 /* ---------- controls ---------- */
 const SL=[['rPrice','oPrice','price',v=>inr(v)],['rDemand','oDemand','demand',v=>v+' tanks'],['rKm','oKm','km',v=>v+' km'],['rTarget','oTarget','target',v=>inr(v)]];
 SL.forEach(([r,o,k,f])=>{$(r).addEventListener('input',e=>{S[k]=+e.target.value;render()})});
@@ -469,6 +495,10 @@ function render(){
   $('cmp').innerHTML=`<thead><tr><th>Situation</th><th class="n">NAMASTE subsidy</th><th class="n">Top-up grant</th><th class="n">Loan</th><th class="n">EMI / month</th><th class="n">Left per tank</th><th class="n">Take-home at ${nf(r.tanks)} tanks</th><th class="n">Gap to target</th><th class="n">Tanks needed</th><th class="n">Price needed</th><th>One vehicle?</th></tr></thead><tbody>`+
     R.map((x,i)=>`<tr class="${i===si?'sel':''}"><td><span class="sw" style="background:${COL[i]}"></span>${SITS[i].n}</td><td class="n">${lakh(x.subsidy)}</td><td class="n">${x.topup?lakh(x.topup):'—'}</td><td class="n">${x.loan?lakh(x.loan):'—'}</td><td class="n">${inr(x.emi)}</td><td class="n">${inr(x.left)}</td><td class="n">${inr(x.home)}</td><td class="n ${x.gap>=0?'ok':'no'}">${inr(x.gap)}</td><td class="n">${isFinite(x.need)?x.need:'Never'}</td><td class="n">${isFinite(x.pNeed)?inr(x.pNeed):'—'}${x.pNeed>S.ceil?' <span class="no">(above ceiling)</span>':''}</td><td>${x.gap>=0?yes(1,'Works today'):x.fits?yes(1,`Yes, at ${x.need} tanks`):yes(0,'','Over the limit')}</td></tr>`).join('')+'</tbody>';
 
+  const T=[['Rajankunte (municipal tariff)',truck(S.priceR)],['Devanahalli (private market)',truck(S.priceD)]];
+  $('trk').innerHTML=`<thead><tr><th>Truck, ${lakh(S.tCapex)} paid by State or central fund</th><th class="n">Price</th><th class="n">EMI</th><th class="n">Left per tank</th><th class="n">Surplus at ${nf(T[0][1].tanks)} tanks</th><th class="n">Gap to target</th><th class="n">Crew paid by ULB</th><th class="n">Surplus after crew</th><th class="n">Tanks needed</th><th class="n">Price needed</th><th>One truck?</th></tr></thead><tbody>`+
+    T.map(([n,x])=>`<tr><td>${n}</td><td class="n">${inr(x.price)}</td><td class="n">₹0</td><td class="n">${inr(x.left)}</td><td class="n">${inr(x.home)}</td><td class="n ${x.gap>=0?'ok':'no'}">${inr(x.gap)}</td><td class="n">${inr(S.crew)}</td><td class="n ${x.after>=0?'ok':'no'}">${inr(x.after)}</td><td class="n">${isFinite(x.need)?x.need:'Never'}</td><td class="n">${isFinite(x.pNeed)?inr(x.pNeed):'—'}</td><td>${x.gap>=0?yes(1,'Works today'):x.need<=x.limit?yes(1,`Yes, at ${x.need} tanks`):yes(0,'','Over the limit')}</td></tr>`).join('')+'</tbody>';
+  $('trkNote').textContent=`Same tanks a month, distance, repairs share and monthly overheads as the Jalodbust. A truck empties a tank in ${S.tTrips} trip and can do ${nf(T[0][1].limit)} tanks a month. Its ${inr(S.crew)} crew is on the municipal payroll, so the surplus is shown before and after paying it. Tanks needed with the crew paid from the surplus: Rajankunte ${isFinite(T[0][1].needCrew)?T[0][1].needCrew:'never'}, Devanahalli ${isFinite(T[1][1].needCrew)?T[1][1].needCrew:'never'}.`;
   lineChart(R,si);emiSection(r);labour(r);marketRender(r);findings(R,si);
 }
 
@@ -541,20 +571,20 @@ function market(o){
   const M=Object.assign({},S,o||{}),r=calc(fund,fee),lim=r.limit;
   const total=M.area*M.hh*(M.uptake/100)/(M.cycle*12),narrow=total*M.narrow/100,open=total-narrow;
   const lo=Math.min(M.price,M.priceT),wJ=M.nJ>0?M.nJ/Math.max(.1,M.respJ)*lo/M.price:0,wT=M.nT>0?M.nT/Math.max(.1,M.respT)*lo/M.priceT:0;
-  let oJ=wJ+wT>0?open*wJ/(wJ+wT):0,oT=open-oJ;const capJ=M.nJ*lim,capT=M.nT*M.capT;
+  let oJ=wJ+wT>0?open*wJ/(wJ+wT):0,oT=open-oJ;const tLim=M.tTday*M.days/M.tTrips,capJ=M.nJ*lim,capT=M.nT*tLim;
   let dJ=narrow+oJ,sJ=Math.min(dJ,capJ),sT=Math.min(oT,capT);
   const spillT=Math.max(0,oT-capT),spillJ=Math.max(0,Math.min(oJ,dJ-capJ));
   const xJ=Math.min(spillT,capJ-sJ),xT=Math.min(spillJ,capT-sT);sJ+=xJ;sT+=xT;
   return {total,narrow,open,oJ,oT,capJ,capT,sJ,sT,unserved:total-sJ-sT,perJ:M.nJ>0?sJ/M.nJ:0,perT:M.nT>0?sT/M.nT:0,lim,winsJ:dJ+xJ,needJ:Math.ceil((narrow+oJ)/lim-1e-9),shareOpenJ:open>0?oJ/open:0};
 }
 function marketRender(r){
-  if(!$('mkIn').dataset.b){$('mkIn').dataset.b=1;$('mkIn').innerHTML=MK.map(([k,l,u,st])=>`<div class="sl"><div class="row"><label for="mk_${k}">${l}</label><span><input class="num" type="number" id="mk_${k}" data-mk="${k}" min="0" step="${st}"> ${u}</span></div></div>`).join('')+'<p class="hint">Jalodbust price and its limit come from the calculator.</p>';
+  if(!$('mkIn').dataset.b){$('mkIn').dataset.b=1;$('mkIn').innerHTML=MK.map(([k,l,u,st])=>`<div class="sl"><div class="row"><label for="mk_${k}">${l}</label><span><input class="num" type="number" id="mk_${k}" data-mk="${k}" min="0" step="${st}"> ${u}</span></div></div>`).join('')+'<p class="hint">Jalodbust price and limit come from the calculator; truck limit from the truck assumptions.</p>';
     $('mkIn').addEventListener('change',e=>{const k=e.target.dataset.mk;if(!k)return;let v=+e.target.value;if(!isFinite(v)||v<0)return;if(['uptake','narrow'].includes(k))v=Math.min(100,v);if(k==='cycle')v=Math.max(.25,v);S[k]=v;render()});}
   MK.forEach(([k])=>{const el=$('mk_'+k);if(document.activeElement!==el)el.value=S[k];el.classList.toggle('ch',S[k]!==DEF[k])});
   const m=market(),need=r.need,ok=isFinite(need)&&m.perJ>=need;
   $('mkHead').className='verdict '+(ok?'ok':'no');
   $('mkHead').innerHTML=`<b>Each Jalodbust gets about ${nf(m.perJ)} tanks a month</b><br>${nf(m.total)} tanks fall due each month in ${nf(S.area,1)} km². ${isFinite(need)?(ok?`That is enough: ${need} are needed for the target in this situation.`:`It needs ${need} for the target in this situation${need>m.lim?', more than one vehicle can do':''}.`):'In this situation each tank loses money.'}`;
-  $('mkKpi').innerHTML=[['Tanks due a month',nf(m.total),`${nf(S.area*S.hh)} houses ÷ ${nf(S.cycle,1)} yr ÷ 12`],['Jalodbust share',nf(m.sJ/Math.max(m.total,1e-9)*100)+'%',`${nf(m.narrow)} narrow-lane + ${nf(m.oJ)} open-lane`],['Per truck',nf(m.perT),S.nT>0?`${S.nT} truck${S.nT>1?'s':''}, limit ${nf(S.capT)}`:'No trucks'],['Unserved',nf(m.unserved),m.unserved>0.5?`Add ${Math.ceil(m.unserved/m.lim)} Jalodbust`:'All tanks covered']]
+  $('mkKpi').innerHTML=[['Tanks due a month',nf(m.total),`${nf(S.area*S.hh)} houses ÷ ${nf(S.cycle,1)} yr ÷ 12`],['Jalodbust share',nf(m.sJ/Math.max(m.total,1e-9)*100)+'%',`${nf(m.narrow)} narrow-lane + ${nf(m.oJ)} open-lane`],['Per truck',nf(m.perT),S.nT>0?`${S.nT} truck${S.nT>1?'s':''}, limit ${nf(S.tTday*S.days/S.tTrips)} each`:'No trucks'],['Unserved',nf(m.unserved),m.unserved>0.5?`Add ${Math.ceil(m.unserved/m.lim)} Jalodbust`:'All tanks covered']]
     .map(k=>`<div class="kpi"><div class="k">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
   $('mkTable').innerHTML=`<thead><tr><th></th><th class="n">Jalodbust</th><th class="n">Trucks</th></tr></thead><tbody>
    <tr><td>Vehicles</td><td class="n">${S.nJ}</td><td class="n">${S.nT}</td></tr>
@@ -579,6 +609,7 @@ function findings(R,si){
    `<b>Only ${fits.length?fits.join(' and '):'no situation'}</b> reach${fits.length===1?'es':''} the target with one vehicle at ${inr(S.price)} a tank.`,
    `<b>The NGO fee is the largest single cost:</b> ${inr(S.feeAmt)} a tank cuts the money left per tank from ${inr(g0.left)} to ${inr(g1.left)}, so tanks needed rise from ${g0.need} to ${isFinite(g1.need)?g1.need:'never'}.`,
    `<b>The loan adds a fixed ${inr(l0.emi)} a month</b> on ${lakh(l0.loan)} borrowed after the NAMASTE subsidy. With a grant and no fee, ${g0.need} tanks are needed; with the loan, ${isFinite(l0.need)?l0.need:'never'}${l0.need>l0.limit?', above the '+nf(l0.limit)+'-tank vehicle limit':''}.`,
+   `<b>Trucks:</b> at ${nf(r.tanks)} tanks, a truck leaves ${inr(truck(S.priceR).home)} at the Rajankunte price (${inr(S.priceR)}) and ${inr(truck(S.priceD).home)} at the Devanahalli price (${inr(S.priceD)}), before a ${inr(S.crew)} municipal crew. The truck works on price, not on lanes: it cannot enter the narrow lanes the Jalodbust serves.`,
    `<b>Market:</b> ${nf(S.area,1)} km² with ${nf(S.hh)} houses per km² on a ${nf(S.cycle,1)}-year cycle gives ${nf(m.total)} tanks a month; each Jalodbust gets about ${nf(m.perJ)} against ${isFinite(r.need)?r.need:'—'} needed.`];
   $('finds').innerHTML=F.map(x=>`<li style="margin:6px 0">${x}</li>`).join('');
   const s=SITS[si],A=[['As selected',{}],['Price ₹1,800',{price:1800}],['Price ₹2,000',{price:2000}],['Price ₹2,500 (market maximum)',{price:S.ceil}],['40 tanks a month',{demand:40}],['Vehicle limit ('+nf(r.limit)+' tanks)',{demand:r.limit}],['Disposal 10 km round trip',{km:10}],['Disposal 30 km round trip',{km:30}],['4 trips a tank (bigger tanks)',{trips:4}],['Repairs at 2% of price',{rep:.02}],['26 working days',{days:26}],['Target ₹40,000',{target:40000}],['Interest 9%',{rate:.09}],['Loan over 10 years',{years:10}],['NAMASTE subsidy ₹5 lakh',{subsidy:500000}]];
