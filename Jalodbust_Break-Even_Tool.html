@@ -146,7 +146,7 @@ details[open]>summary{margin-bottom:12px}
 #mkIn .mkg{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}#mkIn .mkg:first-child{margin-top:0}#mkIn .sl{margin:0 0 8px}#mkIn .row{align-items:center}#mkIn .row label{font-weight:500;font-size:14px}#mkIn .row span{flex:0 0 150px;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink2)}#mkIn input{width:84px}
 #heroAns{border-radius:14px;max-width:100%}#heroAns .dot{flex:0 0 10px}
 .chip span{white-space:nowrap}
-#learnT{min-width:1080px}#learnT td{vertical-align:top}#learnT td.les{min-width:300px;white-space:normal;color:var(--ink)}#learnT td.inp{min-width:200px;color:var(--ink2);font-size:13.5px}#learnT .nm{font-weight:650}
+#learnT{min-width:760px}#learnT tr.lr td{border-bottom:2px solid var(--line);padding-top:0;background:transparent!important}#learnT tr.lr .lsn{background:var(--accent2);border-radius:8px;padding:8px 12px;font-size:13.8px;color:#0d4458}#learnT tr.mn td{border-bottom:0}#learnT td{vertical-align:top}#learnT td.inp{min-width:200px;color:var(--ink2);font-size:13.5px}#learnT .nm{font-weight:650}
 #cmp{min-width:1000px}#cmp td{white-space:nowrap}#cmp td,#cmp th{padding:10px 7px}#cmp td:first-child{min-width:180px}#sens td:first-child{min-width:200px}
 @media(max-width:600px){.bar .top{gap:8px;padding:8px 0}.bar .ctl{flex:1 1 auto}.seg{width:100%}.seg button{flex:1}.chip{width:100%;gap:8px;font-size:13px}.chip b{font-size:16px}.mini{flex:1}html{scroll-padding-top:190px}header{padding:24px 0 22px}}
 .duo{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 18px;margin:10px 0 4px}
@@ -366,7 +366,7 @@ footer{color:var(--ink2);font-size:13px;border-top:1px solid var(--line);padding
 <!-- ============ LEARN ============ -->
 <section id="learn">
   <div class="sh"><div class="num">5</div><div><h2>Learning scenarios: nine worked cases</h2><p class="lead">Nine cases worked through for you, each changing one or two inputs from the base. Read across a row: what was changed, what happened, and what it teaches. They work out again whenever you edit the assumptions, and they ignore the funding and fee switches at the top: each case sets its own.</p></div></div>
-  <div class="howto"><b>How to read this</b><span>"What changes" lists the inputs moved away from the base. The middle columns are the outcome. The last column is the lesson in one or two sentences. Row 1 is the starting point the others are compared with.</span></div>
+  <div class="howto"><b>How to read this</b><span>"What changes" lists the inputs moved away from the base. The middle columns are the outcome. The shaded line under each row is the lesson. Row 1 is the starting point the others are compared with.</span></div>
   <div class="card tw"><table id="learnT"></table></div>
 </section>
 
@@ -830,8 +830,8 @@ function learnRender(){
   const k9=mkRun({mins:120});
   C.push({n:'Slower loads',f:'Full grant, no fee',i:`120 minutes a load instead of ${nf(S.mins)} (${hmF(k9.m.doorJ)} at a house)`,x:k9.x,served:k9.m.perJ,
     l:`A longer visit cuts the Jalodbust's share of open-lane jobs from ${nf(mb.shareOpenJ*100)}% to ${nf(k9.m.shareOpenJ*100)}%. Narrow-lane work is not affected, because there is no competition there.`});
-  $('learnT').innerHTML='<thead><tr><th>#</th><th>Scenario</th><th>What changes</th><th>Funding</th><th class="n">Tanks served</th><th class="n">Take-home</th><th class="n">Gap to target</th><th class="n">Tanks needed</th><th>Works?</th><th>What it teaches</th></tr></thead><tbody>'+
-   C.map((c,i)=>{const x=c.x,sv=c.served!=null?c.served:x.tanks;return `<tr class="${i?'':'sel'}"><td>${i+1}</td><td class="nm">${c.n}</td><td class="inp">${c.i}</td><td>${c.f}</td><td class="n">${nf(sv)}</td><td class="n">${x?`<b>${inr(x.home)}</b>`:'—'}</td><td class="n ${x&&x.gap>=0?'ok':'no'}">${x?inr(x.gap):'—'}</td><td class="n">${x?nd(x)+(isFinite(x.need)&&x.need>x.limit?' <span class="no">(over limit)</span>':''):'—'}</td><td>${x?`<span class="pill ${x.gap>=0?'ok':'no'}">${x.gap>=0?'Yes':'No'}</span>`:'<span class="pill no">No service</span>'}</td><td class="les">${c.l}</td></tr>`}).join('')+'</tbody>';
+  $('learnT').innerHTML='<thead><tr><th>#</th><th>Scenario</th><th>What changes</th><th>Funding</th><th class="n">Tanks served</th><th class="n">Take-home</th><th class="n">Gap to target</th><th class="n">Tanks needed</th><th>Works?</th></tr></thead><tbody>'+
+   C.map((c,i)=>{const x=c.x,sv=c.served!=null?c.served:x.tanks;return `<tr class="mn ${i?'':'sel'}"><td>${i+1}</td><td class="nm">${c.n}</td><td class="inp">${c.i}</td><td>${c.f}</td><td class="n">${nf(sv)}</td><td class="n">${x?`<b>${inr(x.home)}</b>`:'—'}</td><td class="n ${x&&x.gap>=0?'ok':'no'}">${x?inr(x.gap):'—'}</td><td class="n">${x?nd(x)+(isFinite(x.need)&&x.need>x.limit?' <span class="no">(over limit)</span>':''):'—'}</td><td>${x?`<span class="pill ${x.gap>=0?'ok':'no'}">${x.gap>=0?'Yes':'No'}</span>`:'<span class="pill no">No service</span>'}</td></tr><tr class="lr"><td></td><td colspan="8"><div class="lsn"><b>What it teaches:</b> ${c.l}</div></td></tr>`}).join('')+'</tbody>';
 }
 function si0(){return SITS.findIndex(s=>s.f===fund&&s.e===fee)}
 function withS(o,fn){const old=S;S=Object.assign({},S,o);try{return fn()}finally{S=old}}
