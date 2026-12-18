@@ -450,7 +450,7 @@ function render(){
   $('heroAns').innerHTML=`<span class="dot ${ok?'ok':''}"></span><span>${SITS[si].n}: the family takes home <b>${inr(r.home)}</b> a month against a ${inr(S.target)} target</span>`;
   $('chip').innerHTML=`<span style="color:var(--ink2)">Take-home</span><b class="${ok?'ok':'no'}">${inr(r.home)}</b><span class="mini"><i class="${ok?'ok':''}" style="width:${Math.max(0,Math.min(100,r.home/S.target*100))}%"></i></span><span style="color:var(--ink2)">of ${inr(S.target)}</span>`;
   $('kpis').innerHTML=[
-    ['Family take-home',inr(r.home),`Target ${inr(S.target)}`,ok],
+    ['Money left per tank',inr(r.left),`After fuel, charging, repairs${r.feeT?', NGO fee':''}`,r.left>0?null:false],
     ['Tanks needed',isFinite(r.need)?r.need:'Never',`Today ${nf(S.demand)}; limit ${nf(r.limit)}`,r.fits&&r.need<=S.demand],
     ['Price needed',isFinite(r.pNeed)?inr(r.pNeed):'—',`Now ${inr(S.price)}; max ${inr(S.ceil)}`,r.pNeed<=S.price],
     ['Loan EMI (fixed)',inr(r.emi),fund==='loan'?`${r.months} months, any income`:'Full grant',null]
