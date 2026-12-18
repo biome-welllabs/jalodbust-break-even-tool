@@ -143,7 +143,7 @@ details>summary::-webkit-details-marker{display:none}
 details>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(-45deg);transition:transform .2s}
 details[open]>summary::before{transform:rotate(45deg)}
 details[open]>summary{margin-bottom:12px}
-#mkIn .sl{margin:0 0 10px}#mkIn .row{align-items:center}#mkIn .row label{font-weight:500;font-size:14px}#mkIn .row span{flex:0 0 190px;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink2)}#mkIn input{width:96px}
+#mkIn .mkg{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}#mkIn .mkg:first-child{margin-top:0}#mkIn .sl{margin:0 0 8px}#mkIn .row{align-items:center}#mkIn .row label{font-weight:500;font-size:14px}#mkIn .row span{flex:0 0 150px;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink2)}#mkIn input{width:84px}
 #heroAns{border-radius:14px;max-width:100%}#heroAns .dot{flex:0 0 10px}
 .chip span{white-space:nowrap}
 #cmp{min-width:1000px}#cmp td{white-space:nowrap}#cmp td,#cmp th{padding:10px 7px}#cmp td:first-child{min-width:180px}#sens td:first-child{min-width:200px}
@@ -153,6 +153,45 @@ details[open]>summary{margin-bottom:12px}
 .duo .big{margin:2px 0 0;color:var(--ink)}.duo .big.ok{color:var(--ok)}.duo .big.no{color:var(--bad)}.duo .big.tg{color:var(--ink2)}
 .duo .op{font-size:28px;font-weight:300;color:var(--ink3);padding-bottom:4px}
 @media(max-width:600px){.duo .op{display:none}.duo{gap:10px 20px}}
+.mkflow{display:flex;align-items:stretch;gap:0;padding:0;overflow:hidden}
+.mkflow .st{flex:1;padding:18px 20px;position:relative;min-width:0}
+.mkflow .st+.st{border-left:1px solid var(--line)}
+.mkflow .st .k{font-size:12px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em}
+.mkflow .st .v{font-size:28px;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2;margin:4px 0 2px}
+.mkflow .st .s{font-size:13px;color:var(--ink2)}
+.mkflow .st.hl{background:var(--accent2)}.mkflow .st.hl .v{color:var(--accent)}
+.mkflow .st+.st::before{content:"→";position:absolute;left:-10px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--ink3)}
+@media(max-width:760px){.mkflow{flex-direction:column}.mkflow .st+.st{border-left:0;border-top:1px solid var(--line)}.mkflow .st+.st::before{display:none}}
+.h2h{display:grid;grid-template-columns:1.25fr 1fr 1fr;font-size:14px}
+.h2h>div{padding:9px 8px;border-bottom:1px solid var(--line)}
+.h2h .hd{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);border-bottom:2px solid var(--line)}
+.h2h .n{text-align:right;font-variant-numeric:tabular-nums}
+.h2h .lb{color:var(--ink2)}
+.h2h .win{font-weight:700;color:var(--ok)}
+.h2h .tot{font-weight:700;background:var(--soft)}
+.sharebar{display:flex;height:30px;border-radius:8px;overflow:hidden;gap:2px;margin:14px 0 6px}
+.sharebar div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:650;font-size:13px;white-space:nowrap;overflow:hidden;min-width:0}
+.stack{display:flex;height:46px;border-radius:10px;overflow:hidden;gap:2px;margin:4px 0 10px}
+.stack div{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;min-width:0;line-height:1.1}
+.stack div small{font-weight:500;font-size:11px;opacity:.9}
+.c-nar{background:#0f2a47}.c-oj{background:#257de0}.c-ot{background:#7d8a97}.c-un{background:#e4e8ed;color:#566473!important}
+.thhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:center;margin-bottom:16px}
+.thb .grp{font-size:12px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 6px}
+.thb .grp:first-child{margin-top:0}
+.thr{display:grid;grid-template-columns:200px 1fr 170px;gap:14px;align-items:center;padding:7px 8px;border-radius:10px}
+.thr.sel{background:#eef6fb}
+.thr .nm{font-size:14px;font-weight:600;line-height:1.25}.thr .nm small{display:block;font-weight:400;color:var(--ink2);font-size:12px}
+.thr .tr{position:relative;height:26px}
+.thr .tr .bg{position:absolute;inset:9px 0;background:var(--soft);border-radius:99px}
+.thr .tr .bar{position:absolute;top:3px;bottom:3px;border-radius:6px}
+.thr .tr .gap{position:absolute;top:3px;bottom:3px;border-radius:6px;background:repeating-linear-gradient(135deg,rgba(179,38,30,.16) 0 5px,rgba(179,38,30,.04) 5px 10px);border:1px dashed rgba(179,38,30,.45)}
+.thr .tr .zero{position:absolute;top:-4px;bottom:-4px;width:1px;background:#9aa4ae}
+.thr .tr .tgt{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--ink)}
+.thr .val{text-align:right;font-variant-numeric:tabular-nums}.thr .val b{font-size:17px}.thr .val small{display:block;font-size:12.5px}
+.thaxis{display:grid;grid-template-columns:200px 1fr 170px;gap:14px;padding:0 8px;margin-top:4px}
+.thaxis .ax{position:relative;height:18px;font-size:11.5px;color:var(--ink3)}
+.thaxis .ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+@media(max-width:700px){.thr,.thaxis{grid-template-columns:1fr}.thaxis>div:first-child,.thaxis>div:last-child{display:none}.thr .val{text-align:left}}
 footer{color:var(--ink2);font-size:13px;border-top:1px solid var(--line);padding:22px 0 40px}
 @media print{.bar,nav,#resetTop,.btn,#heroAns{display:none!important}header{background:#fff;color:#000}header .sub{color:#333}.card{box-shadow:none;break-inside:avoid}details>*{display:block}}
 </style>
@@ -210,41 +249,52 @@ footer{color:var(--ink2);font-size:13px;border-top:1px solid var(--line);padding
 <section id="compare">
   <div class="sh"><div class="num">2</div><div><h2>Jalodbust vs trucks: all six situations</h2><p class="lead">The four Jalodbust situations (set by the two switches) next to the two truck benchmarks, Rajankunte and Devanahalli. Same tanks a month, distance and target for all six. The highlighted row is the one selected above.</p></div></div>
   <div class="card tw"><table id="cmp"></table><p class="hint" id="trkNote" style="margin-top:12px"></p></div>
-  <div class="card" style="margin-top:16px">
-    <h3>Family take-home by tanks a month</h3>
+  <div class="card" style="margin-top:18px">
+    <div class="thhead"><h3 style="margin:0">Family take-home at <span id="thT"></span> tanks a month, against the target</h3><div class="leg" id="thLeg"></div></div>
+    <div id="thBars" class="thb"></div>
+  </div>
+  <details class="card" style="margin-top:18px"><summary>How take-home changes as tanks rise</summary>
     <div class="leg" id="lineLeg" style="margin-bottom:6px"></div>
     <div class="chart" id="lineChart"></div>
     <p class="hint">Solid lines: Jalodbust. Dashed lines: trucks, before the municipal crew. Black dashed line: family target. Grey band: beyond one Jalodbust's limit. Hover for values.</p>
-  </div>
+  </details>
 </section>
 
 <!-- ============ MARKET ============ -->
 <section id="market">
-  <div class="sh"><div class="num">3</div><div><h2>Market and competition: how many tanks does each vehicle get?</h2><p class="lead">Tanks a month come from the service area, not a guess. Houses ÷ emptying cycle gives the tanks that fall due each month. Narrow lanes go only to the Jalodbust; wider lanes are shared with trucks by number of vehicles, response time and price.</p></div></div>
-  <div class="grid g2">
+  <div class="sh"><div class="num">3</div><div><h2>Market and competition: how many tanks does a Jalodbust get?</h2><p class="lead">Tanks due each month come from the service area. Lanes a truck cannot enter go to the Jalodbust. In open lanes, both arrive the same day, but a Jalodbust spends about 4.5 hours at a house (three loads) and a truck about 25 minutes. That doorstep time, with price, decides who wins the open-lane jobs.</p></div></div>
+  <div class="card mkflow" id="mkFlow"></div>
+  <div class="grid g2" style="margin-top:18px">
     <div class="card">
-      <h3>Service area</h3>
+      <h3>Service area and competition</h3>
       <div id="mkIn"></div>
     </div>
-    <div class="card">
-      <div id="mkHead" class="verdict"></div>
-      <div class="grid g4" id="mkKpi"></div>
-      <h3 style="margin-top:18px">Who serves which tanks, each month</h3>
-      <div class="tw"><table id="mkTable"></table></div>
-      <p style="margin-top:12px"><button class="btn pri" type="button" id="useMk"></button> <span class="hint" id="useMsg"></span></p>
+    <div>
+      <div class="card"><div id="mkHead" class="verdict" style="margin:0"></div>
+        <p style="margin:14px 0 0"><button class="btn pri" type="button" id="useMk"></button> <span class="hint" id="useMsg"></span></p></div>
+      <div class="card" style="margin-top:18px">
+        <h3>Head to head in open lanes</h3>
+        <div class="h2h" id="h2h"></div>
+      </div>
     </div>
   </div>
-  <div class="card" style="margin-top:16px">
-    <h3>As the area grows</h3>
-    <div class="tw"><table id="mkScale"></table></div>
-    <p class="hint">Same density, cycle, narrow-lane share, prices and response times as above; trucks grow in step with area. Jalodbusts needed = tanks the Jalodbust fleet wins ÷ the vehicle limit, rounded up.</p>
+  <div class="card" style="margin-top:18px">
+    <h3>Where this month's tanks go</h3>
+    <div class="stack" id="mkStack"></div>
+    <div class="leg" id="mkLeg"></div>
   </div>
-  <details class="card" style="margin-top:16px"><summary>How the tanks are shared</summary>
-    <p class="fact"><b>Tanks due a month</b> = area (km²) × houses per km² × share that call a vehicle ÷ (emptying cycle in years × 12).</p>
-    <p class="fact"><b>Narrow-lane tanks</b> go only to the Jalodbust, since a truck cannot enter.</p>
-    <p class="fact"><b>Open-lane tanks</b> are shared by weight: number of vehicles × (1 ÷ response time in days) × (lowest price ÷ own price). A faster, cheaper fleet wins more. If one side is full, its extra tanks go to the other side if it has room; anything left is unserved.</p>
-    <p class="fact"><b>Each vehicle</b> gets its side's tanks ÷ its number of vehicles, capped at its monthly limit.</p>
-    <p class="hint">Response times, the narrow-lane share and truck price are planning values. Replace them with ward survey and operator data before use.</p>
+  <div class="card tw" style="margin-top:18px">
+    <h3>As the area grows</h3>
+    <table id="mkScale"></table>
+    <p class="hint">Same density, cycle, lane mix, prices, response and doorstep times. Trucks grow in step with area. Jalodbusts needed = tanks the Jalodbust side wins ÷ one vehicle's limit, rounded up.</p>
+  </div>
+  <details class="card" style="margin-top:18px"><summary>How the tanks are shared</summary>
+    <p class="fact"><b>Tanks due a month</b> = area × houses per km² × share that call a vehicle ÷ (emptying cycle in years × 12).</p>
+    <p class="fact"><b>Narrow lanes</b> go only to the Jalodbust: a truck cannot enter.</p>
+    <p class="fact"><b>Open lanes</b> are shared by pull: vehicles × (1 ÷ response time) × (1 ÷ hours at the door)<sup>w</sup> × (lowest price ÷ own price). w is the weight households give to doorstep time: 100% counts it fully, 0% ignores it.</p>
+    <p class="fact"><b>Hours at the door</b> = trips per tank × minutes per trip. Jalodbust: 3 × 90 = 270 minutes. Truck: 1 × 25 = 25 minutes.</p>
+    <p class="fact"><b>Limits:</b> each side serves at most its vehicles × monthly limit. Extra tanks pass to the other side if it has room; the rest are unserved.</p>
+    <p class="hint">Response times, doorstep times, lane mix and truck price are planning values. Replace them with ward survey and operator data.</p>
   </details>
 </section>
 
@@ -325,8 +375,8 @@ footer{color:var(--ink2);font-size:13px;border-top:1px solid var(--line);padding
 const DEF={capex:1900000,subsidy:750000,rate:0.06,years:7,feeAmt:450,price:1500,demand:30,km:20,target:30000,ceil:2500,
   trips:3,tday:5,days:30,mins:90,mileage:11,fuel:110.93,charge:11,rep:0.05,ppe:1000,disp:0,lime:600,lic:2000,ins:0,pack:50000,life:4,
   salary:0,helper:0,
-  area:1,hh:1000,cycle:3,uptake:100,narrow:30,nJ:1,nT:1,respJ:1,respT:3,priceT:2500,
-  tCapex:2800000,priceR:750,priceD:2500,tTrips:1,tTday:4,tMins:45,tMileage:6,tPump:0.6,tFuel:98.8,crew:33500};
+  area:1,hh:1000,cycle:3,uptake:100,narrow:30,nJ:1,nT:1,respJ:1,respT:1,priceT:2500,doorW:100,
+  tCapex:2800000,priceR:750,priceD:2500,tTrips:1,tTday:4,tMins:25,tMileage:6,tPump:0.6,tFuel:98.8,crew:33500};
 const FIELDS=[
  {s:'Vehicle and funding'},
  {k:'capex',l:'Vehicle cost (total capital cost)',u:'₹',n:'Jalodbust, as quoted.'},
@@ -366,7 +416,7 @@ const FIELDS=[
  {k:'priceD',l:'Devanahalli price per tank',u:'₹/tank',n:'Private market price.'},
  {k:'tTrips',l:'Truck trips to empty one tank',u:'trips',n:'One load.'},
  {k:'tTday',l:'Truck trips a day',u:'trips/day',n:'About 4; verify with FSTP gate log.'},
- {k:'tMins',l:'Truck minutes per trip',u:'minutes',n:'About 45.'},
+ {k:'tMins',l:'Truck minutes at the household per trip',u:'minutes',n:'About 25 (field).'},
  {k:'tMileage',l:'Truck mileage',u:'km/litre',n:'4–6.'},
  {k:'tPump',l:'Truck fuel while pumping',u:'litres/trip',n:'Engine runs the pump.'},
  {k:'tFuel',l:'Diesel price',u:'₹/litre',n:'Bengaluru, Nov 2026.'},
@@ -374,7 +424,7 @@ const FIELDS=[
 const SITS=[{f:'grant',e:0,n:'Full grant, no fee'},{f:'grant',e:1,n:'Full grant, with fee'},{f:'loan',e:0,n:'Subsidy + loan, no fee'},{f:'loan',e:1,n:'Subsidy + loan, with fee'}];
 const COL=['var(--s1)','var(--s2)','var(--s3)','var(--s4)'],TCOL=['#5b6b7a','#14212e'];
 
-const MK=[['area','Service area','km²',0.1],['hh','Houses or buildings per km²','',50],['cycle','Emptying cycle','years',0.5],['uptake','Share that call a vehicle','%',5],['narrow','Share in lanes a truck cannot enter','%',5],['nJ','Jalodbust vehicles','',1],['nT','Truck vehicles','',1],['respJ','Jalodbust response time','days',0.5],['respT','Truck response time','days',0.5],['priceT','Truck price per tank','₹',50]];
+const MK=[['area','Service area','km²',0.1],['hh','Houses or buildings per km²','',50],['cycle','Emptying cycle','years',0.5],['uptake','Share that call a vehicle','%',5],['narrow','Houses a truck cannot reach','%',5],['nJ','Jalodbust vehicles','',1],['nT','Truck vehicles','',1],['respJ','Jalodbust response time','days',0.5],['respT','Truck response time','days',0.5],['priceT','Truck price per tank','₹',50],['doorW','Weight on doorstep time','%',10]];
 let S=Object.assign({},DEF),fund='grant',fee=0;
 try{const v=JSON.parse(localStorage.getItem('jalodbust-v2')||'null');if(v){Object.assign(S,v.S||{});fund=v.fund||fund;fee=v.fee??fee}}catch(e){}
 const save=()=>{try{localStorage.setItem('jalodbust-v2',JSON.stringify({S,fund,fee}))}catch(e){}};
@@ -495,9 +545,25 @@ function render(){
    `<tr><th colspan="11">Truck · ${lakh(S.tCapex)} · one load a tank, cannot enter narrow lanes</th></tr>`+
     T.map(([n,x],j)=>`<tr><td><span class="sw" style="background:${TCOL[j]}"></span>${n}</td><td>Public fund<div class="hint" style="margin:0">${lakh(S.tCapex)}, no EMI</div></td><td class="n">${inr(x.price)}</td><td class="n">₹0</td><td class="n">${inr(x.left)}</td><td class="n"><b>${inr(x.home)}</b></td><td class="n ${x.gap>=0?'ok':'no'}">${inr(x.gap)}</td><td class="n">${isFinite(x.need)?x.need:'Never'}</td><td class="n">${isFinite(x.pNeed)?inr(x.pNeed):'—'}</td><td>${ve(x)}</td><td class="n ${x.after>=0?'ok':'no'}">${inr(x.after)}</td></tr>`).join('')+'</tbody>';
   $('trkNote').textContent=`Trucks: same tanks a month, distance, repairs share and overheads as the Jalodbust. A truck empties a tank in ${S.tTrips} trip and can do ${nf(T[0][1].limit)} tanks a month. Its ${inr(S.crew)} crew is on the municipal payroll, so the surplus is shown before and after paying it. Tanks needed with the crew paid from the surplus: Rajankunte ${isFinite(T[0][1].needCrew)?T[0][1].needCrew:'never'}, Devanahalli ${isFinite(T[1][1].needCrew)?T[1][1].needCrew:'never'}.`;
+  thBars(R,T,si);
   lineChart(R,si);emiSection(r);labour(r);marketRender(r);findings(R,si);
 }
 
+function thBars(R,T,si){
+  const rows=R.map((x,i)=>({n:SITS[i].n,sub:(x.loan?'NAMASTE + loan':'NAMASTE + grant')+(SITS[i].e?', NGO fee':''),h:x.home,c:COL[i],sel:i===si,g:'Jalodbust'})).concat(T.map(([n,x],j)=>({n:'Truck, '+n,sub:inr(x.price)+' a tank, before crew',h:x.home,c:TCOL[j],g:'Truck'})));
+  const lo=Math.min(0,...rows.map(r=>r.h)),hi=Math.max(S.target,...rows.map(r=>r.h))*1.04,P=v=>(v-lo)/(hi-lo)*100;
+  $('thT').textContent=nf(R[0].tanks);
+  $('thLeg').innerHTML=`<span><i style="background:var(--ink);width:3px;border-radius:0"></i>Target ${inr(S.target)}</span><span><i style="background:repeating-linear-gradient(135deg,rgba(179,38,30,.35) 0 3px,transparent 3px 6px);border:1px dashed rgba(179,38,30,.5)"></i>Shortfall to target</span>`;
+  let g='',html='';
+  rows.forEach(r=>{if(r.g!==g){g=r.g;html+=`<div class="grp">${g==='Jalodbust'?'Jalodbust · '+lakh(S.capex):'Truck benchmarks · '+lakh(S.tCapex)+', public fund'}</div>`}
+    const a=P(Math.min(0,r.h)),b=P(Math.max(0,r.h)),short=r.h<S.target;
+    html+=`<div class="thr ${r.sel?'sel':''}"><div class="nm"><span class="sw" style="background:${r.c}"></span>${r.n}<small>${r.sub}</small></div>
+     <div class="tr"><div class="bg"></div>${short?`<div class="gap" style="left:${P(Math.max(r.h,0))}%;width:${P(S.target)-P(Math.max(r.h,0))}%"></div>`:''}<div class="bar" style="left:${a}%;width:${b-a}%;background:${r.h<0?'var(--bad)':r.c}"></div><div class="zero" style="left:${P(0)}%"></div><div class="tgt" style="left:${P(S.target)}%"></div></div>
+     <div class="val"><b>${inr(r.h)}</b><small class="${short?'no':'ok'}">${short?inr(S.target-r.h)+' short':inr(r.h-S.target)+' above'}</small></div></div>`});
+  const st=(()=>{const sp=(hi-lo)/5,p=10**Math.floor(Math.log10(sp)),e=sp/p;return (e>=5?10:e>=2?5:e>=1?2:1)*p})();let ax='';for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)ax+=`<span style="left:${P(v)}%">${v<0?'−':''}₹${nf(Math.abs(v)/1000)}k</span>`;
+  html+=`<div class="thaxis"><div></div><div class="ax">${ax}</div><div></div></div>`;
+  $('thBars').innerHTML=html;
+}
 function lineChart(R0,si){
   const TR=[truck(S.priceR),truck(S.priceD)].map(x=>({th:t=>t*x.left-x.fixed,limit:x.limit}));const R=R0.concat(TR),NM=SITS.map(x=>x.n).concat(['Truck, Rajankunte','Truck, Devanahalli']),CC=COL.concat(TCOL);
   const W=760,H=360,m={l:64,r:160,t:14,b:36},lim=R[0].limit,tmax=Math.max(60,Math.ceil(lim*1.15));
@@ -566,38 +632,45 @@ function labour(r){
 }
 
 function market(o){
-  const M=Object.assign({},S,o||{}),r=calc(fund,fee),lim=r.limit;
+  const M=Object.assign({},S,o||{}),r=calc(fund,fee),lim=r.limit,tLim=M.tTday*M.days/M.tTrips;
   const total=M.area*M.hh*(M.uptake/100)/(M.cycle*12),narrow=total*M.narrow/100,open=total-narrow;
-  const lo=Math.min(M.price,M.priceT),wJ=M.nJ>0?M.nJ/Math.max(.1,M.respJ)*lo/M.price:0,wT=M.nT>0?M.nT/Math.max(.1,M.respT)*lo/M.priceT:0;
-  let oJ=wJ+wT>0?open*wJ/(wJ+wT):0,oT=open-oJ;const tLim=M.tTday*M.days/M.tTrips,capJ=M.nJ*lim,capT=M.nT*tLim;
-  let dJ=narrow+oJ,sJ=Math.min(dJ,capJ),sT=Math.min(oT,capT);
-  const spillT=Math.max(0,oT-capT),spillJ=Math.max(0,Math.min(oJ,dJ-capJ));
+  const doorJ=M.trips*M.mins/60,doorT=M.tTrips*M.tMins/60,w=M.doorW/100,lo=Math.min(M.price,M.priceT);
+  const pullJ=M.nJ>0?M.nJ/Math.max(.1,M.respJ)/Math.pow(doorJ,w)*lo/M.price:0;
+  const pullT=M.nT>0?M.nT/Math.max(.1,M.respT)/Math.pow(doorT,w)*lo/M.priceT:0;
+  let oJ=pullJ+pullT>0?open*pullJ/(pullJ+pullT):0,oT=open-oJ;const capJ=M.nJ*lim,capT=M.nT*tLim;
+  let sJ=Math.min(narrow+oJ,capJ),sT=Math.min(oT,capT);
+  const spillT=Math.max(0,oT-capT),spillJ=Math.max(0,Math.min(oJ,narrow+oJ-capJ));
   const xJ=Math.min(spillT,capJ-sJ),xT=Math.min(spillJ,capT-sT);sJ+=xJ;sT+=xT;
-  return {total,narrow,open,oJ,oT,capJ,capT,sJ,sT,unserved:total-sJ-sT,perJ:M.nJ>0?sJ/M.nJ:0,perT:M.nT>0?sT/M.nT:0,lim,winsJ:dJ+xJ,needJ:Math.ceil((narrow+oJ)/lim-1e-9),shareOpenJ:open>0?oJ/open:0};
+  const nJs=Math.min(sJ,narrow),oJs=sJ-nJs;
+  return {total,narrow,open,oJ,oT,capJ,capT,sJ,sT,nJs,oJs,unserved:Math.max(0,total-sJ-sT),perJ:M.nJ>0?sJ/M.nJ:0,perT:M.nT>0?sT/M.nT:0,lim,tLim,
+    needJ:Math.ceil((narrow+oJ)/lim-1e-9),shareOpenJ:open>0?oJ/open:0,doorJ,doorT,pullJ,pullT};
 }
 function marketRender(r){
-  if(!$('mkIn').dataset.b){$('mkIn').dataset.b=1;$('mkIn').innerHTML=MK.map(([k,l,u,st])=>`<div class="sl"><div class="row"><label for="mk_${k}">${l}</label><span><input class="num" type="number" id="mk_${k}" data-mk="${k}" min="0" step="${st}"> ${u}</span></div></div>`).join('')+'<p class="hint">Jalodbust price and limit come from the calculator; truck limit from the truck assumptions.</p>';
-    $('mkIn').addEventListener('change',e=>{const k=e.target.dataset.mk;if(!k)return;let v=+e.target.value;if(!isFinite(v)||v<0)return;if(['uptake','narrow'].includes(k))v=Math.min(100,v);if(k==='cycle')v=Math.max(.25,v);S[k]=v;render()});}
+  if(!$('mkIn').dataset.b){$('mkIn').dataset.b=1;
+    const grp=(t,ks)=>`<div class="mkg">${t}</div>`+ks.map(k=>{const f=MK.find(x=>x[0]===k);return `<div class="sl"><div class="row"><label for="mk_${k}">${f[1]}</label><span><input class="num" type="number" id="mk_${k}" data-mk="${k}" min="0" step="${f[3]}"> ${f[2]}</span></div></div>`}).join('');
+    $('mkIn').innerHTML=grp('Demand',['area','hh','cycle','uptake','narrow'])+grp('Vehicles in the area',['nJ','nT'])+grp('Competition',['respJ','respT','priceT','doorW'])+'<p class="hint">Doorstep times come from the assumptions: Jalodbust trips × minutes per trip, truck trips × minutes per trip. Jalodbust price comes from the calculator.</p>';
+    $('mkIn').addEventListener('change',e=>{const k=e.target.dataset.mk;if(!k)return;let v=+e.target.value;if(!isFinite(v)||v<0)return;if(['uptake','narrow','doorW'].includes(k))v=Math.min(100,v);if(k==='cycle')v=Math.max(.25,v);S[k]=v;render()});}
   MK.forEach(([k])=>{const el=$('mk_'+k);if(document.activeElement!==el)el.value=S[k];el.classList.toggle('ch',S[k]!==DEF[k])});
-  const m=market(),need=r.need,ok=isFinite(need)&&m.perJ>=need;
+  const m=market(),need=r.need,ok=isFinite(need)&&m.perJ>=need,hm=h=>h>=1?nf(h,1)+' h':nf(h*60)+' min';
+  $('mkFlow').innerHTML=[['Service area',nf(S.area,S.area%1?1:0)+' km²',`${nf(S.hh)} houses per km²`],['Houses',nf(S.area*S.hh),`${nf(S.uptake)}% call a vehicle`],['Tanks due a month',nf(m.total),`Emptied every ${nf(S.cycle,S.cycle%1?1:0)} years`],['Each Jalodbust gets',nf(m.perJ),isFinite(need)?`Needs ${need} for ${inr(S.target)}`:'Loses money per tank','hl']]
+    .map(x=>`<div class="st ${x[3]||''}"><div class="k">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join('');
   $('mkHead').className='verdict '+(ok?'ok':'no');
-  $('mkHead').innerHTML=`<b>Each Jalodbust gets about ${nf(m.perJ)} tanks a month</b><br>${nf(m.total)} tanks fall due each month in ${nf(S.area,1)} km². ${isFinite(need)?(ok?`That is enough: ${need} are needed for the target in this situation.`:`It needs ${need} for the target in this situation${need>m.lim?', more than one vehicle can do':''}.`):'In this situation each tank loses money.'}`;
-  $('mkKpi').innerHTML=[['Tanks due a month',nf(m.total),`${nf(S.area*S.hh)} houses ÷ ${nf(S.cycle,1)} yr ÷ 12`],['Jalodbust share',nf(m.sJ/Math.max(m.total,1e-9)*100)+'%',`${nf(m.narrow)} narrow-lane + ${nf(m.oJ)} open-lane`],['Per truck',nf(m.perT),S.nT>0?`${S.nT} truck${S.nT>1?'s':''}, limit ${nf(S.tTday*S.days/S.tTrips)} each`:'No trucks'],['Unserved',nf(m.unserved),m.unserved>0.5?`Add ${Math.ceil(m.unserved/m.lim)} Jalodbust`:'All tanks covered']]
-    .map(k=>`<div class="kpi"><div class="k">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
-  $('mkTable').innerHTML=`<thead><tr><th></th><th class="n">Jalodbust</th><th class="n">Trucks</th></tr></thead><tbody>
-   <tr><td>Vehicles</td><td class="n">${S.nJ}</td><td class="n">${S.nT}</td></tr>
-   <tr><td>Response time</td><td class="n">${nf(S.respJ,1)} days</td><td class="n">${nf(S.respT,1)} days</td></tr>
-   <tr><td>Price per tank</td><td class="n">${inr(S.price)}</td><td class="n">${inr(S.priceT)}</td></tr>
-   <tr><td>Narrow-lane tanks (Jalodbust only)</td><td class="n">${nf(m.narrow)}</td><td class="n">—</td></tr>
-   <tr><td>Open-lane tanks won</td><td class="n">${nf(m.oJ)} (${nf(m.shareOpenJ*100)}%)</td><td class="n">${nf(m.oT)} (${nf((1-m.shareOpenJ)*100)}%)</td></tr>
-   <tr><td>Monthly limit, all vehicles</td><td class="n">${nf(m.capJ)}</td><td class="n">${nf(m.capT)}</td></tr>
-   <tr class="sel"><td>Tanks served</td><td class="n">${nf(m.sJ)}</td><td class="n">${nf(m.sT)}</td></tr>
-   <tr class="sel"><td>Per vehicle</td><td class="n"><b>${nf(m.perJ)}</b></td><td class="n"><b>${nf(m.perT)}</b></td></tr></tbody>`;
+  $('mkHead').innerHTML=`<div class="vt">${ok?'Enough work':'Not enough work'} · ${SITS[si0()].n}</div><div class="big">${nf(m.perJ)} <small>tanks a month for each Jalodbust</small></div><p>${nf(m.nJs)} from lanes only it can enter, ${nf(m.oJs)} won in open lanes. ${isFinite(need)?(ok?`That covers the ${need} needed.`:`It needs ${need}${need>m.lim?', more than one vehicle can do':''}.`):''} ${m.shareOpenJ<.5?`Trucks take ${nf((1-m.shareOpenJ)*100)}% of open-lane jobs because they finish a house in ${hm(m.doorT)}, not ${hm(m.doorJ)}.`:''}</p>`;
   const pj=Math.round(m.perJ);$('useMk').textContent=`Use ${pj} tanks a month in the calculator`;$('useMk').onclick=()=>{S.demand=Math.max(1,Math.min(60,pj));$('useMsg').textContent='Calculator updated.';render()};
+  const tp=m.pullJ+m.pullT||1,cell=(v,win)=>`<div class="n ${win?'win':''}">${v}</div>`;
+  const rows=[['Vehicles in the area',S.nJ,S.nT,null],['Response time',nf(S.respJ,1)+' day'+(S.respJ===1?'':'s'),nf(S.respT,1)+' day'+(S.respT===1?'':'s'),S.respJ===S.respT?null:S.respJ<S.respT],
+    ['Time at the house per tank',hm(m.doorJ),hm(m.doorT),m.doorJ===m.doorT?null:m.doorJ<m.doorT],['Loads per tank',S.trips,S.tTrips,null],['Price per tank',inr(S.price),inr(S.priceT),S.price===S.priceT?null:S.price<S.priceT],
+    ['Monthly limit per vehicle',nf(m.lim),nf(m.tLim),null],['Pull (share of open lanes)',nf(m.pullJ/tp*100)+'%',nf(m.pullT/tp*100)+'%',m.pullJ>m.pullT]];
+  $('h2h').innerHTML=`<div class="hd"></div><div class="hd n">Jalodbust</div><div class="hd n">Truck</div>`+rows.map(x=>`<div class="lb ${x[0].startsWith('Pull')?'tot':''}">${x[0]}</div>${cell(x[1],x[3]===true)}${cell(x[2],x[3]===false)}`.replace(/class="n /g,x[0].startsWith('Pull')?'class="n tot ':'class="n ')).join('')+
+    `<div style="grid-column:1/-1;border:0;padding:0"><div class="sharebar"><div class="c-oj" style="flex:${Math.max(m.oJ,.001)}">${m.oJ>=1?nf(m.oJ):''}</div><div class="c-ot" style="flex:${Math.max(m.oT,.001)}">${m.oT>=1?nf(m.oT):''}</div></div><div class="hint" style="margin:0">Open-lane tanks a month: Jalodbust ${nf(m.oJ)}, trucks ${nf(m.oT)}. Green marks the advantage.</div></div>`;
+  const seg=[['c-nar',m.nJs,'Jalodbust, narrow lanes'],['c-oj',m.oJs,'Jalodbust, open lanes'],['c-ot',m.sT,'Trucks, open lanes'],['c-un',m.unserved,'Unserved']].filter(x=>x[1]>=.5);
+  $('mkStack').innerHTML=seg.map(x=>`<div class="${x[0]}" style="flex:${x[1]}">${x[1]/m.total>.08?nf(x[1]):''}${x[1]/m.total>.14?`<small>${nf(x[1]/m.total*100)}%</small>`:''}</div>`).join('');
+  $('mkLeg').innerHTML=seg.map(x=>`<span><i class="${x[0]}"></i>${x[2]}: <b>${nf(x[1])}</b></span>`).join('')+`<span>Total ${nf(m.total)} tanks a month</span>`;
   const areas=[1,2,3,4,5,Math.max(1,S.area)].filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b);
-  $('mkScale').innerHTML=`<thead><tr><th class="n">Area</th><th class="n">Houses</th><th class="n">Tanks due a month</th><th class="n">Jalodbust wins</th><th class="n">Jalodbusts needed</th><th class="n">Trucks</th></tr></thead><tbody>`+
-    areas.map(a=>{const nT=Math.round(S.nT/S.area*a);let nJ=1,x;for(let k=0;k<4;k++){x=market({area:a,nJ,nT});nJ=Math.max(1,x.needJ)}return `<tr class="${a===S.area?'sel':''}"><td class="n">${nf(a,a%1?1:0)} km²</td><td class="n">${nf(a*S.hh)}</td><td class="n">${nf(x.total)}</td><td class="n">${nf(x.narrow+x.oJ)}</td><td class="n">${x.needJ}</td><td class="n">${nT}</td></tr>`}).join('')+'</tbody>';
+  $('mkScale').innerHTML=`<thead><tr><th class="n">Area</th><th class="n">Houses</th><th class="n">Tanks due a month</th><th class="n">Jalodbust side wins</th><th class="n">Trucks win</th><th class="n">Jalodbusts needed</th><th class="n">Each Jalodbust gets</th><th class="n">Trucks</th></tr></thead><tbody>`+
+    areas.map(a=>{const nT=Math.round(S.nT/S.area*a);let nJ=1,x;for(let k=0;k<4;k++){x=market({area:a,nJ,nT});nJ=Math.max(1,x.needJ)}return `<tr class="${a===S.area?'sel':''}"><td class="n">${nf(a,a%1?1:0)} km²</td><td class="n">${nf(a*S.hh)}</td><td class="n">${nf(x.total)}</td><td class="n">${nf(x.narrow+x.oJ)}</td><td class="n">${nf(x.oT)}</td><td class="n">${x.needJ}</td><td class="n">${nf(x.perJ)}</td><td class="n">${nT}</td></tr>`}).join('')+'</tbody>';
 }
+function si0(){return SITS.findIndex(s=>s.f===fund&&s.e===fee)}
 function withS(o,fn){const old=S;S=Object.assign({},S,o);try{return fn()}finally{S=old}}
 function findings(R,si){
   const r=R[si],g0=R[0],g1=R[1],l0=R[2],m=market();
