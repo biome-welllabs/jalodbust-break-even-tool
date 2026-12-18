@@ -426,8 +426,8 @@ const COL=['var(--s1)','var(--s2)','var(--s3)','var(--s4)'],TCOL=['#5b6b7a','#14
 
 const MK=[['area','Service area','km²',0.1],['hh','Houses or buildings per km²','',50],['cycle','Emptying cycle','years',0.5],['uptake','Share that call a vehicle','%',5],['narrow','Houses a truck cannot reach','%',5],['nJ','Jalodbust vehicles','',1],['nT','Truck vehicles','',1],['respJ','Jalodbust response time','days',0.5],['respT','Truck response time','days',0.5],['priceT','Truck price per tank','₹',50],['doorW','Weight on doorstep time','%',10]];
 let S=Object.assign({},DEF),fund='grant',fee=0;
-try{const v=JSON.parse(localStorage.getItem('jalodbust-v2')||'null');if(v){Object.assign(S,v.S||{});fund=v.fund||fund;fee=v.fee??fee}}catch(e){}
-const save=()=>{try{localStorage.setItem('jalodbust-v2',JSON.stringify({S,fund,fee}))}catch(e){}};
+try{const v=JSON.parse(localStorage.getItem('jalodbust-v3')||'null');if(v){Object.assign(S,v.S||{});fund=v.fund||fund;fee=v.fee??fee}}catch(e){}
+const save=()=>{try{localStorage.setItem('jalodbust-v3',JSON.stringify({S,fund,fee}))}catch(e){}};
 
 const $=id=>document.getElementById(id);
 const nf=(v,d=0)=>Number(v).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
