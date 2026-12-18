@@ -148,6 +148,11 @@ details[open]>summary{margin-bottom:12px}
 .chip span{white-space:nowrap}
 #cmp td:first-child{min-width:190px}#sens td:first-child{min-width:200px}
 @media(max-width:600px){.bar .top{gap:8px;padding:8px 0}.bar .ctl{flex:1 1 auto}.seg{width:100%}.seg button{flex:1}.chip{width:100%;gap:8px;font-size:13px}.chip b{font-size:16px}.mini{flex:1}html{scroll-padding-top:190px}header{padding:24px 0 22px}}
+.duo{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 18px;margin:10px 0 4px}
+.duo .dl{font-size:12.5px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+.duo .big{margin:2px 0 0;color:var(--ink)}.duo .big.ok{color:var(--ok)}.duo .big.no{color:var(--bad)}.duo .big.tg{color:var(--ink2)}
+.duo .op{font-size:28px;font-weight:300;color:var(--ink3);padding-bottom:4px}
+@media(max-width:600px){.duo .op{display:none}.duo{gap:10px 20px}}
 footer{color:var(--ink2);font-size:13px;border-top:1px solid var(--line);padding:22px 0 40px}
 @media print{.bar,nav,#resetTop,.btn,#heroAns{display:none!important}header{background:#fff;color:#000}header .sub{color:#333}.card{box-shadow:none;break-inside:avoid}details>*{display:block}}
 </style>
@@ -431,8 +436,16 @@ function render(){
   const ok=r.gap>=0,pct=Math.max(0,Math.min(100,r.home/Math.max(S.target*1.5,r.home,1)*100)),tp=S.target/Math.max(S.target*1.5,r.home,1)*100;
   const why=r.left<=0?'Each tank loses money.':ok?'':(r.fits?`It needs ${r.need} tanks a month, or ${inr(r.pNeed)} a tank.`:`It needs ${r.need} tanks a month, more than one vehicle can do (${nf(r.limit)}).`+(r.pNeed<=S.ceil?` A price of ${inr(r.pNeed)} would work.`:''));
   $('verdict').className='verdict '+(ok?'ok':'no');
-  $('verdict').innerHTML=`<div class="vt">${ok?'Meets the target':'Falls short'} · ${SITS[si].n}</div><div class="big">${inr(r.home)} <small>family take-home a month</small></div>
-   <div class="meter"><i style="width:${pct}%"></i><u style="left:${tp}%"></u></div><div class="mlab"><span>${ok?inr(r.gap)+' above':inr(-r.gap)+' below'} target</span><span>Target ${inr(S.target)}</span></div>
+  $('verdict').innerHTML=`<div class="vt">${ok?'Meets the target':'Falls short'} · ${SITS[si].n}</div>
+   <div class="duo">
+     <div><div class="dl">Family take-home a month</div><div class="big">${inr(r.home)}</div></div>
+     <div class="op">${ok?'−':'+'}</div>
+     <div><div class="dl">${ok?'Above target by':'Short of target by'}</div><div class="big ${ok?'ok':'no'}">${inr(Math.abs(r.gap))}</div></div>
+     <div class="op">=</div>
+     <div><div class="dl">Target</div><div class="big tg">${inr(S.target)}</div></div>
+   </div>
+   <div class="meter"><i style="width:${pct}%"></i><u style="left:${tp}%"></u></div>
+   <div class="mlab"><span>${nf(Math.max(0,r.home/S.target*100))}% of target</span><span>Target ${inr(S.target)}</span></div>
    <p>At ${nf(r.tanks)} tanks and ${inr(S.price)} a tank. ${why}</p>`;
   $('heroAns').innerHTML=`<span class="dot ${ok?'ok':''}"></span><span>${SITS[si].n}: the family takes home <b>${inr(r.home)}</b> a month against a ${inr(S.target)} target</span>`;
   $('chip').innerHTML=`<span style="color:var(--ink2)">Take-home</span><b class="${ok?'ok':'no'}">${inr(r.home)}</b><span class="mini"><i class="${ok?'ok':''}" style="width:${Math.max(0,Math.min(100,r.home/S.target*100))}%"></i></span><span style="color:var(--ink2)">of ${inr(S.target)}</span>`;
