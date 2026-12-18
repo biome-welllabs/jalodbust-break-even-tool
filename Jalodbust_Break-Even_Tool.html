@@ -146,6 +146,7 @@ details[open]>summary{margin-bottom:12px}
 #mkIn .mkg{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}#mkIn .mkg:first-child{margin-top:0}#mkIn .sl{margin:0 0 8px}#mkIn .row{align-items:center}#mkIn .row label{font-weight:500;font-size:14px}#mkIn .row span{flex:0 0 150px;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink2)}#mkIn input{width:84px}
 #heroAns{border-radius:14px;max-width:100%}#heroAns .dot{flex:0 0 10px}
 .chip span{white-space:nowrap}
+#learnT{min-width:1080px}#learnT td{vertical-align:top}#learnT td.les{min-width:300px;white-space:normal;color:var(--ink)}#learnT td.inp{min-width:200px;color:var(--ink2);font-size:13.5px}#learnT .nm{font-weight:650}
 #cmp{min-width:1000px}#cmp td{white-space:nowrap}#cmp td,#cmp th{padding:10px 7px}#cmp td:first-child{min-width:180px}#sens td:first-child{min-width:200px}
 @media(max-width:600px){.bar .top{gap:8px;padding:8px 0}.bar .ctl{flex:1 1 auto}.seg{width:100%}.seg button{flex:1}.chip{width:100%;gap:8px;font-size:13px}.chip b{font-size:16px}.mini{flex:1}html{scroll-padding-top:190px}header{padding:24px 0 22px}}
 .duo{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 18px;margin:10px 0 4px}
@@ -176,6 +177,7 @@ details[open]>summary{margin-bottom:12px}
 .stack div small{font-weight:500;font-size:11px;opacity:.9}
 .c-nar{background:#0f2a47}.c-oj{background:#257de0}.c-ot{background:#7d8a97}.c-un{background:#e4e8ed;color:#566473!important}
 .thhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:center;margin-bottom:16px}
+.why3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 16px}.why3>div{background:var(--soft);border-radius:12px;padding:14px}.why3 .k{font-size:12px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em}.why3 .vs{display:flex;justify-content:space-between;gap:8px;margin:8px 0 6px;font-variant-numeric:tabular-nums}.why3 .vs b{font-size:17px}.why3 .vs small{display:block;font-size:12px;color:var(--ink2);font-weight:400}.why3 .r{font-size:13.5px;font-weight:650}@media(max-width:800px){.why3{grid-template-columns:1fr}}
 .thb .grp{font-size:12px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 6px}
 .thb .grp:first-child{margin-top:0}
 .thr{display:grid;grid-template-columns:200px 1fr 170px;gap:14px;align-items:center;padding:7px 8px;border-radius:10px}
@@ -236,7 +238,7 @@ footer{color:var(--ink2);font-size:13px;border-top:1px solid var(--line);padding
       <div class="seg" id="tgFee" role="group" aria-label="NGO fee"><button type="button" data-v="0">No fee</button><button type="button" data-v="1">₹ per tank</button></div></div>
     <div class="chip" id="chip"></div>
   </div>
-  <nav aria-label="Sections"><a href="#guide">Guide</a><a href="#calc">1 · Business case</a><a href="#compare">2 · Benchmark</a><a href="#market">3 · Market reach</a><a href="#findings">4 · Findings</a><a href="#emi">5 · Loan</a><a href="#labour">6 · Livelihood</a><a href="#inputs">7 · Assumptions</a><a href="#method">8 · Method</a></nav>
+  <nav aria-label="Sections"><a href="#guide">Guide</a><a href="#calc">1 · Business case</a><a href="#compare">2 · Benchmark</a><a href="#market">3 · Market reach</a><a href="#findings">4 · Findings</a><a href="#learn">5 · Scenarios</a><a href="#emi">6 · Loan</a><a href="#labour">7 · Livelihood</a><a href="#inputs">8 · Assumptions</a><a href="#method">9 · Method</a></nav>
 </div></div>
 <main><div class="w">
 <section id="guide" class="guide">
@@ -245,7 +247,7 @@ footer{color:var(--ink2);font-size:13px;border-top:1px solid var(--line);padding
     <li><b>Choose the situation</b><span>Two switches in the bar at the top: how the vehicle is paid for (full grant, or NAMASTE subsidy + loan) and whether an NGO fee is charged per tank. They stay on screen as you scroll.</span></li>
     <li><b>Set price and work</b><span>In section 1, move price, tanks a month and distance. The headline shows take-home, shortfall and target.</span></li>
     <li><b>Check the market</b><span>Section 3 works out how many tanks a Jalodbust can actually win in a service area against trucks, and passes that number back to section 1.</span></li>
-    <li><b>Test and decide</b><span>Section 2 benchmarks against trucks, section 4 shows which change closes the gap, and sections 5 and 6 explain the loan and the family income.</span></li>
+    <li><b>Test and decide</b><span>Section 2 benchmarks against trucks, section 4 shows which change closes the gap, section 5 walks through nine worked scenarios, and sections 6 and 7 explain the loan and the family income.</span></li>
   </ol>
   <details style="margin-top:16px"><summary>Words used on this page</summary>
     <div class="gloss">
@@ -329,6 +331,7 @@ footer{color:var(--ink2);font-size:13px;border-top:1px solid var(--line);padding
       </div>
     </div>
   </div>
+  <div class="card" style="margin-top:18px" id="whyCard"></div>
   <div class="card" style="margin-top:18px">
     <h3>Where this month's tanks go</h3>
     <div class="stack" id="mkStack"></div>
@@ -342,7 +345,7 @@ footer{color:var(--ink2);font-size:13px;border-top:1px solid var(--line);padding
   <details class="card" style="margin-top:18px"><summary>How the tanks are shared</summary>
     <p class="fact"><b>Tanks due a month</b> = area × houses per km² × share that call a vehicle ÷ (emptying cycle in years × 12).</p>
     <p class="fact"><b>Narrow lanes</b> go only to the Jalodbust: a truck cannot enter.</p>
-    <p class="fact"><b>Open lanes</b> are shared by each side’s pull (how attractive it is to households): vehicles × (1 ÷ response time) × (1 ÷ hours at the door)<sup>w</sup> × (lowest price ÷ own price). w is the weight households give to doorstep time: 100% counts it fully, 0% ignores it.</p>
+    <p class="fact"><b>Open lanes</b> are shared by each side’s pull (how attractive it is to households): vehicles × (1 ÷ response time) × (1 ÷ hours at the door)<sup>w</sup> × (lowest price ÷ own price). w is the setting “How much households mind a long visit”: 100% counts the time at the house in full, 0% ignores it.</p>
     <p class="fact"><b>Hours at the door</b> = trips per tank × minutes per trip. <span id="mkDoor"></span></p>
     <p class="fact"><b>Limits:</b> each side serves at most its vehicles × monthly limit. Extra tanks pass to the other side if it has room; the rest are unserved.</p>
     <p class="hint">Response times, doorstep times, lane mix and truck price are planning values. Replace them with ward survey and operator data.</p>
@@ -360,9 +363,16 @@ footer{color:var(--ink2);font-size:13px;border-top:1px solid var(--line);padding
   </div>
 </section>
 
+<!-- ============ LEARN ============ -->
+<section id="learn">
+  <div class="sh"><div class="num">5</div><div><h2>Learning scenarios: nine worked cases</h2><p class="lead">Nine cases worked through for you, each changing one or two inputs from the base. Read across a row: what was changed, what happened, and what it teaches. They work out again whenever you edit the assumptions, and they ignore the funding and fee switches at the top: each case sets its own.</p></div></div>
+  <div class="howto"><b>How to read this</b><span>"What changes" lists the inputs moved away from the base. The middle columns are the outcome. The last column is the lesson in one or two sentences. Row 1 is the starting point the others are compared with.</span></div>
+  <div class="card tw"><table id="learnT"></table></div>
+</section>
+
 <!-- ============ EMI ============ -->
 <section id="emi">
-  <div class="sh"><div class="num">5</div><div><h2>Loan repayment: the EMI is fixed, income moves around it</h2><p class="lead">The EMI is set by three things only: the amount borrowed, the interest rate and the loan period. Price and tanks a month do not change it; they change only how much the family keeps after paying it.</p></div></div>
+  <div class="sh"><div class="num">6</div><div><h2>Loan repayment: the EMI is fixed, income moves around it</h2><p class="lead">The EMI is set by three things only: the amount borrowed, the interest rate and the loan period. Price and tanks a month do not change it; they change only how much the family keeps after paying it.</p></div></div>
   <div class="howto"><b>How to read this</b><span>Left: how the vehicle cost is split and what the loan costs over its life. Right: the same EMI at different levels of work. Only the take-home column moves.</span></div>
   <div class="grid g2">
     <div class="card" id="loanCard"></div>
@@ -376,7 +386,7 @@ footer{color:var(--ink2);font-size:13px;border-top:1px solid var(--line);padding
 
 <!-- ============ LABOUR ============ -->
 <section id="labour">
-  <div class="sh"><div class="num">6</div><div><h2>Livelihood: who is paid, and why nothing is counted twice</h2><p class="lead">The operator is a family member who drives the vehicle and does the work. Their pay is the family take-home: what is left after every cost and the EMI. It is never also entered as a salary.</p></div></div>
+  <div class="sh"><div class="num">7</div><div><h2>Livelihood: who is paid, and why nothing is counted twice</h2><p class="lead">The operator is a family member who drives the vehicle and does the work. Their pay is the family take-home: what is left after every cost and the EMI. It is never also entered as a salary.</p></div></div>
   <div class="howto"><b>How to read this</b><span>The ledger lists every rupee that leaves the business and who receives it. The operator appears once, in the last row. Hired labour appears only if someone outside the family is paid.</span></div>
   <div class="grid g2">
     <div class="card">
@@ -399,7 +409,7 @@ footer{color:var(--ink2);font-size:13px;border-top:1px solid var(--line);padding
 
 <!-- ============ INPUTS ============ -->
 <section id="inputs">
-  <div class="sh"><div class="num">7</div><div><h2>Assumptions and inputs</h2><p class="lead">One set of values feeds all six situations. Changed values turn green. Field values should change only with better field data. Market inputs sit in section 3.</p></div></div>
+  <div class="sh"><div class="num">8</div><div><h2>Assumptions and inputs</h2><p class="lead">One set of values feeds all six situations. Changed values turn green. Field values should change only with better field data. Market inputs sit in section 3.</p></div></div>
   <div class="howto"><b>How to read this</b><span>Inputs are grouped as the money flows: what the vehicle costs and how it is paid for, what each tank earns, how much work one vehicle can do, what each trip and each month costs, and the truck benchmarks.</span></div>
   <div class="ingrid" id="inGrid"></div>
   <p style="margin-top:16px"><button class="btn" type="button" id="resetAll">Reset all to base values</button> <button class="btn" type="button" id="copyCmp">Copy benchmark table</button> <span class="hint" id="copyMsg"></span></p>
@@ -407,7 +417,7 @@ footer{color:var(--ink2);font-size:13px;border-top:1px solid var(--line);padding
 
 <!-- ============ METHOD ============ -->
 <section id="method">
-  <div class="sh"><div class="num">8</div><div><h2>Method, formulas and boundary conditions</h2><p class="lead">Every number on the page comes from the formulas below. Results reproduce the WELL Labs Jalodbust break-even workbook (December 2026) for the grant, full-loan and truck cases.</p></div></div>
+  <div class="sh"><div class="num">9</div><div><h2>Method, formulas and boundary conditions</h2><p class="lead">Every number on the page comes from the formulas below. Results reproduce the WELL Labs Jalodbust break-even workbook (December 2026) for the grant, full-loan and truck cases.</p></div></div>
   <div class="grid g2m">
     <details class="card" open><summary>Formulas</summary>
       <div class="mg">Per tank</div>
@@ -515,7 +525,7 @@ const FIELDS=[
 const SITS=[{f:'grant',e:0,n:'Full grant, no fee'},{f:'grant',e:1,n:'Full grant, with fee'},{f:'loan',e:0,n:'Subsidy + loan, no fee'},{f:'loan',e:1,n:'Subsidy + loan, with fee'}];
 const COL=['var(--s1)','var(--s2)','var(--s3)','var(--s4)'],TCOL=['#5b6b7a','#14212e'];
 
-const MK=[['area','Service area','km²',0.1],['hh','Houses or buildings per km²','',50],['cycle','Emptying cycle','years',0.5],['uptake','Share that call a vehicle','%',5],['narrow','Houses a truck cannot reach','%',5],['nJ','Jalodbust vehicles','',1],['nT','Truck vehicles','',1],['respJ','Jalodbust response time','days',0.5],['respT','Truck response time','days',0.5],['priceT','Truck price per tank','₹',50],['doorW','How much households care about doorstep time','%',10]];
+const MK=[['area','Service area','km²',0.1],['hh','Houses or buildings per km²','',50],['cycle','Emptying cycle','years',0.5],['uptake','Share that call a vehicle','%',5],['narrow','Houses a truck cannot reach','%',5],['nJ','Jalodbust vehicles','',1],['nT','Truck vehicles','',1],['respJ','Jalodbust response time','days',0.5],['respT','Truck response time','days',0.5],['priceT','Truck price per tank','₹',50],['doorW','How much households mind a long visit','%',10]];
 let S=Object.assign({},DEF),fund='grant',fee=0;
 try{const v=JSON.parse(localStorage.getItem('jalodbust-v3')||'null');if(v){Object.assign(S,v.S||{});fund=v.fund||fund;fee=v.fee??fee}}catch(e){}
 const save=()=>{try{localStorage.setItem('jalodbust-v3',JSON.stringify({S,fund,fee}))}catch(e){}};
@@ -642,7 +652,7 @@ function render(){
   thBars(R,T,si);
   const LL=calc('loan',fee);
   $('capRead').innerHTML=`<div><span>NAMASTE subsidy</span><b>${lakh(LL.subsidy)}</b><small>${nf(S.capex>0?LL.subsidy/S.capex*100:0)}% of cost</small></div><div><span>Balance</span><b>${lakh(LL.balance)}</b><small>Grant top-up or loan</small></div><div><span>EMI if borrowed</span><b>${inr(LL.emi)}</b><small>${LL.months} months</small></div>`;
-  lineChart(R,si);emiSection(r);labour(r);marketRender(r);findings(R,si);
+  lineChart(R,si);emiSection(r);labour(r);marketRender(r);whyRender();findings(R,si);learnRender();
 }
 
 function thBars(R,T,si){
@@ -745,7 +755,7 @@ function market(o){
 function marketRender(r){
   if(!$('mkIn').dataset.b){$('mkIn').dataset.b=1;
     const grp=(t,ks)=>`<div class="mkg">${t}</div>`+ks.map(k=>{const f=MK.find(x=>x[0]===k);return `<div class="sl"><div class="row"><label for="mk_${k}">${f[1]}</label><span><input class="num" type="number" id="mk_${k}" data-mk="${k}" min="0" step="${f[3]}"> ${f[2]}</span></div></div>`}).join('');
-    $('mkIn').innerHTML=grp('Demand',['area','hh','cycle','uptake','narrow'])+grp('Vehicles in the area',['nJ','nT'])+grp('Competition',['respJ','respT','priceT','doorW'])+'<p class="hint">Doorstep times come from the assumptions: Jalodbust trips × minutes per trip, truck trips × minutes per trip. Jalodbust price comes from section 1. Doorstep-time weight: 100% means households strongly prefer the faster visit; 0% means only price and response time matter.</p>';
+    $('mkIn').innerHTML=grp('Demand',['area','hh','cycle','uptake','narrow'])+grp('Vehicles in the area',['nJ','nT'])+grp('Competition',['respJ','respT','priceT','doorW'])+'<p class="hint">Doorstep times come from the assumptions: Jalodbust trips × minutes per trip, truck trips × minutes per trip. Jalodbust price comes from section 1. The long-visit setting is explained below the head-to-head table.</p>';
     $('mkIn').addEventListener('change',e=>{const k=e.target.dataset.mk;if(!k)return;let v=+e.target.value;if(!isFinite(v)||v<0)return;if(['uptake','narrow','doorW'].includes(k))v=Math.min(100,v);if(k==='cycle')v=Math.max(.25,v);S[k]=v;render()});}
   MK.forEach(([k])=>{const el=$('mk_'+k);if(document.activeElement!==el)el.value=S[k];el.classList.toggle('ch',S[k]!==DEF[k])});
   const m=market(),need=r.need,ok=isFinite(need)&&m.perJ>=need,hm=h=>h>=1?nf(h,1)+' h':nf(h*60)+' min';
@@ -770,6 +780,59 @@ function marketRender(r){
   $('mkScale').innerHTML=`<thead><tr><th class="n">Area</th><th class="n">Houses</th><th class="n">Tanks due a month</th><th class="n">Jalodbust side wins</th><th class="n">Trucks win</th><th class="n">Jalodbusts needed</th><th class="n">Each Jalodbust gets</th><th class="n">Trucks</th></tr></thead><tbody>`+
     areas.map(a=>{const nT=Math.round(S.nT/S.area*a);let nJ=1,x;for(let k=0;k<4;k++){x=market({area:a,nJ,nT});nJ=Math.max(1,x.needJ)}return `<tr class="${a===S.area?'sel':''}"><td class="n">${nf(a,a%1?1:0)} km²</td><td class="n">${nf(a*S.hh)}</td><td class="n">${nf(x.total)}</td><td class="n">${nf(x.narrow+x.oJ)}</td><td class="n">${nf(x.oT)}</td><td class="n">${x.needJ}</td><td class="n">${nf(x.perJ)}</td><td class="n">${nT}</td></tr>`}).join('')+'</tbody>';
 }
+const hmF=h=>h>=1?nf(h,1)+' h':nf(h*60)+' min';
+function whyRender(){
+  const m=market(),r=calc(fund,fee),pr=S.priceT/S.price,tr=m.doorJ/m.doorT,w=S.doorW/100;
+  const cheaper=pr>1,net=pr/Math.pow(tr,w);
+  const ws=[0,25,50,75,100].concat([S.doorW]).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b);
+  const rows=ws.map(x=>{const mm=market({doorW:x}),t=Math.round(mm.perJ),h=withS({demand:Math.max(1,t)},()=>calc(fund,fee)).home;
+    return `<tr class="${x===S.doorW?'sel':''}"><td class="n">${nf(x)}%${x===S.doorW?' (now)':''}</td><td>${x===0?'Not at all: only price and response time count':x===100?'Fully: a visit twice as long is half as attractive':x<50?'A little':x<75?'Moderately':x<100?'Quite a lot':''}</td><td class="n">${nf(mm.shareOpenJ*100)}%</td><td class="n">${nf(mm.perJ)}</td><td class="n ${h>=S.target?'ok':'no'}">${inr(h)}</td></tr>`}).join('');
+  $('whyCard').innerHTML=`<h3>Why a cheaper Jalodbust still loses open-lane jobs</h3>
+   <p style="margin:0">In an open lane a household can call either vehicle. It weighs three things: how soon the vehicle comes, the price, and how long the vehicle stays at the house, blocking the lane and keeping the family waiting. The Jalodbust ${cheaper?'wins on price':'does not win on price'}, but its small tank works against it.</p>
+   <div class="why3">
+    <div><div class="k">Price per tank</div><div class="vs"><span>Jalodbust<b>${inr(S.price)}</b></span><span style="text-align:right">Truck<b>${inr(S.priceT)}</b></span></div><div class="r ${cheaper?'ok':'no'}">${cheaper?`Jalodbust is ${nf(pr,1)}× cheaper`:`Truck is ${nf(1/pr,1)}× cheaper`}</div></div>
+    <div><div class="k">Time at the house per tank</div><div class="vs"><span>Jalodbust<b>${hmF(m.doorJ)}</b><small>${nf(S.trips)} loads of 1,000 L</small></span><span style="text-align:right">Truck<b>${hmF(m.doorT)}</b><small>${nf(S.tTrips)} load</small></span></div><div class="r no">Truck is ${nf(tr,1)}× faster at the door</div></div>
+    <div><div class="k">Capacity per month</div><div class="vs"><span>Jalodbust<b>${nf(m.lim)} tanks</b></span><span style="text-align:right">Truck<b>${nf(m.tLim)} tanks</b></span></div><div class="r no">Truck can do ${nf(m.tLim/m.lim,1)}× more</div></div>
+   </div>
+   <p class="fact" style="margin-top:0"><b>The setting “How much households mind a long visit”</b> (now ${nf(S.doorW)}%) decides how much the ${nf(tr,1)}× time gap counts against the Jalodbust. At 100%, a visit ${nf(tr,1)}× longer makes the Jalodbust ${nf(tr,1)}× less attractive, which outweighs its ${nf(pr,1)}× price advantage. At 0%, households look only at price and response time, so the cheaper vehicle wins most open-lane jobs. The table shows what each setting does to the Jalodbust's work and income.</p>
+   <div class="tw"><table><thead><tr><th class="n">Setting</th><th>How much households mind a long visit</th><th class="n">Jalodbust share of open-lane jobs</th><th class="n">Tanks a month each Jalodbust gets</th><th class="n">Take-home at those tanks</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <p class="note" style="margin:14px 0 0"><b>Bottom line:</b> lower capacity is the Jalodbust's handicap. Each tank takes ${nf(S.trips)} loads and about ${hmF(m.doorJ)}, so even ${cheaper?'at a lower price':'at this price'} it wins ${nf(m.shareOpenJ*100)}% of open-lane jobs at the current setting${net<1?', because the truck’s speed counts for more than the Jalodbust’s price':''}. Its secure market is the narrow lanes, where trucks cannot go: ${nf(m.narrow)} tanks a month in this area. The ${nf(S.doorW)}% setting is a planning assumption; a household survey should confirm it.</p>`;
+}
+function learnRender(){
+  const run=(o,f,e)=>withS(o,()=>calc(f,e)),nd=x=>isFinite(x.need)?nf(x.need):'Never';
+  const b=run({},'grant',0),lb=run({},'loan',0),mb=market();
+  const beP=x=>Math.ceil((x.fuelT+x.chargeT+x.feeT+x.helpT)/(1-S.rep));
+  const mkRun=o=>withS(o,()=>{const m=market();return {m,x:withS({demand:Math.max(0,m.perJ)},()=>calc('grant',0))}});
+  const C=[];
+  C.push({n:'Starting point',f:'Full grant, no fee',i:`Base values: ${inr(S.price)} a tank, ${nf(S.demand)} tanks a month, ${nf(S.km)} km round trip, ${nf(S.days)} working days`,x:b,
+    l:b.gap>=0?`Meets the target with ${inr(b.gap)} to spare.`:`Short by ${inr(-b.gap)}. Two ways to close it: ${nd(b)} tanks a month, or ${inr(b.pNeed)} a tank.`});
+  const s2=run({},'loan',1);
+  C.push({n:'Loan and NGO fee together',f:'Subsidy + loan, with fee',i:`Borrow ${lakh(s2.loan)} (EMI ${inr(s2.emi)}); NGO fee ${inr(S.feeAmt)} a tank`,x:s2,
+    l:`The hardest case. The EMI and the fee together move take-home from ${inr(b.home)} to ${inr(s2.home)}. The target would need ${nd(s2)} tanks${isFinite(s2.need)&&s2.need>s2.limit?`, far above the ${nf(s2.limit)} one vehicle can do`:''}.`});
+  const s3=run({price:3000,demand:60},'loan',1);
+  C.push({n:'High price, full use',f:'Subsidy + loan, with fee',i:`Price ${inr(3000)}; 60 tanks a month asked for`,x:s3,
+    l:`Even the hardest case works at a high price and full use. But only ${nf(s3.limit)} of the 60 tanks can be served, and ${inr(3000)} is ${3000>S.ceil?`above the ${inr(S.ceil)} the market accepts, so this is not realistic today`:'within what the market accepts'}.`});
+  const s4=run({days:26},'grant',0);
+  C.push({n:'Fewer working days',f:'Full grant, no fee',i:`26 working days instead of ${nf(S.days)}`,x:s4,
+    l:S.demand<=s4.limit?`The vehicle limit falls from ${nf(b.limit)} to ${nf(s4.limit)} tanks. Take-home at ${nf(S.demand)} tanks does not change; what shrinks is the room to grow.`:`The vehicle limit falls from ${nf(b.limit)} to ${nf(s4.limit)} tanks, so fewer tanks can be served and take-home drops to ${inr(s4.home)}.`});
+  const s5=run({price:400},'grant',0);
+  C.push({n:'Price below cost',f:'Full grant, no fee',i:`Price ${inr(400)} a tank`,x:s5,
+    l:`Each tank costs about ${inr(beP(s5))} to deliver (fuel, charging, repairs). Below that, every tank loses money, so more work only deepens the loss.`});
+  const s6=run({capex:0},'loan',0);
+  C.push({n:'Vehicle given free',f:'Subsidy + loan, no fee',i:'Vehicle cost ₹0, so nothing is borrowed',x:s6,
+    l:`With nothing to borrow, the loan case gives the same ${inr(s6.home)} as a full grant. The vehicle price reaches the family only through the EMI (${inr(lb.emi)} a month at base).`});
+  const m7=withS({nJ:0},()=>market());
+  C.push({n:'No Jalodbust in the area',f:'Market, section 3',i:'Jalodbust vehicles: 0',x:null,served:0,
+    l:`Trucks serve the open lanes, but ${nf(m7.unserved)} of ${nf(m7.total)} tanks a month go unserved: the narrow-lane houses a truck cannot reach. That is the Jalodbust's protected market.`});
+  const k8=mkRun({area:0.2}),aNeed=mb.perJ>0&&isFinite(b.need)?S.area*b.need/mb.perJ:NaN;
+  C.push({n:'Small service area',f:'Full grant, no fee',i:'Service area 0.2 km²',x:k8.x,served:k8.m.perJ,
+    l:`The area produces ${nf(k8.m.total)} tanks a month and the Jalodbust wins ${nf(k8.m.perJ)}. A family needs ${nd(b)}${isFinite(aNeed)?`, so the catchment must be about ${nf(aNeed,1)} km² at this density${b.need>b.limit?'':''}`:''}.`});
+  const k9=mkRun({mins:120});
+  C.push({n:'Slower loads',f:'Full grant, no fee',i:`120 minutes a load instead of ${nf(S.mins)} (${hmF(k9.m.doorJ)} at a house)`,x:k9.x,served:k9.m.perJ,
+    l:`A longer visit cuts the Jalodbust's share of open-lane jobs from ${nf(mb.shareOpenJ*100)}% to ${nf(k9.m.shareOpenJ*100)}%. Narrow-lane work is not affected, because there is no competition there.`});
+  $('learnT').innerHTML='<thead><tr><th>#</th><th>Scenario</th><th>What changes</th><th>Funding</th><th class="n">Tanks served</th><th class="n">Take-home</th><th class="n">Gap to target</th><th class="n">Tanks needed</th><th>Works?</th><th>What it teaches</th></tr></thead><tbody>'+
+   C.map((c,i)=>{const x=c.x,sv=c.served!=null?c.served:x.tanks;return `<tr class="${i?'':'sel'}"><td>${i+1}</td><td class="nm">${c.n}</td><td class="inp">${c.i}</td><td>${c.f}</td><td class="n">${nf(sv)}</td><td class="n">${x?`<b>${inr(x.home)}</b>`:'—'}</td><td class="n ${x&&x.gap>=0?'ok':'no'}">${x?inr(x.gap):'—'}</td><td class="n">${x?nd(x)+(isFinite(x.need)&&x.need>x.limit?' <span class="no">(over limit)</span>':''):'—'}</td><td>${x?`<span class="pill ${x.gap>=0?'ok':'no'}">${x.gap>=0?'Yes':'No'}</span>`:'<span class="pill no">No service</span>'}</td><td class="les">${c.l}</td></tr>`}).join('')+'</tbody>';
+}
 function si0(){return SITS.findIndex(s=>s.f===fund&&s.e===fee)}
 function withS(o,fn){const old=S;S=Object.assign({},S,o);try{return fn()}finally{S=old}}
 function findings(R,si){
@@ -791,7 +854,7 @@ function findings(R,si){
    `<b>The loan adds a fixed ${inr(l0.emi)} a month</b> on ${lakh(l0.loan)} borrowed after the NAMASTE subsidy. With a grant and no fee, the target needs ${nd(g0)}; with the loan, ${nd(l0)}${isFinite(l0.need)&&l0.need>l0.limit?', above the '+nf(l0.limit)+'-tank vehicle limit':''}.`,
    `<b>Trucks:</b> at ${nf(r.tanks)} tanks, a truck leaves ${inr(truck(S.priceR).home)} at the Rajankunte price (${inr(S.priceR)}) and ${inr(truck(S.priceD).home)} at the Devanahalli price (${inr(S.priceD)}), before a ${inr(S.crew)} municipal crew. The truck works on price, not on lanes: it cannot enter the narrow lanes the Jalodbust serves.`,
    `<b>Market:</b> ${nf(S.area,1)} km² with ${nf(S.hh)} houses per km² on a ${nf(S.cycle,1)}-year cycle gives ${nf(m.total)} tanks a month; each Jalodbust gets about ${nf(m.perJ)} against ${isFinite(r.need)?r.need:'—'} needed.`,
-   `<b>Not yet counted:</b> ${lst(gaps)}. Each would lower take-home, so treat the results as an upper bound. ${S.days>=30?`The base also assumes ${nf(S.days)} working days a month with no day off; see the 26-day row below.`:''}`];
+   `<b>Not yet counted:</b> ${lst(gaps)}. Each would lower take-home, so treat the results as an upper bound.`];
   $('finds').innerHTML=F.map(x=>`<li style="margin:6px 0">${x}</li>`).join('');
   const s=SITS[si],A=[['As selected',{}],['Price ₹1,800',{price:1800}],['Price ₹2,000',{price:2000}],['Price '+inr(S.ceil)+' (market maximum)',{price:S.ceil}],['40 tanks a month',{demand:40}],['Vehicle limit ('+nf(r.limit)+' tanks)',{demand:r.limit}],['Disposal 10 km round trip',{km:10}],['Disposal 30 km round trip',{km:30}],['4 trips a tank (bigger tanks)',{trips:4}],['Repairs at 2% of price',{rep:.02}],['26 working days',{days:26}],['Target ₹40,000',{target:40000}],['Interest 9%',{rate:.09}],['Loan over 10 years',{years:10}],['NAMASTE subsidy ₹5 lakh',{subsidy:500000}]];
   const A2=s.f==='loan'?A:A.slice(0,-3);
